@@ -1,16 +1,14 @@
 {
  "market": "SP500",
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "source": "Tiingo",
  "status": "mismatch",
  "checked": "2026-11-30",
  "index": null,
  "symbols": {
   "date": "2026-11-30",
-  "compared": 17,
-  "missing": [
-   "PSKY"
-  ],
+  "compared": 22,
+  "missing": [],
   "mismatches": [
    {
     "symbol": "AMGN",
@@ -34,27 +32,6 @@
     "diff_pct": 2.077
    },
    {
-    "symbol": "PSX",
-    "field": "volume",
-    "yahoo": 4011300.0,
-    "krx": 3964158.0,
-    "diff_pct": 1.175
-   },
-   {
-    "symbol": "PRU",
-    "field": "volume",
-    "yahoo": 2583600.0,
-    "krx": 2556153.0,
-    "diff_pct": 1.062
-   },
-   {
-    "symbol": "Q",
-    "field": "volume",
-    "yahoo": 3419500.0,
-    "krx": 2552554.0,
-    "diff_pct": 25.353
-   },
-   {
     "symbol": "TRV",
     "field": "volume",
     "yahoo": 1795100.0,
@@ -63,18 +40,22 @@
    }
   ],
   "unlisted": [],
-  "sampled": 18,
+  "sampled": 22,
   "focus": [
    "AMGN",
    "BDX",
    "BIIB",
    "CPAY",
+   "DIS",
    "GWW",
    "KDP",
    "LLY",
-   "TRV"
+   "LYV",
+   "TECH",
+   "TRV",
+   "VRSN"
   ]
  },
  "error": null,
- "calls": 0
+ "calls": 36
 }
