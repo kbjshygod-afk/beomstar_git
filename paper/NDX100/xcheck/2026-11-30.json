@@ -1,6 +1,6 @@
 {
  "market": "NDX100",
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "source": "Tiingo",
  "status": "mismatch",
  "checked": "2026-11-30",
@@ -20,9 +20,9 @@
    {
     "symbol": "AMZN",
     "field": "volume",
-    "yahoo": 45621600.0,
+    "yahoo": 45768400.0,
     "krx": 45111222.0,
-    "diff_pct": 1.119
+    "diff_pct": 1.436
    },
    {
     "symbol": "BKNG",
@@ -30,6 +30,13 @@
     "yahoo": 7006900.0,
     "krx": 6932357.0,
     "diff_pct": 1.064
+   },
+   {
+    "symbol": "AMD",
+    "field": "volume",
+    "yahoo": 28664100.0,
+    "krx": 28334592.0,
+    "diff_pct": 1.15
    },
    {
     "symbol": "KDP",
@@ -47,5 +54,5 @@
   ]
  },
  "error": null,
- "calls": 0
+ "calls": 12
 }
