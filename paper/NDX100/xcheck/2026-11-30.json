@@ -12,38 +12,31 @@
   "mismatches": [
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 480.0,
-    "krx": 475.72,
-    "diff_pct": 0.892
+    "field": "volume",
+    "yahoo": 5330900.0,
+    "krx": 5163698.0,
+    "diff_pct": 3.136
    },
    {
-    "symbol": "AXON",
-    "field": "open",
-    "yahoo": 362.1099854,
-    "krx": 364.07,
-    "diff_pct": 0.538
+    "symbol": "AMZN",
+    "field": "volume",
+    "yahoo": 45621600.0,
+    "krx": 45111222.0,
+    "diff_pct": 1.119
    },
    {
-    "symbol": "AVGO",
-    "field": "open",
-    "yahoo": 323.644989,
-    "krx": 323.03,
-    "diff_pct": 0.19
+    "symbol": "BKNG",
+    "field": "volume",
+    "yahoo": 7006900.0,
+    "krx": 6932357.0,
+    "diff_pct": 1.064
    },
    {
-    "symbol": "APP",
-    "field": "low",
-    "yahoo": 396.8200073,
-    "krx": 396.39,
-    "diff_pct": 0.108
-   },
-   {
-    "symbol": "ARM",
-    "field": "open",
-    "yahoo": 175.3300018,
-    "krx": 176.01,
-    "diff_pct": 0.386
+    "symbol": "KDP",
+    "field": "volume",
+    "yahoo": 36091500.0,
+    "krx": 35674737.0,
+    "diff_pct": 1.155
    }
   ],
   "unlisted": [],
