@@ -14,38 +14,52 @@
   "mismatches": [
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 480.0,
-    "krx": 475.72,
-    "diff_pct": 0.892
+    "field": "volume",
+    "yahoo": 5330900.0,
+    "krx": 5163698.0,
+    "diff_pct": 3.136
    },
    {
-    "symbol": "PYPL",
-    "field": "open",
-    "yahoo": 58.90999985,
-    "krx": 58.66,
-    "diff_pct": 0.424
+    "symbol": "KDP",
+    "field": "volume",
+    "yahoo": 36091500.0,
+    "krx": 35674737.0,
+    "diff_pct": 1.155
+   },
+   {
+    "symbol": "LLY",
+    "field": "volume",
+    "yahoo": 4963600.0,
+    "krx": 4860491.0,
+    "diff_pct": 2.077
+   },
+   {
+    "symbol": "PSX",
+    "field": "volume",
+    "yahoo": 4011300.0,
+    "krx": 3964158.0,
+    "diff_pct": 1.175
    },
    {
     "symbol": "PRU",
     "field": "volume",
-    "yahoo": 2583549.0,
+    "yahoo": 2583600.0,
     "krx": 2556153.0,
-    "diff_pct": 1.06
+    "diff_pct": 1.062
    },
    {
     "symbol": "Q",
     "field": "volume",
-    "yahoo": 2843114.0,
+    "yahoo": 3419500.0,
     "krx": 2552554.0,
-    "diff_pct": 10.22
+    "diff_pct": 25.353
    },
    {
     "symbol": "TRV",
     "field": "volume",
-    "yahoo": 1794997.0,
+    "yahoo": 1795100.0,
     "krx": 1735746.0,
-    "diff_pct": 3.301
+    "diff_pct": 3.306
    }
   ],
   "unlisted": [],

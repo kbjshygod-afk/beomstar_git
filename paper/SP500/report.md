@@ -5,12 +5,14 @@
 - 시작일 2026-09-25 · 기준일(마지막 확정 봉) 2026-11-30 · RS 방식 percentile · 손절 -10% · 1회 리스크 0.75% · 비용 편도 0.2%
 - 레짐 (MA200): **OFF** — ^GSPC 종가 7,344.73 · 200일선 7,356.83
 - 데이터: 유니버스 503종목 중 502종목 로드 (실패 1)
-- 데이터 대조 (Tiingo, 2026-11-30 봉): 종목 17개 비교 (표본 18: 보유·대기 8 + 순환), 불일치 5개, Tiingo에 없음 1개 (PSKY) · 지수 비교 안 함
-  - AMGN open: Yahoo 480 vs Tiingo 476 (+0.89%)
-  - PYPL open: Yahoo 59 vs Tiingo 59 (+0.42%)
-  - PRU volume: Yahoo 2,583,549 vs Tiingo 2,556,153 (+1.06%)
-  - Q volume: Yahoo 2,843,114 vs Tiingo 2,552,554 (+10.22%)
-  - TRV volume: Yahoo 1,794,997 vs Tiingo 1,735,746 (+3.30%)
+- 데이터 대조 (Tiingo, 2026-11-30 봉): 종목 17개 비교 (표본 18: 보유·대기 8 + 순환), 불일치 7개, Tiingo에 없음 1개 (PSKY) · 지수 비교 안 함
+  - AMGN volume: Yahoo 5,330,900 vs Tiingo 5,163,698 (+3.14%)
+  - KDP volume: Yahoo 36,091,500 vs Tiingo 35,674,737 (+1.16%)
+  - LLY volume: Yahoo 4,963,600 vs Tiingo 4,860,491 (+2.08%)
+  - PSX volume: Yahoo 4,011,300 vs Tiingo 3,964,158 (+1.18%)
+  - PRU volume: Yahoo 2,583,600 vs Tiingo 2,556,153 (+1.06%)
+  - Q volume: Yahoo 3,419,500 vs Tiingo 2,552,554 (+25.35%)
+  - TRV volume: Yahoo 1,795,100 vs Tiingo 1,735,746 (+3.31%)
 
 ## 다음 시가 진입 (오늘 신호)
 
