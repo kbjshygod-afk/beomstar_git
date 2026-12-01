@@ -1,0 +1,19 @@
+{
+ "market": "KOSDAQ",
+ "as_of": "2026-11-30",
+ "source": "KRX Open API",
+ "status": "ok",
+ "checked": "2026-11-30",
+ "index": {
+  "yahoo_close": 736.5499878,
+  "krx_close": 736.55,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-11-30",
+  "compared": 150,
+  "missing": [],
+  "mismatches": []
+ },
+ "error": null
+}
