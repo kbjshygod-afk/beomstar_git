@@ -6,24 +6,24 @@
 - 레짐 (MA200): **ON** — ^GSPC 종가 7,404.20 · 200일선 7,359.67
 - 데이터: 유니버스 503종목 중 502종목 로드 (실패 1)
 - 데이터 대조 (Tiingo, 2026-12-01 봉): 종목 22개 비교 (표본 22: 보유·대기 12 + 순환), 불일치 11개 · 지수 비교 안 함
-  - AMD volume: Yahoo 29,721,186 vs Tiingo 29,294,127 (+1.44%)
-  - ALL volume: Yahoo 1,409,387 vs Tiingo 1,390,145 (+1.36%)
-  - AMP volume: Yahoo 436,861 vs Tiingo 423,089 (+3.15%)
-  - AMGN volume: Yahoo 2,814,522 vs Tiingo 2,776,273 (+1.36%)
-  - AMAT open: Yahoo 340 vs Tiingo 339 (+0.12%)
-  - AMAT volume: Yahoo 8,199,612 vs Tiingo 8,103,612 (+1.17%)
-  - TECH volume: Yahoo 6,610,732 vs Tiingo 6,399,100 (+3.20%)
-  - BIIB open: Yahoo 261 vs Tiingo 262 (+0.24%)
-  - … 외 5건 (xcheck/2026-12-01.json)
+  - AMD volume: Yahoo 29,646,200 vs Tiingo 29,294,127 (+1.19%)
+  - ALL volume: Yahoo 1,409,400 vs Tiingo 1,390,145 (+1.37%)
+  - AMP volume: Yahoo 436,900 vs Tiingo 423,089 (+3.16%)
+  - AMGN volume: Yahoo 2,814,500 vs Tiingo 2,776,273 (+1.36%)
+  - BDX volume: Yahoo 1,470,700 vs Tiingo 1,355,367 (+7.84%)
+  - TECH volume: Yahoo 6,611,200 vs Tiingo 6,399,100 (+3.21%)
+  - KDP volume: Yahoo 17,623,800 vs Tiingo 17,433,211 (+1.08%)
+  - LLY volume: Yahoo 4,087,600 vs Tiingo 3,852,116 (+5.76%)
+  - … 외 3건 (xcheck/2026-12-01.json)
 
 ## 다음 시가 진입 (오늘 신호)
 
 | 종목 | 신호 종가 | RS | 계획 수량 | 손절가 추정 (종가 기준) |
 |---|---|---|---|---|
 | DIS | 130.98 | 92.0 | 54,661.0306 | 117.88 |
-| VRSN | 327.87 | 86.3 | 21,836.4036 | 295.08 |
-| TECH | 72.99 | 81.5 | 98,088.8034 | 65.69 |
-| LYV | 189.09 | 80.1 | 37,862.9314 | 170.18 |
+| VRSN | 327.87 | 86.1 | 21,836.4036 | 295.08 |
+| TECH | 72.99 | 81.3 | 98,088.8034 | 65.69 |
+| LYV | 189.09 | 79.9 | 37,862.9314 | 170.18 |
 
 실제 손절가는 체결가(다음 시가) × (1 − 손절%)입니다. 현금이 모자라면 RS 순으로 배분합니다.
 

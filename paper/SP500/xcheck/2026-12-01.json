@@ -13,93 +13,79 @@
    {
     "symbol": "AMD",
     "field": "volume",
-    "yahoo": 29721186.0,
+    "yahoo": 29646200.0,
     "krx": 29294127.0,
-    "diff_pct": 1.437
+    "diff_pct": 1.188
    },
    {
     "symbol": "ALL",
     "field": "volume",
-    "yahoo": 1409387.0,
+    "yahoo": 1409400.0,
     "krx": 1390145.0,
-    "diff_pct": 1.365
+    "diff_pct": 1.366
    },
    {
     "symbol": "AMP",
     "field": "volume",
-    "yahoo": 436861.0,
+    "yahoo": 436900.0,
     "krx": 423089.0,
-    "diff_pct": 3.152
+    "diff_pct": 3.161
    },
    {
     "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 2814522.0,
+    "yahoo": 2814500.0,
     "krx": 2776273.0,
-    "diff_pct": 1.359
+    "diff_pct": 1.358
    },
    {
-    "symbol": "AMAT",
-    "field": "open",
-    "yahoo": 339.6499939,
-    "krx": 339.23,
-    "diff_pct": 0.124
-   },
-   {
-    "symbol": "AMAT",
+    "symbol": "BDX",
     "field": "volume",
-    "yahoo": 8199612.0,
-    "krx": 8103612.0,
-    "diff_pct": 1.171
+    "yahoo": 1470700.0,
+    "krx": 1355367.0,
+    "diff_pct": 7.842
    },
    {
     "symbol": "TECH",
     "field": "volume",
-    "yahoo": 6610732.0,
+    "yahoo": 6611200.0,
     "krx": 6399100.0,
-    "diff_pct": 3.201
-   },
-   {
-    "symbol": "BIIB",
-    "field": "open",
-    "yahoo": 260.9200134,
-    "krx": 261.56,
-    "diff_pct": 0.245
-   },
-   {
-    "symbol": "KDP",
-    "field": "open",
-    "yahoo": 34.24000168,
-    "krx": 34.3,
-    "diff_pct": 0.175
+    "diff_pct": 3.208
    },
    {
     "symbol": "KDP",
     "field": "volume",
-    "yahoo": 17623982.0,
+    "yahoo": 17623800.0,
     "krx": 17433211.0,
-    "diff_pct": 1.082
+    "diff_pct": 1.081
    },
    {
     "symbol": "LLY",
     "field": "volume",
-    "yahoo": 3946371.0,
+    "yahoo": 4087600.0,
     "krx": 3852116.0,
-    "diff_pct": 2.388
+    "diff_pct": 5.761
+   },
+   {
+    "symbol": "TRV",
+    "field": "volume",
+    "yahoo": 1697400.0,
+    "krx": 1380926.0,
+    "diff_pct": 18.645
    },
    {
     "symbol": "VRSN",
     "field": "volume",
-    "yahoo": 1606727.0,
+    "yahoo": 1606700.0,
     "krx": 1583980.0,
-    "diff_pct": 1.416
+    "diff_pct": 1.414
    },
    {
     "symbol": "DIS",
     "field": "volume",
-    "yahoo": 15946540.0,
+    "yahoo": 15954600.0,
     "krx": 15553143.0,
-    "diff_pct": 2.467
+    "diff_pct": 2.516
    }
   ],
   "unlisted": [],

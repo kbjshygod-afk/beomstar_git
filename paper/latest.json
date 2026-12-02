@@ -22,21 +22,21 @@
     {
      "symbol": "VRSN",
      "signal_close": 327.87,
-     "rs": 86.35,
+     "rs": 86.14,
      "desired_qty": 21836.403625,
      "est_stop_from_close": 295.083
     },
     {
      "symbol": "TECH",
      "signal_close": 72.99,
-     "rs": 81.53,
+     "rs": 81.33,
      "desired_qty": 98088.803392,
      "est_stop_from_close": 65.691
     },
     {
      "symbol": "LYV",
      "signal_close": 189.09,
-     "rs": 80.12,
+     "rs": 79.92,
      "desired_qty": 37862.931354,
      "est_stop_from_close": 170.181
     }
@@ -244,7 +244,7 @@
      "close": 111.29,
      "pivot": 111.45,
      "to_pivot_pct": 0.14,
-     "rs": 85.74
+     "rs": 85.54
     },
     {
      "symbol": "HLT",
@@ -252,7 +252,7 @@
      "close": 372.75,
      "pivot": 381.34,
      "to_pivot_pct": 2.3,
-     "rs": 85.54
+     "rs": 85.34
     },
     {
      "symbol": "GRMN",
@@ -260,7 +260,7 @@
      "close": 292.72,
      "pivot": 296.95,
      "to_pivot_pct": 1.45,
-     "rs": 85.14
+     "rs": 84.94
     },
     {
      "symbol": "DRI",
@@ -268,7 +268,7 @@
      "close": 243.26,
      "pivot": 244.51,
      "to_pivot_pct": 0.51,
-     "rs": 84.54
+     "rs": 84.34
     },
     {
      "symbol": "CSX",
@@ -276,7 +276,7 @@
      "close": 52.04,
      "pivot": 52.62,
      "to_pivot_pct": 1.11,
-     "rs": 83.33
+     "rs": 83.13
     }
    ],
    "performance": {
@@ -311,15 +311,15 @@
     "error": null,
     "mismatched_symbols": [
      "ALL",
-     "AMAT",
      "AMD",
      "AMGN",
      "AMP",
-     "BIIB",
+     "BDX",
      "DIS",
      "KDP",
      "LLY",
      "TECH",
+     "TRV",
      "VRSN"
     ],
     "index_match": null
@@ -730,7 +730,7 @@
    }
   }
  },
- "updated_at": "2026-12-02T12:19:26Z",
+ "updated_at": "2026-12-02T13:53:08Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }
