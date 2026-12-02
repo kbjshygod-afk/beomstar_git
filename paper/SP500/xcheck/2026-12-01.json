@@ -1,0 +1,124 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-01",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-01",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-01",
+  "compared": 22,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMD",
+    "field": "volume",
+    "yahoo": 29721186.0,
+    "krx": 29294127.0,
+    "diff_pct": 1.437
+   },
+   {
+    "symbol": "ALL",
+    "field": "volume",
+    "yahoo": 1409387.0,
+    "krx": 1390145.0,
+    "diff_pct": 1.365
+   },
+   {
+    "symbol": "AMP",
+    "field": "volume",
+    "yahoo": 436861.0,
+    "krx": 423089.0,
+    "diff_pct": 3.152
+   },
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 2814522.0,
+    "krx": 2776273.0,
+    "diff_pct": 1.359
+   },
+   {
+    "symbol": "AMAT",
+    "field": "open",
+    "yahoo": 339.6499939,
+    "krx": 339.23,
+    "diff_pct": 0.124
+   },
+   {
+    "symbol": "AMAT",
+    "field": "volume",
+    "yahoo": 8199612.0,
+    "krx": 8103612.0,
+    "diff_pct": 1.171
+   },
+   {
+    "symbol": "TECH",
+    "field": "volume",
+    "yahoo": 6610732.0,
+    "krx": 6399100.0,
+    "diff_pct": 3.201
+   },
+   {
+    "symbol": "BIIB",
+    "field": "open",
+    "yahoo": 260.9200134,
+    "krx": 261.56,
+    "diff_pct": 0.245
+   },
+   {
+    "symbol": "KDP",
+    "field": "open",
+    "yahoo": 34.24000168,
+    "krx": 34.3,
+    "diff_pct": 0.175
+   },
+   {
+    "symbol": "KDP",
+    "field": "volume",
+    "yahoo": 17623982.0,
+    "krx": 17433211.0,
+    "diff_pct": 1.082
+   },
+   {
+    "symbol": "LLY",
+    "field": "volume",
+    "yahoo": 3946371.0,
+    "krx": 3852116.0,
+    "diff_pct": 2.388
+   },
+   {
+    "symbol": "VRSN",
+    "field": "volume",
+    "yahoo": 1606727.0,
+    "krx": 1583980.0,
+    "diff_pct": 1.416
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 15946540.0,
+    "krx": 15553143.0,
+    "diff_pct": 2.467
+   }
+  ],
+  "unlisted": [],
+  "sampled": 22,
+  "focus": [
+   "AMGN",
+   "BDX",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "GWW",
+   "KDP",
+   "LLY",
+   "LYV",
+   "TECH",
+   "TRV",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 22
+}
