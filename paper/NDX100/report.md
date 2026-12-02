@@ -5,16 +5,14 @@
 - 시작일 2026-09-25 · 기준일(마지막 확정 봉) 2026-12-01 · RS 방식 percentile · 손절 -7% · 1회 리스크 0.75% · 비용 편도 0.2%
 - 레짐 (MA200): **OFF** — ^NDX 종가 27,523.77 · 200일선 28,124.45
 - 데이터: 유니버스 101종목 중 100종목 로드 (실패 1)
-- 데이터 대조 (Tiingo, 2026-12-01 봉): 종목 12개 비교 (표본 12: 보유·대기 2 + 순환), 불일치 8개 · 지수 비교 안 함
-  - AMGN volume: Yahoo 2,814,522 vs Tiingo 2,776,273 (+1.36%)
-  - CSCO volume: Yahoo 25,114,753 vs Tiingo 22,821,544 (+9.13%)
-  - COST volume: Yahoo 2,854,156 vs Tiingo 2,756,237 (+3.43%)
-  - CSX open: Yahoo 51 vs Tiingo 51 (+0.42%)
-  - CSX volume: Yahoo 9,697,672 vs Tiingo 9,573,451 (+1.28%)
-  - KDP open: Yahoo 34 vs Tiingo 34 (+0.17%)
-  - KDP volume: Yahoo 17,623,982 vs Tiingo 17,433,211 (+1.08%)
-  - CRWD volume: Yahoo 10,484,655 vs Tiingo 10,355,519 (+1.23%)
-  - … 외 2건 (xcheck/2026-12-01.json)
+- 데이터 대조 (Tiingo, 2026-12-01 봉): 종목 12개 비교 (표본 12: 보유·대기 2 + 순환), 불일치 7개 · 지수 비교 안 함
+  - AMGN volume: Yahoo 2,814,500 vs Tiingo 2,776,273 (+1.36%)
+  - CSCO volume: Yahoo 25,111,900 vs Tiingo 22,821,544 (+9.12%)
+  - COST volume: Yahoo 2,852,000 vs Tiingo 2,756,237 (+3.36%)
+  - CSX volume: Yahoo 9,697,200 vs Tiingo 9,573,451 (+1.28%)
+  - KDP volume: Yahoo 17,623,800 vs Tiingo 17,433,211 (+1.08%)
+  - CRWD volume: Yahoo 10,475,600 vs Tiingo 10,355,519 (+1.15%)
+  - CEG volume: Yahoo 3,409,600 vs Tiingo 3,322,804 (+2.55%)
 
 ## 다음 시가 진입 (오늘 신호)
 

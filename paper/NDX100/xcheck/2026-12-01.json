@@ -13,72 +13,51 @@
    {
     "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 2814522.0,
+    "yahoo": 2814500.0,
     "krx": 2776273.0,
-    "diff_pct": 1.359
+    "diff_pct": 1.358
    },
    {
     "symbol": "CSCO",
     "field": "volume",
-    "yahoo": 25114753.0,
+    "yahoo": 25111900.0,
     "krx": 22821544.0,
-    "diff_pct": 9.131
+    "diff_pct": 9.121
    },
    {
     "symbol": "COST",
     "field": "volume",
-    "yahoo": 2854156.0,
+    "yahoo": 2852000.0,
     "krx": 2756237.0,
-    "diff_pct": 3.431
-   },
-   {
-    "symbol": "CSX",
-    "field": "open",
-    "yahoo": 51.26499939,
-    "krx": 51.48,
-    "diff_pct": 0.418
+    "diff_pct": 3.358
    },
    {
     "symbol": "CSX",
     "field": "volume",
-    "yahoo": 9697672.0,
+    "yahoo": 9697200.0,
     "krx": 9573451.0,
-    "diff_pct": 1.281
-   },
-   {
-    "symbol": "KDP",
-    "field": "open",
-    "yahoo": 34.24000168,
-    "krx": 34.3,
-    "diff_pct": 0.175
+    "diff_pct": 1.276
    },
    {
     "symbol": "KDP",
     "field": "volume",
-    "yahoo": 17623982.0,
+    "yahoo": 17623800.0,
     "krx": 17433211.0,
-    "diff_pct": 1.082
+    "diff_pct": 1.081
    },
    {
     "symbol": "CRWD",
     "field": "volume",
-    "yahoo": 10484655.0,
+    "yahoo": 10475600.0,
     "krx": 10355519.0,
-    "diff_pct": 1.232
+    "diff_pct": 1.146
    },
    {
     "symbol": "CEG",
     "field": "volume",
-    "yahoo": 3411201.0,
+    "yahoo": 3409600.0,
     "krx": 3322804.0,
-    "diff_pct": 2.591
-   },
-   {
-    "symbol": "CRWV",
-    "field": "volume",
-    "yahoo": 51000711.0,
-    "krx": 50397083.0,
-    "diff_pct": 1.184
+    "diff_pct": 2.546
    }
   ],
   "unlisted": [],
