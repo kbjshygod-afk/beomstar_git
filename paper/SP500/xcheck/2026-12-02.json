@@ -1,0 +1,89 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-02",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-02",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-02",
+  "compared": 21,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMZN",
+    "field": "volume",
+    "yahoo": 56231652.0,
+    "krx": 55466699.0,
+    "diff_pct": 1.36
+   },
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 473.0599976,
+    "krx": 473.58,
+    "diff_pct": 0.11
+   },
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 3558945.0,
+    "krx": 3156592.0,
+    "diff_pct": 11.305
+   },
+   {
+    "symbol": "APH",
+    "field": "volume",
+    "yahoo": 13869204.0,
+    "krx": 13707011.0,
+    "diff_pct": 1.169
+   },
+   {
+    "symbol": "APA",
+    "field": "open",
+    "yahoo": 48.21500015,
+    "krx": 48.27,
+    "diff_pct": 0.114
+   },
+   {
+    "symbol": "ANET",
+    "field": "volume",
+    "yahoo": 8532915.0,
+    "krx": 7502114.0,
+    "diff_pct": 12.08
+   },
+   {
+    "symbol": "LLY",
+    "field": "volume",
+    "yahoo": 3179818.0,
+    "krx": 3134644.0,
+    "diff_pct": 1.421
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 11999366.0,
+    "krx": 10269266.0,
+    "diff_pct": 14.418
+   }
+  ],
+  "unlisted": [],
+  "sampled": 22,
+  "focus": [
+   "AMGN",
+   "BDX",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "GWW",
+   "KDP",
+   "LLY",
+   "LYV",
+   "TECH",
+   "TRV",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 22
+}
