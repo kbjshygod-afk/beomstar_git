@@ -1,0 +1,28 @@
+{
+ "market": "KOSPI",
+ "as_of": "2026-12-01",
+ "source": "KIS",
+ "status": "ok",
+ "checked": "2026-12-01",
+ "index": {
+  "yahoo_close": 5284.580078,
+  "krx_close": 5284.58,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-12-01",
+  "compared": 200,
+  "missing": [],
+  "mismatches": []
+ },
+ "error": null,
+ "calls": 201,
+ "guard": {
+  "close_mismatched": 182,
+  "compared": 200,
+  "share_pct": 91.0,
+  "blocked": false,
+  "late": false,
+  "enforced": false
+ }
+}
