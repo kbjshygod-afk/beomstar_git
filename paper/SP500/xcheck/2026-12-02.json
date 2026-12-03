@@ -7,64 +7,64 @@
  "index": null,
  "symbols": {
   "date": "2026-12-02",
-  "compared": 21,
+  "compared": 22,
   "missing": [],
   "mismatches": [
    {
     "symbol": "AMZN",
     "field": "volume",
-    "yahoo": 56231652.0,
+    "yahoo": 56801900.0,
     "krx": 55466699.0,
-    "diff_pct": 1.36
-   },
-   {
-    "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 473.0599976,
-    "krx": 473.58,
-    "diff_pct": 0.11
+    "diff_pct": 2.351
    },
    {
     "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 3558945.0,
+    "yahoo": 3586900.0,
     "krx": 3156592.0,
-    "diff_pct": 11.305
+    "diff_pct": 11.997
    },
    {
     "symbol": "APH",
     "field": "volume",
-    "yahoo": 13869204.0,
+    "yahoo": 13896600.0,
     "krx": 13707011.0,
-    "diff_pct": 1.169
-   },
-   {
-    "symbol": "APA",
-    "field": "open",
-    "yahoo": 48.21500015,
-    "krx": 48.27,
-    "diff_pct": 0.114
+    "diff_pct": 1.364
    },
    {
     "symbol": "ANET",
     "field": "volume",
-    "yahoo": 8532915.0,
+    "yahoo": 9401200.0,
     "krx": 7502114.0,
-    "diff_pct": 12.08
+    "diff_pct": 20.2
    },
    {
     "symbol": "LLY",
     "field": "volume",
-    "yahoo": 3179818.0,
+    "yahoo": 3399900.0,
     "krx": 3134644.0,
-    "diff_pct": 1.421
+    "diff_pct": 7.802
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 2844100.0,
+    "krx": 2790018.0,
+    "diff_pct": 1.902
+   },
+   {
+    "symbol": "VRSN",
+    "field": "volume",
+    "yahoo": 887900.0,
+    "krx": 872601.0,
+    "diff_pct": 1.723
    },
    {
     "symbol": "DIS",
     "field": "volume",
-    "yahoo": 11999366.0,
+    "yahoo": 12002000.0,
     "krx": 10269266.0,
-    "diff_pct": 14.418
+    "diff_pct": 14.437
    }
   ],
   "unlisted": [],
@@ -85,5 +85,5 @@
   ]
  },
  "error": null,
- "calls": 22
+ "calls": 0
 }
