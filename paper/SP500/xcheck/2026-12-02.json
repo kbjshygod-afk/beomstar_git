@@ -11,32 +11,11 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "AMZN",
-    "field": "volume",
-    "yahoo": 56801900.0,
-    "krx": 55466699.0,
-    "diff_pct": 2.351
-   },
-   {
     "symbol": "AMGN",
     "field": "volume",
     "yahoo": 3586900.0,
     "krx": 3156592.0,
     "diff_pct": 11.997
-   },
-   {
-    "symbol": "APH",
-    "field": "volume",
-    "yahoo": 13896600.0,
-    "krx": 13707011.0,
-    "diff_pct": 1.364
-   },
-   {
-    "symbol": "ANET",
-    "field": "volume",
-    "yahoo": 9401200.0,
-    "krx": 7502114.0,
-    "diff_pct": 20.2
    },
    {
     "symbol": "LLY",
@@ -85,5 +64,5 @@
   ]
  },
  "error": null,
- "calls": 0
+ "calls": 10
 }
