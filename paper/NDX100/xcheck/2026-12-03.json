@@ -1,0 +1,79 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-03",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-03",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-03",
+  "compared": 12,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 482.1799927,
+    "krx": 481.0,
+    "diff_pct": 0.245
+   },
+   {
+    "symbol": "INTC",
+    "field": "low",
+    "yahoo": 60.95000076,
+    "krx": 60.86,
+    "diff_pct": 0.148
+   },
+   {
+    "symbol": "INTU",
+    "field": "volume",
+    "yahoo": 3557188.0,
+    "krx": 3515994.0,
+    "diff_pct": 1.158
+   },
+   {
+    "symbol": "HON",
+    "field": "open",
+    "yahoo": 232.8899994,
+    "krx": 233.52,
+    "diff_pct": 0.27
+   },
+   {
+    "symbol": "HON",
+    "field": "volume",
+    "yahoo": 3152189.0,
+    "krx": 3004400.0,
+    "diff_pct": 4.688
+   },
+   {
+    "symbol": "KDP",
+    "field": "volume",
+    "yahoo": 20693914.0,
+    "krx": 19620135.0,
+    "diff_pct": 5.189
+   },
+   {
+    "symbol": "LIN",
+    "field": "volume",
+    "yahoo": 1710015.0,
+    "krx": 1690447.0,
+    "diff_pct": 1.144
+   },
+   {
+    "symbol": "HONA",
+    "field": "volume",
+    "yahoo": 2452688.0,
+    "krx": 2418164.0,
+    "diff_pct": 1.408
+   }
+  ],
+  "unlisted": [],
+  "sampled": 12,
+  "focus": [
+   "AMGN",
+   "KDP"
+  ]
+ },
+ "error": null,
+ "calls": 12
+}
