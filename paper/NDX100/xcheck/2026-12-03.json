@@ -11,25 +11,11 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 482.1799927,
-    "krx": 481.0,
-    "diff_pct": 0.245
-   },
-   {
-    "symbol": "INTC",
-    "field": "low",
-    "yahoo": 60.95000076,
-    "krx": 60.86,
-    "diff_pct": 0.148
-   },
-   {
     "symbol": "INTU",
     "field": "volume",
-    "yahoo": 3557188.0,
+    "yahoo": 3557900.0,
     "krx": 3515994.0,
-    "diff_pct": 1.158
+    "diff_pct": 1.178
    },
    {
     "symbol": "HON",
@@ -41,30 +27,30 @@
    {
     "symbol": "HON",
     "field": "volume",
-    "yahoo": 3152189.0,
+    "yahoo": 3163600.0,
     "krx": 3004400.0,
-    "diff_pct": 4.688
+    "diff_pct": 5.032
    },
    {
     "symbol": "KDP",
     "field": "volume",
-    "yahoo": 20693914.0,
+    "yahoo": 20694000.0,
     "krx": 19620135.0,
     "diff_pct": 5.189
    },
    {
     "symbol": "LIN",
     "field": "volume",
-    "yahoo": 1710015.0,
+    "yahoo": 1915100.0,
     "krx": 1690447.0,
-    "diff_pct": 1.144
+    "diff_pct": 11.731
    },
    {
     "symbol": "HONA",
     "field": "volume",
-    "yahoo": 2452688.0,
+    "yahoo": 2536700.0,
     "krx": 2418164.0,
-    "diff_pct": 1.408
+    "diff_pct": 4.673
    }
   ],
   "unlisted": [],
