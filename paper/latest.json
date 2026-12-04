@@ -254,14 +254,14 @@
    "xcheck_kis": null
   },
   "NDX100": {
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-04",
    "start_date": "2026-09-25",
    "regime": {
     "benchmark": "^NDX",
     "mode": "MA200",
-    "close": 27610.9902,
-    "ma200": 28151.3389,
-    "ma20": 27101.8966,
+    "close": 26895.3867,
+    "ma200": 28161.8292,
+    "ma20": 27115.1754,
     "on": false
    },
    "entries_next_open": [],
@@ -275,10 +275,10 @@
      "entry_price": 437.8900146,
      "qty": 24086.34911346862,
      "stop_price": 407.23771357799995,
-     "last_close": 477.519989,
-     "exit_ma": 443.46640197400006,
-     "unrealized_pnl": 910443.6288988814,
-     "price_pnl_pct": 9.050211943334885,
+     "last_close": 485.3500061,
+     "exit_ma": 445.0526019260001,
+     "unrealized_pnl": 1098662.9612830412,
+     "price_pnl_pct": 10.838336092992051,
      "exit_pending": false
     },
     {
@@ -289,19 +289,19 @@
      "entry_price": 35.31999969,
      "qty": 297703.06687467825,
      "stop_price": 32.8475997117,
-     "last_close": 34.99000168,
-     "exit_ma": 34.2190001302,
-     "unrealized_pnl": -140104.42571916617,
-     "price_pnl_pct": -0.9343092097858552,
+     "last_close": 35.15999985,
+     "exit_ma": 34.304600144,
+     "unrealized_pnl": -89596.6671002265,
+     "price_pnl_pct": -0.45300068347765565,
      "exit_pending": false
     }
    ],
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 94081928.0,
-    "return_pct": -5.92,
-    "bench_return_pct": -9.79,
+    "equity": 94321133.0,
+    "return_pct": -5.68,
+    "bench_return_pct": -12.13,
     "mdd_pct": -7.81,
     "closed_trades": 9,
     "win_rate_pct": 0.0,
@@ -311,8 +311,8 @@
    },
    "status_csv": "NDX100/status.csv",
    "audit": {
-    "days": 49,
-    "signal_files": 49,
+    "days": 50,
+    "signal_files": 50,
     "missing_days": [],
     "late": [],
     "uncommitted": [],
@@ -323,14 +323,14 @@
    "xcheck": {
     "source": "Tiingo",
     "status": "mismatch",
-    "checked": "2026-12-03",
+    "checked": "2026-12-04",
     "error": null,
     "mismatched_symbols": [
-     "HON",
-     "HONA",
-     "INTU",
      "KDP",
-     "LIN"
+     "LITE",
+     "MAR",
+     "MDLZ",
+     "MRVL"
     ],
     "index_match": null
    },
@@ -654,7 +654,7 @@
    }
   }
  },
- "updated_at": "2026-12-04T23:29:19Z",
+ "updated_at": "2026-12-04T23:30:26Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }

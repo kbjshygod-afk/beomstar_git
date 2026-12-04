@@ -1,0 +1,65 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-04",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-04",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-04",
+  "compared": 12,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "MRVL",
+    "field": "open",
+    "yahoo": 151.8500061,
+    "krx": 152.26,
+    "diff_pct": 0.269
+   },
+   {
+    "symbol": "MAR",
+    "field": "high",
+    "yahoo": 426.7999878,
+    "krx": 427.32,
+    "diff_pct": 0.122
+   },
+   {
+    "symbol": "MDLZ",
+    "field": "open",
+    "yahoo": 67.06999969,
+    "krx": 66.905,
+    "diff_pct": 0.246
+   },
+   {
+    "symbol": "KDP",
+    "field": "volume",
+    "yahoo": 13718081.0,
+    "krx": 13501495.0,
+    "diff_pct": 1.579
+   },
+   {
+    "symbol": "LITE",
+    "field": "open",
+    "yahoo": 573.7800293,
+    "krx": 573.0,
+    "diff_pct": 0.136
+   },
+   {
+    "symbol": "LITE",
+    "field": "volume",
+    "yahoo": 3728710.0,
+    "krx": 3670278.0,
+    "diff_pct": 1.567
+   }
+  ],
+  "unlisted": [],
+  "sampled": 12,
+  "focus": [
+   "AMGN",
+   "KDP"
+  ]
+ },
+ "error": null,
+ "calls": 12
+}
