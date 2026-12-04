@@ -140,20 +140,6 @@
   "exit_pending": false
  },
  {
-  "symbol": "TECH",
-  "signal_date": "2026-12-01",
-  "exit_signal_date": null,
-  "entry_date": "2026-12-02",
-  "entry_price": 72.98999786,
-  "qty": 98088.80339160579,
-  "stop_price": 65.690998074,
-  "last_close": 72.98999786,
-  "exit_ma": 72.6448001092,
-  "unrealized_pnl": -28638.006198573858,
-  "price_pnl_pct": 0.0,
-  "exit_pending": false
- },
- {
   "symbol": "LYV",
   "signal_date": "2026-12-01",
   "exit_signal_date": null,
