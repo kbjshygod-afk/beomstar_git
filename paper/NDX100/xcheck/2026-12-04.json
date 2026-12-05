@@ -11,46 +11,46 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "MRVL",
-    "field": "open",
-    "yahoo": 151.8500061,
-    "krx": 152.26,
-    "diff_pct": 0.269
+    "symbol": "MCHP",
+    "field": "volume",
+    "yahoo": 15772500.0,
+    "krx": 15280787.0,
+    "diff_pct": 3.118
    },
    {
-    "symbol": "MAR",
-    "field": "high",
-    "yahoo": 426.7999878,
-    "krx": 427.32,
-    "diff_pct": 0.122
+    "symbol": "MRVL",
+    "field": "volume",
+    "yahoo": 28971100.0,
+    "krx": 28462463.0,
+    "diff_pct": 1.756
    },
    {
     "symbol": "MDLZ",
-    "field": "open",
-    "yahoo": 67.06999969,
-    "krx": 66.905,
-    "diff_pct": 0.246
+    "field": "volume",
+    "yahoo": 8015500.0,
+    "krx": 7504530.0,
+    "diff_pct": 6.375
+   },
+   {
+    "symbol": "MPWR",
+    "field": "volume",
+    "yahoo": 858100.0,
+    "krx": 843825.0,
+    "diff_pct": 1.664
    },
    {
     "symbol": "KDP",
     "field": "volume",
-    "yahoo": 13718081.0,
+    "yahoo": 13718800.0,
     "krx": 13501495.0,
-    "diff_pct": 1.579
-   },
-   {
-    "symbol": "LITE",
-    "field": "open",
-    "yahoo": 573.7800293,
-    "krx": 573.0,
-    "diff_pct": 0.136
+    "diff_pct": 1.584
    },
    {
     "symbol": "LITE",
     "field": "volume",
-    "yahoo": 3728710.0,
+    "yahoo": 3738500.0,
     "krx": 3670278.0,
-    "diff_pct": 1.567
+    "diff_pct": 1.825
    }
   ],
   "unlisted": [],
@@ -61,5 +61,5 @@
   ]
  },
  "error": null,
- "calls": 12
+ "calls": 0
 }
