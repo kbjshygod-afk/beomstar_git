@@ -181,13 +181,13 @@
      "signal_date": "2026-12-03",
      "exit_signal_date": null,
      "entry_date": "2026-12-04",
-     "entry_price": 461.2850037,
+     "entry_price": 461.2900085,
      "qty": 15850.395188833485,
-     "stop_price": 415.15650333,
+     "stop_price": 415.16100765,
      "last_close": 466.6099854,
      "exit_ma": 370.84320067999994,
-     "unrealized_pnl": 54988.05977636017,
-     "price_pnl_pct": 1.1543799727474324,
+     "unrealized_pnl": 54908.57306240406,
+     "price_pnl_pct": 1.1532824908346173,
      "exit_pending": false
     },
     {
@@ -196,11 +196,11 @@
      "exit_signal_date": null,
      "entry_date": "2026-12-04",
      "entry_price": 270.9849854,
-     "qty": 21818.61497288887,
+     "qty": 21818.322233209128,
      "stop_price": 243.88648686000002,
      "last_close": 267.3099976,
      "exit_ma": 244.41619964199998,
-     "unrealized_pnl": -103672.8457900947,
+     "unrealized_pnl": -103671.45481474046,
      "price_pnl_pct": -1.3561591962652164,
      "exit_pending": false
     }
@@ -208,7 +208,7 @@
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 98473935.0,
+    "equity": 98473856.0,
     "return_pct": -1.53,
     "bench_return_pct": -5.76,
     "mdd_pct": -6.86,
@@ -244,10 +244,19 @@
     "checked": "2026-12-04",
     "error": null,
     "mismatched_symbols": [
+     "A",
+     "AAPL",
+     "ABBV",
+     "ABT",
      "BDX",
      "CRWD",
+     "DIS",
+     "GWW",
      "KDP",
-     "LYV"
+     "LLY",
+     "LYV",
+     "TRV",
+     "ZTS"
     ],
     "index_match": null
    },
@@ -994,7 +1003,7 @@
    }
   }
  },
- "updated_at": "2026-12-04T23:35:08Z",
+ "updated_at": "2026-12-05T02:27:02Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }

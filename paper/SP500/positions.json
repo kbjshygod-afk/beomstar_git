@@ -158,13 +158,13 @@
   "signal_date": "2026-12-03",
   "exit_signal_date": null,
   "entry_date": "2026-12-04",
-  "entry_price": 461.2850037,
+  "entry_price": 461.2900085,
   "qty": 15850.395188833485,
-  "stop_price": 415.15650333,
+  "stop_price": 415.16100765,
   "last_close": 466.6099854,
   "exit_ma": 370.84320067999994,
-  "unrealized_pnl": 54988.05977636017,
-  "price_pnl_pct": 1.1543799727474324,
+  "unrealized_pnl": 54908.57306240406,
+  "price_pnl_pct": 1.1532824908346173,
   "exit_pending": false
  },
  {
@@ -173,11 +173,11 @@
   "exit_signal_date": null,
   "entry_date": "2026-12-04",
   "entry_price": 270.9849854,
-  "qty": 21818.61497288887,
+  "qty": 21818.322233209128,
   "stop_price": 243.88648686000002,
   "last_close": 267.3099976,
   "exit_ma": 244.41619964199998,
-  "unrealized_pnl": -103672.8457900947,
+  "unrealized_pnl": -103671.45481474046,
   "price_pnl_pct": -1.3561591962652164,
   "exit_pending": false
  }

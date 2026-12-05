@@ -11,39 +11,95 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "BDX",
-    "field": "low",
-    "yahoo": 217.0749969,
-    "krx": 216.81,
-    "diff_pct": 0.122
+    "symbol": "ABT",
+    "field": "volume",
+    "yahoo": 7839900.0,
+    "krx": 7266871.0,
+    "diff_pct": 7.309
+   },
+   {
+    "symbol": "ABBV",
+    "field": "volume",
+    "yahoo": 6295500.0,
+    "krx": 5778290.0,
+    "diff_pct": 8.216
+   },
+   {
+    "symbol": "A",
+    "field": "volume",
+    "yahoo": 1368000.0,
+    "krx": 1267015.0,
+    "diff_pct": 7.382
+   },
+   {
+    "symbol": "AAPL",
+    "field": "volume",
+    "yahoo": 34364000.0,
+    "krx": 33389771.0,
+    "diff_pct": 2.835
    },
    {
     "symbol": "BDX",
     "field": "volume",
-    "yahoo": 1243423.0,
+    "yahoo": 1243400.0,
     "krx": 1226818.0,
-    "diff_pct": 1.335
+    "diff_pct": 1.334
    },
    {
     "symbol": "CRWD",
     "field": "volume",
-    "yahoo": 11690895.0,
+    "yahoo": 11710300.0,
     "krx": 11457498.0,
-    "diff_pct": 1.996
+    "diff_pct": 2.159
    },
    {
     "symbol": "KDP",
     "field": "volume",
-    "yahoo": 13718081.0,
+    "yahoo": 13718800.0,
     "krx": 13501495.0,
-    "diff_pct": 1.579
+    "diff_pct": 1.584
+   },
+   {
+    "symbol": "LLY",
+    "field": "volume",
+    "yahoo": 2974700.0,
+    "krx": 2907417.0,
+    "diff_pct": 2.262
    },
    {
     "symbol": "LYV",
     "field": "volume",
-    "yahoo": 1686060.0,
+    "yahoo": 1686200.0,
     "krx": 1645545.0,
-    "diff_pct": 2.403
+    "diff_pct": 2.411
+   },
+   {
+    "symbol": "TRV",
+    "field": "volume",
+    "yahoo": 1351800.0,
+    "krx": 1115777.0,
+    "diff_pct": 17.46
+   },
+   {
+    "symbol": "GWW",
+    "field": "volume",
+    "yahoo": 223400.0,
+    "krx": 212142.0,
+    "diff_pct": 5.039
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 9799200.0,
+    "krx": 9134247.0,
+    "diff_pct": 6.786
+   },
+   {
+    "symbol": "ZTS",
+    "field": "volume",
+    "yahoo": 5538300.0,
+    "krx": 5410747.0,
+    "diff_pct": 2.303
    }
   ],
   "unlisted": [],
@@ -66,5 +122,5 @@
   ]
  },
  "error": null,
- "calls": 24
+ "calls": 0
 }
