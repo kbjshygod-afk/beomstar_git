@@ -1,0 +1,26 @@
+{
+ "market": "CRYPTO",
+ "as_of": "2026-12-05",
+ "source": "Coinbase/Kraken",
+ "status": "ok",
+ "checked": "2026-12-05",
+ "index": {
+  "yahoo_close": 43018.33594,
+  "krx_close": 43023.47,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-12-05",
+  "compared": 23,
+  "missing": [
+   "GRAM-USD",
+   "LEO-USD"
+  ],
+  "mismatches": [],
+  "venues": {
+   "coinbase": 20,
+   "kraken": 3
+  }
+ },
+ "error": null
+}
