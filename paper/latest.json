@@ -1,14 +1,14 @@
 {
  "markets": {
   "SP500": {
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-07",
    "start_date": "2026-09-25",
    "regime": {
     "benchmark": "^GSPC",
     "mode": "MA200",
-    "close": 7297.0698,
-    "ma200": 7367.2604,
-    "ma20": 7357.9959,
+    "close": 7222.54,
+    "ma200": 7368.8256,
+    "ma20": 7350.28,
     "on": false
    },
    "entries_next_open": [
@@ -30,10 +30,10 @@
      "entry_price": 1339.939941,
      "qty": 5493.013899604515,
      "stop_price": 1205.9459469,
-     "last_close": 1480.640015,
-     "exit_ma": 1373.6554052799997,
-     "unrealized_pnl": 741880.4923508763,
-     "price_pnl_pct": 10.500476155296568,
+     "last_close": 1467.900024,
+     "exit_ma": 1378.15200684,
+     "unrealized_pnl": 672039.5066023273,
+     "price_pnl_pct": 9.549687943812103,
      "exit_pending": false
     },
     {
@@ -44,10 +44,10 @@
      "entry_price": 437.8900146,
      "qty": 16811.52663459441,
      "stop_price": 394.10101313999996,
-     "last_close": 485.3500061,
-     "exit_ma": 445.0526019260001,
-     "unrealized_pnl": 766832.7627836317,
-     "price_pnl_pct": 10.838336092992051,
+     "last_close": 481.2600098,
+     "exit_ma": 446.385602414,
+     "unrealized_pnl": 698211.1992142545,
+     "price_pnl_pct": 9.904312442387454,
      "exit_pending": false
     },
     {
@@ -58,10 +58,10 @@
      "entry_price": 1256.0,
      "qty": 5829.856722531004,
      "stop_price": 1130.4,
-     "last_close": 1424.069946,
-     "exit_ma": 1310.28139402,
-     "unrealized_pnl": 948574.85696044,
-     "price_pnl_pct": 13.381365127388545,
+     "last_close": 1428.540039,
+     "exit_ma": 1315.1829955800004,
+     "unrealized_pnl": 974582.7386833755,
+     "price_pnl_pct": 13.737264251592363,
      "exit_pending": false
     },
     {
@@ -72,10 +72,10 @@
      "entry_price": 370.0,
      "qty": 19007.284918942456,
      "stop_price": 333.0,
-     "last_close": 407.7200012,
-     "exit_ma": 389.3102014179999,
-     "unrealized_pnl": 687390.1186513146,
-     "price_pnl_pct": 10.19459491891892,
+     "last_close": 408.730011,
+     "exit_ma": 390.224001468,
+     "unrealized_pnl": 706549.2676027594,
+     "price_pnl_pct": 10.467570540540528,
      "exit_pending": false
     },
     {
@@ -86,10 +86,10 @@
      "entry_price": 34.40999985,
      "qty": 213478.84197954184,
      "stop_price": 30.968999865,
-     "last_close": 35.15999985,
-     "exit_ma": 34.304600144,
-     "unrealized_pnl": 130405.68553971034,
-     "price_pnl_pct": 2.179598963293805,
+     "last_close": 34.77999878,
+     "exit_ma": 34.3612001044,
+     "unrealized_pnl": 49445.74154187273,
+     "price_pnl_pct": 1.075265712330431,
      "exit_pending": false
     },
     {
@@ -100,10 +100,10 @@
      "entry_price": 242.0200043,
      "qty": 30083.193491035752,
      "stop_price": 217.81800387,
-     "last_close": 301.5400085,
-     "exit_ma": 245.92599974999996,
-     "unrealized_pnl": 1757847.7608577553,
-     "price_pnl_pct": 24.593010140691085,
+     "last_close": 294.9899902,
+     "exit_ma": 247.273799432,
+     "unrealized_pnl": 1561196.3839048091,
+     "price_pnl_pct": 21.8866147255911,
      "exit_pending": false
     },
     {
@@ -114,10 +114,10 @@
      "entry_price": 437.7799988,
      "qty": 16515.049935881743,
      "stop_price": 394.00199892,
-     "last_close": 465.6300049,
-     "exit_ma": 423.249000856,
-     "unrealized_pnl": 430104.5188087495,
-     "price_pnl_pct": 6.361644245132214,
+     "last_close": 464.6199951,
+     "exit_ma": 424.57920105,
+     "unrealized_pnl": 413457.51725058537,
+     "price_pnl_pct": 6.130932517148158,
      "exit_pending": false
     },
     {
@@ -128,10 +128,10 @@
      "entry_price": 209.2899933,
      "qty": 31722.005849846617,
      "stop_price": 188.36099397,
-     "last_close": 217.5800018,
-     "exit_ma": 200.77080078599997,
-     "unrealized_pnl": 235893.35316890478,
-     "price_pnl_pct": 3.9610152254708764,
+     "last_close": 219.9100037,
+     "exit_ma": 201.49260071400005,
+     "unrealized_pnl": 309657.86240305565,
+     "price_pnl_pct": 5.074303951444592,
      "exit_pending": false
     },
     {
@@ -142,10 +142,10 @@
      "entry_price": 130.7200012,
      "qty": 54661.03057478775,
      "stop_price": 117.64800108000001,
-     "last_close": 130.0299988,
-     "exit_ma": 114.57520003399999,
-     "unrealized_pnl": -66221.96972783096,
-     "price_pnl_pct": -0.5278476083735106,
+     "last_close": 132.9400024,
+     "exit_ma": 115.11100005199998,
+     "unrealized_pnl": 92523.69843300711,
+     "price_pnl_pct": 1.698287316111191,
      "exit_pending": false
     },
     {
@@ -156,10 +156,10 @@
      "entry_price": 331.5299988,
      "qty": 21836.403625344334,
      "stop_price": 298.37699892,
-     "last_close": 337.4200134,
-     "exit_ma": 306.602802728,
-     "unrealized_pnl": 99401.81122161541,
-     "price_pnl_pct": 1.776615878297405,
+     "last_close": 326.4100037,
+     "exit_ma": 307.386002802,
+     "unrealized_pnl": -140536.3664750848,
+     "price_pnl_pct": -1.544353487929362,
      "exit_pending": false
     },
     {
@@ -170,10 +170,10 @@
      "entry_price": 189.5899963,
      "qty": 37862.931354043656,
      "stop_price": 170.63099667,
-     "last_close": 191.6499939,
-     "exit_ma": 176.38559906000003,
-     "unrealized_pnl": 49127.820561576635,
-     "price_pnl_pct": 1.0865539533743807,
+     "last_close": 191.3699951,
+     "exit_ma": 176.79559906000003,
+     "unrealized_pnl": 38547.44836864993,
+     "price_pnl_pct": 0.9388674691376719,
      "exit_pending": false
     },
     {
@@ -184,51 +184,38 @@
      "entry_price": 461.2900085,
      "qty": 15850.395188833485,
      "stop_price": 415.16100765,
-     "last_close": 466.6099854,
-     "exit_ma": 370.84320067999994,
-     "unrealized_pnl": 54908.57306240406,
-     "price_pnl_pct": 1.1532824908346173,
-     "exit_pending": false
-    },
-    {
-     "symbol": "CRWD",
-     "signal_date": "2026-12-03",
-     "exit_signal_date": null,
-     "entry_date": "2026-12-04",
-     "entry_price": 270.9849854,
-     "qty": 21818.322233209128,
-     "stop_price": 243.88648686000002,
-     "last_close": 267.3099976,
-     "exit_ma": 244.41619964199998,
-     "unrealized_pnl": -103671.45481474046,
-     "price_pnl_pct": -1.3561591962652164,
+     "last_close": 455.1400146,
+     "exit_ma": 372.45120116799995,
+     "unrealized_pnl": -126531.38978200871,
+     "price_pnl_pct": -1.3332163685916942,
      "exit_pending": false
     }
    ],
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 98473856.0,
-    "return_pct": -1.53,
-    "bench_return_pct": -5.76,
+    "equity": 97363974.0,
+    "return_pct": -2.64,
+    "bench_return_pct": -6.73,
     "mdd_pct": -6.86,
-    "closed_trades": 13,
+    "closed_trades": 14,
     "win_rate_pct": 0.0,
     "avg_win_pct": null,
-    "avg_loss_pct": -7.9,
-    "open_positions": 13
+    "avg_loss_pct": -8.08,
+    "open_positions": 12
    },
    "status_csv": "SP500/status.csv",
    "audit": {
-    "days": 50,
-    "signal_files": 50,
+    "days": 51,
+    "signal_files": 51,
     "missing_days": [],
     "late": [],
     "uncommitted": [],
     "mismatched": [
      "2026-12-01",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-07"
     ],
     "revised": [
      "2026-10-22",
@@ -241,22 +228,17 @@
    "xcheck": {
     "source": "Tiingo",
     "status": "mismatch",
-    "checked": "2026-12-04",
+    "checked": "2026-12-07",
     "error": null,
     "mismatched_symbols": [
-     "A",
-     "AAPL",
-     "ABBV",
-     "ABT",
-     "BDX",
-     "CRWD",
-     "DIS",
-     "GWW",
-     "KDP",
+     "ALLE",
+     "AMCR",
+     "AMGN",
+     "ANET",
+     "BIIB",
      "LLY",
      "LYV",
-     "TRV",
-     "ZTS"
+     "VRSN"
     ],
     "index_match": null
    },
@@ -650,7 +632,7 @@
    }
   }
  },
- "updated_at": "2026-12-07T11:11:12Z",
+ "updated_at": "2026-12-07T23:52:05Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }
