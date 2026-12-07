@@ -1,0 +1,37 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-07",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-07",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-07",
+  "compared": 12,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 484.5499878,
+    "krx": 484.05,
+    "diff_pct": 0.103
+   },
+   {
+    "symbol": "TER",
+    "field": "open",
+    "yahoo": 225.7599945,
+    "krx": 226.185,
+    "diff_pct": 0.188
+   }
+  ],
+  "unlisted": [],
+  "sampled": 12,
+  "focus": [
+   "AMGN",
+   "KDP"
+  ]
+ },
+ "error": null,
+ "calls": 12
+}
