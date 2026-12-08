@@ -1,0 +1,28 @@
+{
+ "market": "KOSDAQ",
+ "as_of": "2026-12-07",
+ "source": "KIS",
+ "status": "ok",
+ "checked": "2026-12-07",
+ "index": {
+  "yahoo_close": 707.2700195,
+  "krx_close": 707.27,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-12-07",
+  "compared": 150,
+  "missing": [],
+  "mismatches": []
+ },
+ "error": null,
+ "calls": 151,
+ "guard": {
+  "close_mismatched": 132,
+  "compared": 150,
+  "share_pct": 88.0,
+  "blocked": false,
+  "late": false,
+  "enforced": false
+ }
+}
