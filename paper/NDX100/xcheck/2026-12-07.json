@@ -11,18 +11,25 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 484.5499878,
-    "krx": 484.05,
-    "diff_pct": 0.103
+    "symbol": "SNPS",
+    "field": "volume",
+    "yahoo": 2333200.0,
+    "krx": 2261774.0,
+    "diff_pct": 3.061
    },
    {
-    "symbol": "TER",
-    "field": "open",
-    "yahoo": 225.7599945,
-    "krx": 226.185,
-    "diff_pct": 0.188
+    "symbol": "TMUS",
+    "field": "volume",
+    "yahoo": 4555600.0,
+    "krx": 4383268.0,
+    "diff_pct": 3.783
+   },
+   {
+    "symbol": "TRI",
+    "field": "volume",
+    "yahoo": 927900.0,
+    "krx": 865101.0,
+    "diff_pct": 6.768
    }
   ],
   "unlisted": [],
@@ -33,5 +40,5 @@
   ]
  },
  "error": null,
- "calls": 12
+ "calls": 0
 }
