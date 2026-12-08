@@ -1,0 +1,44 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-08",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-08",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-08",
+  "compared": 12,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "XEL",
+    "field": "open",
+    "yahoo": 80.57460022,
+    "krx": 80.67,
+    "diff_pct": 0.118
+   },
+   {
+    "symbol": "WMT",
+    "field": "volume",
+    "yahoo": 17508149.0,
+    "krx": 16955596.0,
+    "diff_pct": 3.156
+   },
+   {
+    "symbol": "TSLA",
+    "field": "open",
+    "yahoo": 359.5450134,
+    "krx": 360.03,
+    "diff_pct": 0.135
+   }
+  ],
+  "unlisted": [],
+  "sampled": 12,
+  "focus": [
+   "AMGN",
+   "KDP"
+  ]
+ },
+ "error": null,
+ "calls": 12
+}
