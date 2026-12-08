@@ -1,0 +1,90 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-08",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-08",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-08",
+  "compared": 22,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "APD",
+    "field": "volume",
+    "yahoo": 687874.0,
+    "krx": 645513.0,
+    "diff_pct": 6.158
+   },
+   {
+    "symbol": "AON",
+    "field": "volume",
+    "yahoo": 1189495.0,
+    "krx": 1172203.0,
+    "diff_pct": 1.454
+   },
+   {
+    "symbol": "APO",
+    "field": "volume",
+    "yahoo": 2146267.0,
+    "krx": 2111331.0,
+    "diff_pct": 1.628
+   },
+   {
+    "symbol": "BDX",
+    "field": "volume",
+    "yahoo": 1683884.0,
+    "krx": 1636964.0,
+    "diff_pct": 2.786
+   },
+   {
+    "symbol": "CPAY",
+    "field": "volume",
+    "yahoo": 476176.0,
+    "krx": 455710.0,
+    "diff_pct": 4.298
+   },
+   {
+    "symbol": "TRV",
+    "field": "volume",
+    "yahoo": 836810.0,
+    "krx": 809904.0,
+    "diff_pct": 3.215
+   },
+   {
+    "symbol": "GWW",
+    "field": "volume",
+    "yahoo": 200988.0,
+    "krx": 197779.0,
+    "diff_pct": 1.597
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 12301371.0,
+    "krx": 12160796.0,
+    "diff_pct": 1.143
+   }
+  ],
+  "unlisted": [],
+  "sampled": 23,
+  "focus": [
+   "AMGN",
+   "BDX",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "GWW",
+   "KDP",
+   "LLY",
+   "LYV",
+   "PANW",
+   "TECH",
+   "TRV",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 23
+}
