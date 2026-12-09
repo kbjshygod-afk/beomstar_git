@@ -1,0 +1,58 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-09",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-09",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-09",
+  "compared": 12,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "ADBE",
+    "field": "open",
+    "yahoo": 217.6100006,
+    "krx": 217.85,
+    "diff_pct": 0.11
+   },
+   {
+    "symbol": "ADBE",
+    "field": "volume",
+    "yahoo": 12098561.0,
+    "krx": 10895266.0,
+    "diff_pct": 9.946
+   },
+   {
+    "symbol": "AEP",
+    "field": "volume",
+    "yahoo": 5361024.0,
+    "krx": 4539412.0,
+    "diff_pct": 15.326
+   },
+   {
+    "symbol": "KDP",
+    "field": "open",
+    "yahoo": 34.59000015,
+    "krx": 34.64,
+    "diff_pct": 0.144
+   },
+   {
+    "symbol": "ALAB",
+    "field": "open",
+    "yahoo": 180.2200012,
+    "krx": 180.59,
+    "diff_pct": 0.205
+   }
+  ],
+  "unlisted": [],
+  "sampled": 12,
+  "focus": [
+   "AMGN",
+   "KDP"
+  ]
+ },
+ "error": null,
+ "calls": 12
+}

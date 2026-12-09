@@ -247,18 +247,20 @@
    "xcheck_kis": null
   },
   "NDX100": {
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-09",
    "start_date": "2026-09-25",
    "regime": {
     "benchmark": "^NDX",
     "mode": "MA200",
-    "close": 26691.3809,
-    "ma200": 28178.9492,
-    "ma20": 27027.5726,
+    "close": 26852.4395,
+    "ma200": 28188.3262,
+    "ma20": 26983.1551,
     "on": false
    },
    "entries_next_open": [],
-   "exits_next_open": [],
+   "exits_next_open": [
+    "KDP"
+   ],
    "positions": [
     {
      "symbol": "AMGN",
@@ -268,33 +270,33 @@
      "entry_price": 437.8900146,
      "qty": 24086.34911346862,
      "stop_price": 407.23771357799995,
-     "last_close": 481.1199951,
-     "exit_ma": 447.645402218,
-     "unrealized_pnl": 996981.2106266282,
-     "price_pnl_pct": 9.872337586754366,
+     "last_close": 481.9200134,
+     "exit_ma": 448.811002194,
+     "unrealized_pnl": 1016212.19165745,
+     "price_pnl_pct": 10.055036043747245,
      "exit_pending": false
     },
     {
      "symbol": "KDP",
      "signal_date": "2026-10-22",
-     "exit_signal_date": null,
+     "exit_signal_date": "2026-12-09",
      "entry_date": "2026-10-23",
      "entry_price": 35.31999969,
      "qty": 297703.06687467825,
      "stop_price": 32.8475997117,
-     "last_close": 34.59000015,
-     "exit_ma": 34.4238001258,
-     "unrealized_pnl": -258947.94459025748,
-     "price_pnl_pct": -2.066816382806147,
-     "exit_pending": false
+     "last_close": 34.18000031,
+     "exit_ma": 34.486800118199994,
+     "unrealized_pnl": -380762.03795681335,
+     "price_pnl_pct": -3.227631342031889,
+     "exit_pending": true
     }
    ],
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 94049557.0,
-    "return_pct": -5.95,
-    "bench_return_pct": -12.8,
+    "equity": 93946768.0,
+    "return_pct": -6.05,
+    "bench_return_pct": -12.27,
     "mdd_pct": -7.81,
     "closed_trades": 9,
     "win_rate_pct": 0.0,
@@ -304,8 +306,8 @@
    },
    "status_csv": "NDX100/status.csv",
    "audit": {
-    "days": 52,
-    "signal_files": 52,
+    "days": 53,
+    "signal_files": 53,
     "missing_days": [],
     "late": [],
     "uncommitted": [],
@@ -316,16 +318,13 @@
    "xcheck": {
     "source": "Tiingo",
     "status": "mismatch",
-    "checked": "2026-12-08",
+    "checked": "2026-12-09",
     "error": null,
     "mismatched_symbols": [
-     "AAPL",
-     "ABNB",
-     "AMGN",
-     "KDP",
-     "TSLA",
-     "TXN",
-     "WMT"
+     "ADBE",
+     "AEP",
+     "ALAB",
+     "KDP"
     ],
     "index_match": null
    },
@@ -635,7 +634,7 @@
    }
   }
  },
- "updated_at": "2026-12-09T23:55:16Z",
+ "updated_at": "2026-12-09T23:56:17Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }
