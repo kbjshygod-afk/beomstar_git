@@ -29,3 +29,13 @@ Consequences: Claude's H1-H4 stay exactly as written in round 1 (no edits after 
 decision runs use the delisted-filled data, path noise, KOSPI and the unseen 2026-09-29..12-08
 period, with criteria fixed in `prereg.md` before those runs. Codex and Antigravity are told about
 this disclosure; their own hypotheses were not seen by anyone when it happened.
+
+## 2026-12-09 18:30 UTC: baseline reproduced on delisted-inclusive data
+
+- KRX Open API history (run 48341220534): 2014-01-02..2026-12-08, 6,752 calls, 404 holidays, no gaps.
+- Delisted members rebuilt from it: KOSDAQ 74 of 767 (still missing 0), KOSPI 41 of 440 (still missing 0).
+  Check against 30 surviving members: median return correlation 0.995 / 0.994, returns differ on ~1% of days.
+- `redesign_study.py --check-only` (run 48373875557): day loop = engine on both markets.
+  - KOSDAQ V0_base: 1,122 trades, CAGR 10.00%, PF 1.20, MDD -41.0%. Same as the 11-13 record (1,122 / 10.0%).
+  - KOSPI V0_base: 653 trades, CAGR 13.84%, PF 1.46, MDD -34.0%, half 2 -8.6%.
+- Only V0_base was run. No hypothesis was run on this data. Decision runs wait for prereg.md.
