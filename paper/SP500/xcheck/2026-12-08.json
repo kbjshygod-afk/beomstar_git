@@ -11,13 +11,6 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "APD",
-    "field": "volume",
-    "yahoo": 687874.0,
-    "krx": 645513.0,
-    "diff_pct": 6.158
-   },
-   {
     "symbol": "AON",
     "field": "volume",
     "yahoo": 1189495.0,
@@ -30,6 +23,13 @@
     "yahoo": 2146267.0,
     "krx": 2111331.0,
     "diff_pct": 1.628
+   },
+   {
+    "symbol": "APD",
+    "field": "volume",
+    "yahoo": 687874.0,
+    "krx": 645513.0,
+    "diff_pct": 6.158
    },
    {
     "symbol": "BDX",
@@ -86,5 +86,5 @@
   ]
  },
  "error": null,
- "calls": 23
+ "calls": 0
 }
