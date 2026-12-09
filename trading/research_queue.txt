@@ -1,2 +1,2 @@
-tools/robustness.py --data DATA --out OUT --markets KOSDAQ --parts pit --jobs 4
+tools/redesign_study.py --data DATA --out OUT --check-only
 KOSDAQ KOSPI
