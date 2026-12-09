@@ -11,25 +11,53 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "XEL",
-    "field": "open",
-    "yahoo": 80.57460022,
-    "krx": 80.67,
-    "diff_pct": 0.118
+    "symbol": "AAPL",
+    "field": "volume",
+    "yahoo": 38035600.0,
+    "krx": 36962799.0,
+    "diff_pct": 2.821
+   },
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 1939700.0,
+    "krx": 1863051.0,
+    "diff_pct": 3.952
+   },
+   {
+    "symbol": "TXN",
+    "field": "volume",
+    "yahoo": 5420100.0,
+    "krx": 5307844.0,
+    "diff_pct": 2.071
    },
    {
     "symbol": "WMT",
     "field": "volume",
-    "yahoo": 17508149.0,
+    "yahoo": 17915800.0,
     "krx": 16955596.0,
-    "diff_pct": 3.156
+    "diff_pct": 5.36
+   },
+   {
+    "symbol": "KDP",
+    "field": "volume",
+    "yahoo": 10993000.0,
+    "krx": 10881995.0,
+    "diff_pct": 1.01
    },
    {
     "symbol": "TSLA",
-    "field": "open",
-    "yahoo": 359.5450134,
-    "krx": 360.03,
-    "diff_pct": 0.135
+    "field": "volume",
+    "yahoo": 41035300.0,
+    "krx": 40090425.0,
+    "diff_pct": 2.303
+   },
+   {
+    "symbol": "ABNB",
+    "field": "volume",
+    "yahoo": 2980300.0,
+    "krx": 2942797.0,
+    "diff_pct": 1.258
    }
   ],
   "unlisted": [],
