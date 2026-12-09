@@ -1,0 +1,2 @@
+tools/robustness.py --data DATA --out OUT --markets KOSDAQ --parts pit --jobs 4
+KOSDAQ KOSPI
