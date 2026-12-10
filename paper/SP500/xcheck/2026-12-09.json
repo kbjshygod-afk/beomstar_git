@@ -13,51 +13,100 @@
    {
     "symbol": "AXP",
     "field": "volume",
-    "yahoo": 2280541.0,
+    "yahoo": 2307800.0,
     "krx": 2253962.0,
-    "diff_pct": 1.165
+    "diff_pct": 2.333
    },
    {
-    "symbol": "AVGO",
-    "field": "open",
-    "yahoo": 311.2099915,
-    "krx": 311.56,
-    "diff_pct": 0.112
+    "symbol": "ATO",
+    "field": "volume",
+    "yahoo": 1763400.0,
+    "krx": 1476150.0,
+    "diff_pct": 16.29
+   },
+   {
+    "symbol": "AVY",
+    "field": "volume",
+    "yahoo": 485600.0,
+    "krx": 473625.0,
+    "diff_pct": 2.466
+   },
+   {
+    "symbol": "BALL",
+    "field": "volume",
+    "yahoo": 1991600.0,
+    "krx": 1960517.0,
+    "diff_pct": 1.561
+   },
+   {
+    "symbol": "BAC",
+    "field": "volume",
+    "yahoo": 61804900.0,
+    "krx": 56785787.0,
+    "diff_pct": 8.121
+   },
+   {
+    "symbol": "BIIB",
+    "field": "volume",
+    "yahoo": 1410600.0,
+    "krx": 1377031.0,
+    "diff_pct": 2.38
    },
    {
     "symbol": "AVGO",
     "field": "volume",
-    "yahoo": 34105660.0,
+    "yahoo": 36999500.0,
     "krx": 32856467.0,
-    "diff_pct": 3.663
-   },
-   {
-    "symbol": "KDP",
-    "field": "open",
-    "yahoo": 34.59000015,
-    "krx": 34.64,
-    "diff_pct": 0.144
+    "diff_pct": 11.198
    },
    {
     "symbol": "LLY",
     "field": "volume",
-    "yahoo": 2170617.0,
+    "yahoo": 2202100.0,
     "krx": 2147861.0,
-    "diff_pct": 1.048
+    "diff_pct": 2.463
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 2811100.0,
+    "krx": 2748940.0,
+    "diff_pct": 2.211
+   },
+   {
+    "symbol": "PANW",
+    "field": "volume",
+    "yahoo": 8079800.0,
+    "krx": 7785938.0,
+    "diff_pct": 3.637
+   },
+   {
+    "symbol": "TRV",
+    "field": "volume",
+    "yahoo": 1486800.0,
+    "krx": 1410138.0,
+    "diff_pct": 5.156
    },
    {
     "symbol": "VRSN",
-    "field": "open",
-    "yahoo": 331.5799866,
-    "krx": 330.71,
-    "diff_pct": 0.262
+    "field": "volume",
+    "yahoo": 832800.0,
+    "krx": 817510.0,
+    "diff_pct": 1.836
    },
    {
     "symbol": "GWW",
     "field": "volume",
-    "yahoo": 223264.0,
+    "yahoo": 223300.0,
     "krx": 217167.0,
-    "diff_pct": 2.731
+    "diff_pct": 2.747
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 10883900.0,
+    "krx": 10755151.0,
+    "diff_pct": 1.183
    }
   ],
   "unlisted": [],
@@ -79,5 +128,5 @@
   ]
  },
  "error": null,
- "calls": 23
+ "calls": 0
 }
