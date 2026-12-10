@@ -1,0 +1,19 @@
+{
+ "market": "KOSPI",
+ "as_of": "2026-12-09",
+ "source": "KRX Open API",
+ "status": "ok",
+ "checked": "2026-12-09",
+ "index": {
+  "yahoo_close": 5260.879883,
+  "krx_close": 5260.88,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-12-09",
+  "compared": 200,
+  "missing": [],
+  "mismatches": []
+ },
+ "error": null
+}
