@@ -11,39 +11,53 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "ADBE",
-    "field": "open",
-    "yahoo": 217.6100006,
-    "krx": 217.85,
-    "diff_pct": 0.11
+    "symbol": "AMAT",
+    "field": "volume",
+    "yahoo": 5610000.0,
+    "krx": 5539515.0,
+    "diff_pct": 1.256
    },
    {
     "symbol": "ADBE",
     "field": "volume",
-    "yahoo": 12098561.0,
+    "yahoo": 12628700.0,
     "krx": 10895266.0,
-    "diff_pct": 9.946
+    "diff_pct": 13.726
+   },
+   {
+    "symbol": "AMZN",
+    "field": "volume",
+    "yahoo": 28674300.0,
+    "krx": 27866038.0,
+    "diff_pct": 2.819
+   },
+   {
+    "symbol": "ADI",
+    "field": "volume",
+    "yahoo": 4081400.0,
+    "krx": 3461018.0,
+    "diff_pct": 15.2
    },
    {
     "symbol": "AEP",
     "field": "volume",
-    "yahoo": 5361024.0,
+    "yahoo": 5362300.0,
     "krx": 4539412.0,
-    "diff_pct": 15.326
+    "diff_pct": 15.346
    },
    {
-    "symbol": "KDP",
-    "field": "open",
-    "yahoo": 34.59000015,
-    "krx": 34.64,
-    "diff_pct": 0.144
+    "symbol": "AMD",
+    "field": "volume",
+    "yahoo": 24143300.0,
+    "krx": 23717095.0,
+    "diff_pct": 1.765
    },
    {
     "symbol": "ALAB",
-    "field": "open",
-    "yahoo": 180.2200012,
-    "krx": 180.59,
-    "diff_pct": 0.205
+    "field": "volume",
+    "yahoo": 3351200.0,
+    "krx": 3238047.0,
+    "diff_pct": 3.376
    }
   ],
   "unlisted": [],
@@ -54,5 +68,5 @@
   ]
  },
  "error": null,
- "calls": 12
+ "calls": 0
 }
