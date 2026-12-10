@@ -1,0 +1,46 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-10",
+ "regime": {
+  "benchmark": "^GSPC",
+  "mode": "MA200",
+  "close": 7046.5698,
+  "ma200": 7373.2644,
+  "ma20": 7293.8534,
+  "on": false
+ },
+ "entries_next_open": [
+  {
+   "symbol": "TECH",
+   "signal_close": 72.99,
+   "rs": null,
+   "desired_qty": 98088.803392,
+   "est_stop_from_close": 65.691
+  }
+ ],
+ "exits_next_open": [
+  "TRV"
+ ],
+ "positions": [
+  "AMGN",
+  "BDX",
+  "BIIB",
+  "CPAY",
+  "DIS",
+  "GWW",
+  "LLY",
+  "LYV",
+  "PANW",
+  "TRV",
+  "VRSN"
+ ],
+ "watchlist": [],
+ "coverage": {
+  "requested": 503,
+  "loaded": 502,
+  "failed": [
+   "WBD"
+  ]
+ },
+ "generated_at": "2026-12-10T22:56:57Z"
+}
