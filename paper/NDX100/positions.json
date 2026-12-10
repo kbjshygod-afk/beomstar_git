@@ -7,24 +7,10 @@
   "entry_price": 437.8900146,
   "qty": 24086.34911346862,
   "stop_price": 407.23771357799995,
-  "last_close": 481.9200134,
-  "exit_ma": 448.811002194,
-  "unrealized_pnl": 1016212.19165745,
-  "price_pnl_pct": 10.055036043747245,
+  "last_close": 471.6700134,
+  "exit_ma": 449.81420226599994,
+  "unrealized_pnl": 769820.8834012225,
+  "price_pnl_pct": 7.7142656086499395,
   "exit_pending": false
- },
- {
-  "symbol": "KDP",
-  "signal_date": "2026-10-22",
-  "exit_signal_date": "2026-12-09",
-  "entry_date": "2026-10-23",
-  "entry_price": 35.31999969,
-  "qty": 297703.06687467825,
-  "stop_price": 32.8475997117,
-  "last_close": 34.18000031,
-  "exit_ma": 34.486800118199994,
-  "unrealized_pnl": -380762.03795681335,
-  "price_pnl_pct": -3.227631342031889,
-  "exit_pending": true
  }
 ]

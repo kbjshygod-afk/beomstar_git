@@ -1,0 +1,85 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-10",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-10",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-10",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 474.2799988,
+    "krx": 473.68,
+    "diff_pct": 0.127
+   },
+   {
+    "symbol": "INTC",
+    "field": "open",
+    "yahoo": 55.75999832,
+    "krx": 55.67,
+    "diff_pct": 0.161
+   },
+   {
+    "symbol": "KLAC",
+    "field": "volume",
+    "yahoo": 12085638.0,
+    "krx": 11883298.0,
+    "diff_pct": 1.674
+   },
+   {
+    "symbol": "IDXX",
+    "field": "open",
+    "yahoo": 709.4699707,
+    "krx": 708.59,
+    "diff_pct": 0.124
+   },
+   {
+    "symbol": "INTU",
+    "field": "open",
+    "yahoo": 279.9100037,
+    "krx": 279.02,
+    "diff_pct": 0.318
+   },
+   {
+    "symbol": "ISRG",
+    "field": "open",
+    "yahoo": 406.4899902,
+    "krx": 407.09,
+    "diff_pct": 0.147
+   },
+   {
+    "symbol": "ISRG",
+    "field": "volume",
+    "yahoo": 2178070.0,
+    "krx": 2133281.0,
+    "diff_pct": 2.056
+   },
+   {
+    "symbol": "KDP",
+    "field": "open",
+    "yahoo": 33.90000153,
+    "krx": 33.62,
+    "diff_pct": 0.826
+   },
+   {
+    "symbol": "LITE",
+    "field": "open",
+    "yahoo": 575.414978,
+    "krx": 577.0,
+    "diff_pct": 0.275
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
