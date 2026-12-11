@@ -12,66 +12,45 @@
   "mismatches": [
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 474.2799988,
-    "krx": 473.68,
-    "diff_pct": 0.127
-   },
-   {
-    "symbol": "INTC",
-    "field": "open",
-    "yahoo": 55.75999832,
-    "krx": 55.67,
-    "diff_pct": 0.161
+    "field": "volume",
+    "yahoo": 2309800.0,
+    "krx": 2175549.0,
+    "diff_pct": 5.812
    },
    {
     "symbol": "KLAC",
     "field": "volume",
-    "yahoo": 12085638.0,
+    "yahoo": 12165300.0,
     "krx": 11883298.0,
-    "diff_pct": 1.674
+    "diff_pct": 2.318
    },
    {
-    "symbol": "IDXX",
-    "field": "open",
-    "yahoo": 709.4699707,
-    "krx": 708.59,
-    "diff_pct": 0.124
-   },
-   {
-    "symbol": "INTU",
-    "field": "open",
-    "yahoo": 279.9100037,
-    "krx": 279.02,
-    "diff_pct": 0.318
-   },
-   {
-    "symbol": "ISRG",
-    "field": "open",
-    "yahoo": 406.4899902,
-    "krx": 407.09,
-    "diff_pct": 0.147
+    "symbol": "LRCX",
+    "field": "volume",
+    "yahoo": 14759200.0,
+    "krx": 14585809.0,
+    "diff_pct": 1.175
    },
    {
     "symbol": "ISRG",
     "field": "volume",
-    "yahoo": 2178070.0,
+    "yahoo": 2178500.0,
     "krx": 2133281.0,
-    "diff_pct": 2.056
-   },
-   {
-    "symbol": "KDP",
-    "field": "open",
-    "yahoo": 33.90000153,
-    "krx": 33.62,
-    "diff_pct": 0.826
+    "diff_pct": 2.076
    },
    {
     "symbol": "LITE",
-    "field": "open",
-    "yahoo": 575.414978,
-    "krx": 577.0,
-    "diff_pct": 0.275
+    "field": "volume",
+    "yahoo": 3576000.0,
+    "krx": 3537036.0,
+    "diff_pct": 1.09
+   },
+   {
+    "symbol": "LIN",
+    "field": "volume",
+    "yahoo": 1986300.0,
+    "krx": 1912962.0,
+    "diff_pct": 3.692
    }
   ],
   "unlisted": [],
