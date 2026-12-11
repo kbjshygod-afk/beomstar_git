@@ -12,38 +12,73 @@
   "mismatches": [
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 474.2799988,
-    "krx": 473.68,
-    "diff_pct": 0.127
-   },
-   {
-    "symbol": "CTAS",
-    "field": "open",
-    "yahoo": 222.7700043,
-    "krx": 222.27,
-    "diff_pct": 0.224
+    "field": "volume",
+    "yahoo": 2309800.0,
+    "krx": 2175549.0,
+    "diff_pct": 5.812
    },
    {
     "symbol": "CSCO",
     "field": "volume",
-    "yahoo": 27818750.0,
+    "yahoo": 27832200.0,
     "krx": 27445399.0,
-    "diff_pct": 1.342
+    "diff_pct": 1.39
    },
    {
-    "symbol": "CRWD",
-    "field": "open",
-    "yahoo": 246.4750061,
-    "krx": 246.125,
-    "diff_pct": 0.142
+    "symbol": "CTSH",
+    "field": "volume",
+    "yahoo": 3725200.0,
+    "krx": 3645361.0,
+    "diff_pct": 2.143
+   },
+   {
+    "symbol": "CSGP",
+    "field": "volume",
+    "yahoo": 3587900.0,
+    "krx": 3539341.0,
+    "diff_pct": 1.353
    },
    {
     "symbol": "CSX",
     "field": "volume",
-    "yahoo": 11942817.0,
+    "yahoo": 12039700.0,
     "krx": 11718389.0,
-    "diff_pct": 1.879
+    "diff_pct": 2.669
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 3063000.0,
+    "krx": 3002422.0,
+    "diff_pct": 1.978
+   },
+   {
+    "symbol": "CRM",
+    "field": "volume",
+    "yahoo": 11502700.0,
+    "krx": 11221317.0,
+    "diff_pct": 2.446
+   },
+   {
+    "symbol": "TRV",
+    "field": "volume",
+    "yahoo": 1622800.0,
+    "krx": 1598692.0,
+    "diff_pct": 1.486
+   },
+   {
+    "symbol": "VRSN",
+    "field": "volume",
+    "yahoo": 553100.0,
+    "krx": 539913.0,
+    "diff_pct": 2.384
+   },
+   {
+    "symbol": "GWW",
+    "field": "volume",
+    "yahoo": 287800.0,
+    "krx": 267762.0,
+    "diff_pct": 6.962
    }
   ],
   "unlisted": [],
