@@ -1,9 +1,9 @@
 {
  "market": "SP500",
  "start_date": "2026-09-25",
- "as_of": "2026-12-10",
- "days": 54,
- "signal_files": 54,
+ "as_of": "2026-12-11",
+ "days": 55,
+ "signal_files": 55,
  "missing_days": [],
  "late": [],
  "uncommitted": [],
@@ -14,7 +14,8 @@
   "2026-12-07",
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ],
  "revised": [
   "2026-10-22",
@@ -845,6 +846,23 @@
    "compared_file": "2026-12-10.json",
    "revisions_after_open": [],
    "deadline": "2026-12-11T14:30:00Z",
+   "on_time": true,
+   "entries_match": false,
+   "exits_match": true,
+   "entries_only_committed": [
+    "TECH"
+   ],
+   "entries_only_recomputed": [],
+   "exits_only_committed": [],
+   "exits_only_recomputed": [],
+   "revisions": []
+  },
+  {
+   "date": "2026-12-11",
+   "committed_at": "2026-12-11T23:32:51Z",
+   "compared_file": "2026-12-11.json",
+   "revisions_after_open": [],
+   "deadline": "2026-12-14T14:30:00Z",
    "on_time": true,
    "entries_match": false,
    "exits_match": true,

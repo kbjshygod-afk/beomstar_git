@@ -1,0 +1,102 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-11",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-11",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-11",
+  "compared": 20,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "BDX",
+    "field": "volume",
+    "yahoo": 2418814.0,
+    "krx": 2293566.0,
+    "diff_pct": 5.178
+   },
+   {
+    "symbol": "CPAY",
+    "field": "high",
+    "yahoo": 451.8999939,
+    "krx": 467.86,
+    "diff_pct": 3.411
+   },
+   {
+    "symbol": "INTU",
+    "field": "open",
+    "yahoo": 274.980011,
+    "krx": 274.2,
+    "diff_pct": 0.284
+   },
+   {
+    "symbol": "INTU",
+    "field": "volume",
+    "yahoo": 3807040.0,
+    "krx": 3757044.0,
+    "diff_pct": 1.313
+   },
+   {
+    "symbol": "ISRG",
+    "field": "open",
+    "yahoo": 397.0299988,
+    "krx": 397.46,
+    "diff_pct": 0.108
+   },
+   {
+    "symbol": "LLY",
+    "field": "volume",
+    "yahoo": 2895762.0,
+    "krx": 2865047.0,
+    "diff_pct": 1.061
+   },
+   {
+    "symbol": "LYV",
+    "field": "low",
+    "yahoo": 193.6150055,
+    "krx": 193.41,
+    "diff_pct": 0.106
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 4126545.0,
+    "krx": 4026215.0,
+    "diff_pct": 2.431
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 439.1600037,
+    "krx": 441.0,
+    "diff_pct": 0.417
+   },
+   {
+    "symbol": "PANW",
+    "field": "volume",
+    "yahoo": 8120320.0,
+    "krx": 7906185.0,
+    "diff_pct": 2.637
+   }
+  ],
+  "unlisted": [],
+  "sampled": 21,
+  "focus": [
+   "AMGN",
+   "BDX",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "GWW",
+   "LLY",
+   "LYV",
+   "PANW",
+   "TECH",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 21
+}
