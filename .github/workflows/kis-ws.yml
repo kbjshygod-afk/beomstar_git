@@ -9,16 +9,22 @@
 # slot ends before the pm slot starts (12:05), because pm reads the alerts am saved at its end.
 #   * Primary start: swing-paper-keeper dispatches this workflow with slot=am at 08:50 KST and
 #     slot=pm at 12:05 KST on weekdays (GitHub's own schedule was 30+ minutes late on the first
-#     day, 2026-11-13, and has been hours late in this repository). The keeper recognises a slot
-#     that has already started by the run name below.
+#     day, 2026-11-13, and has been 9-19 hours late in this repository). While a slot lasts the
+#     keeper also restarts it when its run ended without the "done" marker (a failed or lost run)
+#     and no run titled as below is queued or running.
 #   * Backup starts: the Claude session (a few minutes later, only if no slot run exists) and
 #     the `schedule` triggers below. Daily runs are serialized; a run that finds the slot's
 #     "done" marker (saved after a successful listen) stops, and one that follows a failed run
 #     listens for what is left of the slot.
+#   * A slot run listens only if it starts on a weekday inside its own window (from 5 minutes
+#     before the slot's start to its end). A backup schedule that GitHub starts after midnight
+#     is a run of the day before: it ends in seconds without listening and without the marker
+#     (2026-12-10 and 12-11: such a run "covered" the pm slot from 01:25 / 02:57 KST, and the
+#     real 12:05 start then stopped on its marker). trading/tools/kis_ws_slot.py decides.
 # KIS allows one WebSocket session per app key, so only one listener may run at a time: daily runs
 # share one concurrency group, and a manual test during a daily run is refused by KIS (exit 4).
-# Alerts already posted that KST day are carried between runs through the Actions cache, so each
-# symbol/level is alerted once a day. Nothing held, or a full window without trades (holiday),
+# Alerts already posted that KST day are carried between runs through the Actions cache (slot runs
+# and manual tests with alert=true), so each symbol/level is alerted once a day. Nothing held, or a full window without trades (holiday),
 # ends green; a crash or an early end stays red.
 name: kis-ws
 # Slot runs are titled "kis-ws slot am" / "kis-ws slot pm" whoever starts them (dispatch or the
@@ -66,29 +72,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      # Checked out first: the slot decisions are made by trading/tools/kis_ws_slot.py (tested), run
+      # with the runner's own python3.
+      - uses: actions/checkout@v4
       - name: Slot
         id: slot
         env:
           EVENT: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           SLOT_IN: ${{ github.event.inputs.slot }}
-        run: |
-          slot=""
-          if [ "$EVENT" = "schedule" ]; then
-            if [ "$CRON" = "50 23 * * 0-4" ]; then slot=am; else slot=pm; fi
-          elif [ "$SLOT_IN" = "am" ] || [ "$SLOT_IN" = "pm" ]; then slot="$SLOT_IN"
-          elif [ -n "$SLOT_IN" ]; then echo "::error::slot must be am, pm or empty"; exit 2; fi
-          now=$(TZ=Asia/Seoul date +%H:%M)
-          nowm=$((10#${now%:*} * 60 + 10#${now#*:}))
-          if [ "$slot" = "am" ]; then end=$((12 * 60)); else end=$((15 * 60 + 35)); fi
-          left=$((end - nowm))
-          [ "$left" -gt 340 ] && left=340
-          {
-            echo "slot=$slot"
-            echo "kst=$(TZ=Asia/Seoul date +%F)"
-            echo "left=$left"
-          } >> "$GITHUB_OUTPUT"
-          echo "slot='$slot' · KST $now · minutes left in the slot: $left"
+          ALERT_IN: ${{ github.event.inputs.alert }}
+        run: python3 trading/tools/kis_ws_slot.py slot
       - name: Slot already done today?
         id: marker
         if: steps.slot.outputs.slot != ''
@@ -103,20 +97,10 @@ jobs:
           EVENT: ${{ github.event_name }}
           SLOT: ${{ steps.slot.outputs.slot }}
           HIT: ${{ steps.marker.outputs.cache-hit }}
-          LEFT: ${{ steps.slot.outputs.left }}
-        run: |
-          run=true
-          # KIS allows one WebSocket session per app key. A push smoke run during the KRX session
-          # would collide with the daily listener (2026-11-13: "ALREADY IN USE appkey"), so it is
-          # skipped on weekdays between 08:45 and 15:40 KST; the unit tests still run in swing-backtest.
-          hm=$((10#$(TZ=Asia/Seoul date +%H) * 60 + 10#$(TZ=Asia/Seoul date +%M))); dow=$(TZ=Asia/Seoul date +%u)
-          if [ "$EVENT" = "push" ] && [ "$dow" -le 5 ] && [ "$hm" -ge 525 ] && [ "$hm" -le 940 ]; then
-            run=false; echo "::notice::KRX session hours: smoke run skipped so it cannot take the app key from the daily listener"; fi
-          if [ -n "$SLOT" ] && [ "$HIT" = "true" ]; then run=false; echo "::notice::slot $SLOT was already covered today by another run; nothing to do"; fi
-          if [ -n "$SLOT" ] && [ "$run" = "true" ] && [ "$LEFT" -lt 2 ]; then run=false; echo "::notice::slot $SLOT is over (started too late); nothing to do"; fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        if: steps.go.outputs.run == 'true'
+        # No listening: a slot run at the weekend, before its window (a backup schedule that GitHub
+        # started many hours late, after midnight), after its end, or with the slot's marker present;
+        # and a push smoke run during the KRX session (2026-11-13: "ALREADY IN USE appkey").
+        run: python3 trading/tools/kis_ws_slot.py decide
       - run: git fetch --no-tags --depth=1 origin paper-trading
         if: steps.go.outputs.run == 'true'
       - uses: actions/setup-python@v5
@@ -128,7 +112,7 @@ jobs:
       - run: pip install -r trading/requirements.txt websocket-client
         if: steps.go.outputs.run == 'true'
       - name: Alerts already sent today
-        if: steps.go.outputs.run == 'true' && steps.slot.outputs.slot != ''
+        if: steps.go.outputs.run == 'true' && steps.slot.outputs.state == 'true'
         uses: actions/cache/restore@v4
         with:
           path: kis_ws_state
@@ -144,6 +128,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           SLOT: ${{ steps.slot.outputs.slot }}
+          STATE: ${{ steps.slot.outputs.state }}
           MINUTES_IN: ${{ github.event.inputs.minutes }}
           SYMBOLS: ${{ github.event.inputs.symbols || '' }}
           VENUE: ${{ github.event.inputs.venue || 'J' }}
@@ -152,10 +137,7 @@ jobs:
           if [ -z "$KIS_APP_KEY" ] || [ -z "$KIS_APP_SECRET" ]; then echo "::error::KIS_APP_KEY / KIS_APP_SECRET secrets are not set"; exit 2; fi
           if [ -n "$SLOT" ]; then
             # Time left in the slot, measured now (after setup), so the am run ends by 12:00 KST.
-            IFS=: read -r hh mm ss <<< "$(TZ=Asia/Seoul date +%H:%M:%S)"
-            if [ "$SLOT" = "am" ]; then end=$((12 * 3600)); else end=$((15 * 3600 + 35 * 60)); fi
-            MINUTES=$(( (end - (10#$hh * 3600 + 10#$mm * 60 + 10#$ss)) / 60 ))
-            [ "$MINUTES" -gt 340 ] && MINUTES=340
+            MINUTES=$(python3 tools/kis_ws_slot.py minutes "$SLOT")
             if [ "$MINUTES" -lt 2 ]; then echo "slot $SLOT is over; nothing to listen to"; exit 0; fi
             ALERT=true; SYMBOLS=""
           elif [ "$EVENT" = "push" ]; then ALERT=false; MINUTES=2
@@ -163,7 +145,8 @@ jobs:
           args=(--minutes "$MINUTES" --venue "$VENUE" --out ../kis_ws_out --env-file /dev/null --repo ..)
           [ -n "$SYMBOLS" ] && args+=(--symbols "$SYMBOLS")
           [ "$ALERT" = "true" ] || args+=(--no-alert)
-          [ -n "$SLOT" ] && args+=(--state-file ../kis_ws_state/fired.json --none-ok)
+          [ "$STATE" = "true" ] && args+=(--state-file ../kis_ws_state/fired.json)
+          [ -n "$SLOT" ] && args+=(--none-ok)
           rc=0
           python tools/kis_ws_probe.py "${args[@]}" > probe.txt 2>&1 || rc=$?
           cat probe.txt
@@ -176,9 +159,10 @@ jobs:
           fi
           exit $rc
       - name: Mark the slot as done
-        # Only after a successful Listen: a run that failed leaves no marker, so the backup start
-        # (or a re-dispatch) can still cover what is left of the slot. Daily runs are serialized
-        # by the concurrency group, so two never listen at once.
+        # Only after a successful Listen, which only a run that started on a weekday inside the
+        # slot's window reaches (Decide): a run that failed, or one that started outside the window,
+        # leaves no marker, so the keeper's restart or a backup start can still cover what is left
+        # of the slot. Daily runs are serialized by the concurrency group, so two never listen at once.
         if: success() && steps.go.outputs.run == 'true' && steps.slot.outputs.slot != ''
         run: mkdir -p kis_ws_slot && echo "${{ github.run_id }}" > kis_ws_slot/done
       - uses: actions/cache/save@v4
@@ -187,7 +171,7 @@ jobs:
           path: kis_ws_slot
           key: kis-ws-slot-${{ steps.slot.outputs.kst }}-${{ steps.slot.outputs.slot }}
       - name: Save alerts sent today
-        if: always() && steps.slot.outputs.slot != '' && hashFiles('kis_ws_state/fired.json') != ''
+        if: always() && steps.slot.outputs.state == 'true' && hashFiles('kis_ws_state/fired.json') != ''
         uses: actions/cache/save@v4
         with:
           path: kis_ws_state

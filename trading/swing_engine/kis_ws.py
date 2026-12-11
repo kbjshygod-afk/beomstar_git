@@ -182,8 +182,10 @@ def env_file_credentials(path: str) -> dict | None:
 
 
 # -- stop-proximity alert (checklist 2.6) ---------------------------------------------------------
-# The rule is unchanged: a stop is filled at the next open after a close below it (or the stop
-# itself, whichever is lower, in the ledger). The alert only tells the owner during the session
+# The rule is unchanged (state.py check_exit): when the day's low touches the stop, the position
+# is closed that same day at min(stop, open), i.e. at the stop, or at the open when the open was
+# already below it. (A close below the 50-day MA, exit at the next open, is the separate MA exit.)
+# The ledger records the stop after the close; the alert only tells the owner during the session
 # that a held symbol is trading near or under its stop, once per symbol and level per day.
 NEAR_PCT = 2.0              # "near" = within this many percent above the stop price
 
@@ -232,6 +234,7 @@ def alert_text(ev: dict, name: str | None = None) -> str:
     label = f"{ev['code']}" + (f" {name}" if name else "")
     if ev["level"] == "hit":
         return (f"🔴 {label}: 현재가 {ev['price']:,.0f} ≤ 손절가 {ev['stop']:,.0f} ({ev['distance_pct']:+.2f}%). "
-                "룰대로면 오늘 종가가 손절가 아래로 끝날 때 다음 시가에 청산됩니다. 지금 주문하지 않습니다.")
+                "룰대로면 장중 저가가 손절가에 닿은 오늘, 손절가에 청산됩니다 "
+                "(시가가 이미 손절가 아래였다면 시가). 지금 주문하지 않습니다.")
     return (f"🟠 {label}: 현재가 {ev['price']:,.0f}, 손절가 {ev['stop']:,.0f}까지 {ev['distance_pct']:+.2f}%. "
             "손절 근접 (장중 알림, 체결 아님)")
