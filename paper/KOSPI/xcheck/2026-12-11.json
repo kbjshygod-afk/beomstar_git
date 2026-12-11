@@ -1,0 +1,1126 @@
+{
+ "market": "KOSPI",
+ "as_of": "2026-12-11",
+ "source": "KRX Open API",
+ "status": "mismatch",
+ "checked": "2026-12-11",
+ "index": {
+  "yahoo_close": 5064.319824,
+  "krx_close": 5064.32,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-12-11",
+  "compared": 200,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "005930.KS",
+    "field": "volume",
+    "yahoo": 16586206.0,
+    "krx": 15840719.0,
+    "diff_pct": 4.495
+   },
+   {
+    "symbol": "000660.KS",
+    "field": "volume",
+    "yahoo": 3192611.0,
+    "krx": 3025740.0,
+    "diff_pct": 5.227
+   },
+   {
+    "symbol": "402340.KS",
+    "field": "volume",
+    "yahoo": 460017.0,
+    "krx": 431323.0,
+    "diff_pct": 6.238
+   },
+   {
+    "symbol": "009150.KS",
+    "field": "volume",
+    "yahoo": 529464.0,
+    "krx": 548283.0,
+    "diff_pct": 3.432
+   },
+   {
+    "symbol": "373220.KS",
+    "field": "volume",
+    "yahoo": 277904.0,
+    "krx": 251368.0,
+    "diff_pct": 9.549
+   },
+   {
+    "symbol": "005380.KS",
+    "field": "volume",
+    "yahoo": 702124.0,
+    "krx": 606684.0,
+    "diff_pct": 13.593
+   },
+   {
+    "symbol": "207940.KS",
+    "field": "volume",
+    "yahoo": 55585.0,
+    "krx": 51630.0,
+    "diff_pct": 7.115
+   },
+   {
+    "symbol": "105560.KS",
+    "field": "volume",
+    "yahoo": 1169896.0,
+    "krx": 1000588.0,
+    "diff_pct": 14.472
+   },
+   {
+    "symbol": "028260.KS",
+    "field": "volume",
+    "yahoo": 247764.0,
+    "krx": 252121.0,
+    "diff_pct": 1.728
+   },
+   {
+    "symbol": "032830.KS",
+    "field": "volume",
+    "yahoo": 174356.0,
+    "krx": 176309.0,
+    "diff_pct": 1.108
+   },
+   {
+    "symbol": "012450.KS",
+    "field": "low",
+    "yahoo": 692000.0,
+    "krx": 691000.0,
+    "diff_pct": 0.145
+   },
+   {
+    "symbol": "012450.KS",
+    "field": "volume",
+    "yahoo": 155842.0,
+    "krx": 166023.0,
+    "diff_pct": 6.132
+   },
+   {
+    "symbol": "055550.KS",
+    "field": "volume",
+    "yahoo": 1496652.0,
+    "krx": 1539075.0,
+    "diff_pct": 2.756
+   },
+   {
+    "symbol": "329180.KS",
+    "field": "volume",
+    "yahoo": 168293.0,
+    "krx": 174634.0,
+    "diff_pct": 3.631
+   },
+   {
+    "symbol": "000270.KS",
+    "field": "volume",
+    "yahoo": 604638.0,
+    "krx": 611529.0,
+    "diff_pct": 1.127
+   },
+   {
+    "symbol": "034730.KS",
+    "field": "volume",
+    "yahoo": 155595.0,
+    "krx": 157683.0,
+    "diff_pct": 1.324
+   },
+   {
+    "symbol": "006400.KS",
+    "field": "volume",
+    "yahoo": 349084.0,
+    "krx": 335985.0,
+    "diff_pct": 3.752
+   },
+   {
+    "symbol": "068270.KS",
+    "field": "volume",
+    "yahoo": 460351.0,
+    "krx": 408809.0,
+    "diff_pct": 11.196
+   },
+   {
+    "symbol": "086790.KS",
+    "field": "volume",
+    "yahoo": 1053124.0,
+    "krx": 1067415.0,
+    "diff_pct": 1.339
+   },
+   {
+    "symbol": "066570.KS",
+    "field": "volume",
+    "yahoo": 591095.0,
+    "krx": 584090.0,
+    "diff_pct": 1.185
+   },
+   {
+    "symbol": "010120.KS",
+    "field": "volume",
+    "yahoo": 657025.0,
+    "krx": 623330.0,
+    "diff_pct": 5.128
+   },
+   {
+    "symbol": "035420.KS",
+    "field": "volume",
+    "yahoo": 763346.0,
+    "krx": 724942.0,
+    "diff_pct": 5.031
+   },
+   {
+    "symbol": "000810.KS",
+    "field": "volume",
+    "yahoo": 159954.0,
+    "krx": 132615.0,
+    "diff_pct": 17.092
+   },
+   {
+    "symbol": "298040.KS",
+    "field": "volume",
+    "yahoo": 50465.0,
+    "krx": 54149.0,
+    "diff_pct": 6.803
+   },
+   {
+    "symbol": "267260.KS",
+    "field": "volume",
+    "yahoo": 349298.0,
+    "krx": 353985.0,
+    "diff_pct": 1.324
+   },
+   {
+    "symbol": "096770.KS",
+    "field": "volume",
+    "yahoo": 436248.0,
+    "krx": 409284.0,
+    "diff_pct": 6.181
+   },
+   {
+    "symbol": "005490.KS",
+    "field": "volume",
+    "yahoo": 234100.0,
+    "krx": 218344.0,
+    "diff_pct": 6.73
+   },
+   {
+    "symbol": "000150.KS",
+    "field": "volume",
+    "yahoo": 110333.0,
+    "krx": 111743.0,
+    "diff_pct": 1.262
+   },
+   {
+    "symbol": "042660.KS",
+    "field": "volume",
+    "yahoo": 1076837.0,
+    "krx": 1088970.0,
+    "diff_pct": 1.114
+   },
+   {
+    "symbol": "010130.KS",
+    "field": "volume",
+    "yahoo": 10913.0,
+    "krx": 11248.0,
+    "diff_pct": 2.978
+   },
+   {
+    "symbol": "042700.KS",
+    "field": "volume",
+    "yahoo": 1404634.0,
+    "krx": 1430516.0,
+    "diff_pct": 1.809
+   },
+   {
+    "symbol": "138040.KS",
+    "field": "volume",
+    "yahoo": 176459.0,
+    "krx": 167202.0,
+    "diff_pct": 5.246
+   },
+   {
+    "symbol": "011200.KS",
+    "field": "volume",
+    "yahoo": 1039730.0,
+    "krx": 1077343.0,
+    "diff_pct": 3.491
+   },
+   {
+    "symbol": "015760.KS",
+    "field": "volume",
+    "yahoo": 1614921.0,
+    "krx": 1640583.0,
+    "diff_pct": 1.564
+   },
+   {
+    "symbol": "017670.KS",
+    "field": "volume",
+    "yahoo": 424870.0,
+    "krx": 447338.0,
+    "diff_pct": 5.023
+   },
+   {
+    "symbol": "033780.KS",
+    "field": "volume",
+    "yahoo": 253903.0,
+    "krx": 256540.0,
+    "diff_pct": 1.028
+   },
+   {
+    "symbol": "010140.KS",
+    "field": "volume",
+    "yahoo": 2637831.0,
+    "krx": 2550857.0,
+    "diff_pct": 3.297
+   },
+   {
+    "symbol": "010950.KS",
+    "field": "volume",
+    "yahoo": 199895.0,
+    "krx": 193166.0,
+    "diff_pct": 3.366
+   },
+   {
+    "symbol": "006800.KS",
+    "field": "volume",
+    "yahoo": 1604156.0,
+    "krx": 1449542.0,
+    "diff_pct": 9.638
+   },
+   {
+    "symbol": "018260.KS",
+    "field": "volume",
+    "yahoo": 640510.0,
+    "krx": 629402.0,
+    "diff_pct": 1.734
+   },
+   {
+    "symbol": "003550.KS",
+    "field": "volume",
+    "yahoo": 205409.0,
+    "krx": 182512.0,
+    "diff_pct": 11.147
+   },
+   {
+    "symbol": "024110.KS",
+    "field": "volume",
+    "yahoo": 2324169.0,
+    "krx": 2038940.0,
+    "diff_pct": 12.272
+   },
+   {
+    "symbol": "267250.KS",
+    "field": "volume",
+    "yahoo": 318432.0,
+    "krx": 321789.0,
+    "diff_pct": 1.043
+   },
+   {
+    "symbol": "003670.KS",
+    "field": "volume",
+    "yahoo": 229857.0,
+    "krx": 224224.0,
+    "diff_pct": 2.451
+   },
+   {
+    "symbol": "079550.KS",
+    "field": "volume",
+    "yahoo": 69307.0,
+    "krx": 62392.0,
+    "diff_pct": 9.977
+   },
+   {
+    "symbol": "035720.KS",
+    "field": "volume",
+    "yahoo": 1861081.0,
+    "krx": 1824698.0,
+    "diff_pct": 1.955
+   },
+   {
+    "symbol": "272210.KS",
+    "field": "volume",
+    "yahoo": 425032.0,
+    "krx": 434304.0,
+    "diff_pct": 2.135
+   },
+   {
+    "symbol": "278470.KS",
+    "field": "volume",
+    "yahoo": 204955.0,
+    "krx": 210742.0,
+    "diff_pct": 2.746
+   },
+   {
+    "symbol": "000720.KS",
+    "field": "volume",
+    "yahoo": 284489.0,
+    "krx": 270653.0,
+    "diff_pct": 4.863
+   },
+   {
+    "symbol": "030200.KS",
+    "field": "volume",
+    "yahoo": 357589.0,
+    "krx": 327605.0,
+    "diff_pct": 8.385
+   },
+   {
+    "symbol": "011070.KS",
+    "field": "volume",
+    "yahoo": 245636.0,
+    "krx": 229672.0,
+    "diff_pct": 6.499
+   },
+   {
+    "symbol": "047810.KS",
+    "field": "volume",
+    "yahoo": 334889.0,
+    "krx": 290525.0,
+    "diff_pct": 13.247
+   },
+   {
+    "symbol": "005830.KS",
+    "field": "volume",
+    "yahoo": 462058.0,
+    "krx": 421221.0,
+    "diff_pct": 8.838
+   },
+   {
+    "symbol": "003490.KS",
+    "field": "volume",
+    "yahoo": 2918703.0,
+    "krx": 2589502.0,
+    "diff_pct": 11.279
+   },
+   {
+    "symbol": "307950.KS",
+    "field": "volume",
+    "yahoo": 118429.0,
+    "krx": 125561.0,
+    "diff_pct": 5.68
+   },
+   {
+    "symbol": "078930.KS",
+    "field": "volume",
+    "yahoo": 318219.0,
+    "krx": 293163.0,
+    "diff_pct": 7.874
+   },
+   {
+    "symbol": "006260.KS",
+    "field": "volume",
+    "yahoo": 259962.0,
+    "krx": 227245.0,
+    "diff_pct": 12.585
+   },
+   {
+    "symbol": "047050.KS",
+    "field": "volume",
+    "yahoo": 399727.0,
+    "krx": 370097.0,
+    "diff_pct": 7.413
+   },
+   {
+    "symbol": "028050.KS",
+    "field": "volume",
+    "yahoo": 1550510.0,
+    "krx": 1525550.0,
+    "diff_pct": 1.61
+   },
+   {
+    "symbol": "005940.KS",
+    "field": "volume",
+    "yahoo": 2592706.0,
+    "krx": 2419883.0,
+    "diff_pct": 6.666
+   },
+   {
+    "symbol": "323410.KS",
+    "field": "volume",
+    "yahoo": 672209.0,
+    "krx": 645667.0,
+    "diff_pct": 3.948
+   },
+   {
+    "symbol": "000500.KS",
+    "field": "volume",
+    "yahoo": 165985.0,
+    "krx": 163998.0,
+    "diff_pct": 1.197
+   },
+   {
+    "symbol": "180640.KS",
+    "field": "volume",
+    "yahoo": 317594.0,
+    "krx": 357077.0,
+    "diff_pct": 11.057
+   },
+   {
+    "symbol": "007660.KS",
+    "field": "volume",
+    "yahoo": 954368.0,
+    "krx": 930826.0,
+    "diff_pct": 2.467
+   },
+   {
+    "symbol": "090430.KS",
+    "field": "volume",
+    "yahoo": 121937.0,
+    "krx": 123370.0,
+    "diff_pct": 1.162
+   },
+   {
+    "symbol": "0126Z0.KS",
+    "field": "volume",
+    "yahoo": 32984.0,
+    "krx": 32044.0,
+    "diff_pct": 2.85
+   },
+   {
+    "symbol": "016360.KS",
+    "field": "volume",
+    "yahoo": 406849.0,
+    "krx": 413948.0,
+    "diff_pct": 1.715
+   },
+   {
+    "symbol": "047040.KS",
+    "field": "volume",
+    "yahoo": 3185831.0,
+    "krx": 3317802.0,
+    "diff_pct": 3.978
+   },
+   {
+    "symbol": "021240.KS",
+    "field": "volume",
+    "yahoo": 144926.0,
+    "krx": 127884.0,
+    "diff_pct": 11.759
+   },
+   {
+    "symbol": "039490.KS",
+    "field": "volume",
+    "yahoo": 176760.0,
+    "krx": 180729.0,
+    "diff_pct": 2.196
+   },
+   {
+    "symbol": "064400.KS",
+    "field": "volume",
+    "yahoo": 1587368.0,
+    "krx": 1661116.0,
+    "diff_pct": 4.44
+   },
+   {
+    "symbol": "009830.KS",
+    "field": "volume",
+    "yahoo": 1771297.0,
+    "krx": 1751261.0,
+    "diff_pct": 1.131
+   },
+   {
+    "symbol": "062040.KS",
+    "field": "volume",
+    "yahoo": 253139.0,
+    "krx": 263578.0,
+    "diff_pct": 3.96
+   },
+   {
+    "symbol": "032640.KS",
+    "field": "volume",
+    "yahoo": 1541850.0,
+    "krx": 1284269.0,
+    "diff_pct": 16.706
+   },
+   {
+    "symbol": "267270.KS",
+    "field": "volume",
+    "yahoo": 158425.0,
+    "krx": 164027.0,
+    "diff_pct": 3.415
+   },
+   {
+    "symbol": "001440.KS",
+    "field": "volume",
+    "yahoo": 2259044.0,
+    "krx": 2068313.0,
+    "diff_pct": 8.443
+   },
+   {
+    "symbol": "326030.KS",
+    "field": "volume",
+    "yahoo": 83175.0,
+    "krx": 87292.0,
+    "diff_pct": 4.716
+   },
+   {
+    "symbol": "353200.KS",
+    "field": "volume",
+    "yahoo": 1499837.0,
+    "krx": 1463644.0,
+    "diff_pct": 2.413
+   },
+   {
+    "symbol": "000990.KS",
+    "field": "volume",
+    "yahoo": 274115.0,
+    "krx": 255109.0,
+    "diff_pct": 6.934
+   },
+   {
+    "symbol": "241560.KS",
+    "field": "volume",
+    "yahoo": 130680.0,
+    "krx": 132117.0,
+    "diff_pct": 1.088
+   },
+   {
+    "symbol": "377300.KS",
+    "field": "volume",
+    "yahoo": 164021.0,
+    "krx": 168108.0,
+    "diff_pct": 2.431
+   },
+   {
+    "symbol": "000100.KS",
+    "field": "volume",
+    "yahoo": 220211.0,
+    "krx": 213951.0,
+    "diff_pct": 2.843
+   },
+   {
+    "symbol": "052690.KS",
+    "field": "volume",
+    "yahoo": 392610.0,
+    "krx": 379160.0,
+    "diff_pct": 3.426
+   },
+   {
+    "symbol": "029780.KS",
+    "field": "volume",
+    "yahoo": 247540.0,
+    "krx": 234829.0,
+    "diff_pct": 5.135
+   },
+   {
+    "symbol": "088350.KS",
+    "field": "volume",
+    "yahoo": 2114336.0,
+    "krx": 2223293.0,
+    "diff_pct": 4.901
+   },
+   {
+    "symbol": "454910.KS",
+    "field": "volume",
+    "yahoo": 618314.0,
+    "krx": 636296.0,
+    "diff_pct": 2.826
+   },
+   {
+    "symbol": "036570.KS",
+    "field": "volume",
+    "yahoo": 49243.0,
+    "krx": 44647.0,
+    "diff_pct": 9.333
+   },
+   {
+    "symbol": "066970.KS",
+    "field": "volume",
+    "yahoo": 304267.0,
+    "krx": 307559.0,
+    "diff_pct": 1.07
+   },
+   {
+    "symbol": "051900.KS",
+    "field": "volume",
+    "yahoo": 32281.0,
+    "krx": 32617.0,
+    "diff_pct": 1.03
+   },
+   {
+    "symbol": "004020.KS",
+    "field": "volume",
+    "yahoo": 1147662.0,
+    "krx": 1082786.0,
+    "diff_pct": 5.653
+   },
+   {
+    "symbol": "034220.KS",
+    "field": "volume",
+    "yahoo": 1663903.0,
+    "krx": 1423883.0,
+    "diff_pct": 14.425
+   },
+   {
+    "symbol": "001450.KS",
+    "field": "volume",
+    "yahoo": 337542.0,
+    "krx": 324892.0,
+    "diff_pct": 3.748
+   },
+   {
+    "symbol": "082740.KS",
+    "field": "volume",
+    "yahoo": 327738.0,
+    "krx": 343045.0,
+    "diff_pct": 4.462
+   },
+   {
+    "symbol": "103590.KS",
+    "field": "volume",
+    "yahoo": 496683.0,
+    "krx": 448171.0,
+    "diff_pct": 9.767
+   },
+   {
+    "symbol": "010060.KS",
+    "field": "high",
+    "yahoo": 179800.0,
+    "krx": 180000.0,
+    "diff_pct": 0.111
+   },
+   {
+    "symbol": "010060.KS",
+    "field": "volume",
+    "yahoo": 122167.0,
+    "krx": 119798.0,
+    "diff_pct": 1.939
+   },
+   {
+    "symbol": "008930.KS",
+    "field": "volume",
+    "yahoo": 80189.0,
+    "krx": 81862.0,
+    "diff_pct": 2.044
+   },
+   {
+    "symbol": "161890.KS",
+    "field": "volume",
+    "yahoo": 103144.0,
+    "krx": 113707.0,
+    "diff_pct": 9.29
+   },
+   {
+    "symbol": "018880.KS",
+    "field": "volume",
+    "yahoo": 3129897.0,
+    "krx": 3275269.0,
+    "diff_pct": 4.438
+   },
+   {
+    "symbol": "036460.KS",
+    "field": "volume",
+    "yahoo": 245487.0,
+    "krx": 248512.0,
+    "diff_pct": 1.217
+   },
+   {
+    "symbol": "004170.KS",
+    "field": "volume",
+    "yahoo": 72439.0,
+    "krx": 73672.0,
+    "diff_pct": 1.674
+   },
+   {
+    "symbol": "375500.KS",
+    "field": "volume",
+    "yahoo": 201629.0,
+    "krx": 206658.0,
+    "diff_pct": 2.433
+   },
+   {
+    "symbol": "336260.KS",
+    "field": "volume",
+    "yahoo": 488057.0,
+    "krx": 457177.0,
+    "diff_pct": 6.327
+   },
+   {
+    "symbol": "192820.KS",
+    "field": "volume",
+    "yahoo": 55363.0,
+    "krx": 65367.0,
+    "diff_pct": 15.304
+   },
+   {
+    "symbol": "035250.KS",
+    "field": "volume",
+    "yahoo": 443367.0,
+    "krx": 421015.0,
+    "diff_pct": 5.041
+   },
+   {
+    "symbol": "022100.KS",
+    "field": "volume",
+    "yahoo": 416445.0,
+    "krx": 429199.0,
+    "diff_pct": 2.972
+   },
+   {
+    "symbol": "028670.KS",
+    "field": "volume",
+    "yahoo": 1331676.0,
+    "krx": 1314481.0,
+    "diff_pct": 1.291
+   },
+   {
+    "symbol": "006360.KS",
+    "field": "volume",
+    "yahoo": 739472.0,
+    "krx": 716235.0,
+    "diff_pct": 3.142
+   },
+   {
+    "symbol": "023530.KS",
+    "field": "volume",
+    "yahoo": 126488.0,
+    "krx": 128991.0,
+    "diff_pct": 1.94
+   },
+   {
+    "symbol": "031210.KS",
+    "field": "volume",
+    "yahoo": 109580.0,
+    "krx": 103730.0,
+    "diff_pct": 5.339
+   },
+   {
+    "symbol": "251270.KS",
+    "field": "volume",
+    "yahoo": 87558.0,
+    "krx": 89150.0,
+    "diff_pct": 1.786
+   },
+   {
+    "symbol": "302440.KS",
+    "field": "volume",
+    "yahoo": 83834.0,
+    "krx": 86421.0,
+    "diff_pct": 2.993
+   },
+   {
+    "symbol": "007340.KS",
+    "field": "volume",
+    "yahoo": 84692.0,
+    "krx": 85864.0,
+    "diff_pct": 1.365
+   },
+   {
+    "symbol": "004800.KS",
+    "field": "volume",
+    "yahoo": 47712.0,
+    "krx": 48926.0,
+    "diff_pct": 2.481
+   },
+   {
+    "symbol": "085620.KS",
+    "field": "volume",
+    "yahoo": 102270.0,
+    "krx": 107711.0,
+    "diff_pct": 5.051
+   },
+   {
+    "symbol": "383220.KS",
+    "field": "volume",
+    "yahoo": 73887.0,
+    "krx": 75359.0,
+    "diff_pct": 1.953
+   },
+   {
+    "symbol": "003690.KS",
+    "field": "volume",
+    "yahoo": 880839.0,
+    "krx": 857031.0,
+    "diff_pct": 2.703
+   },
+   {
+    "symbol": "011170.KS",
+    "field": "volume",
+    "yahoo": 61924.0,
+    "krx": 64323.0,
+    "diff_pct": 3.73
+   },
+   {
+    "symbol": "014680.KS",
+    "field": "volume",
+    "yahoo": 29158.0,
+    "krx": 29489.0,
+    "diff_pct": 1.122
+   },
+   {
+    "symbol": "026960.KS",
+    "field": "volume",
+    "yahoo": 45794.0,
+    "krx": 41004.0,
+    "diff_pct": 10.46
+   },
+   {
+    "symbol": "450080.KS",
+    "field": "volume",
+    "yahoo": 198493.0,
+    "krx": 205776.0,
+    "diff_pct": 3.539
+   },
+   {
+    "symbol": "489790.KS",
+    "field": "volume",
+    "yahoo": 391267.0,
+    "krx": 405446.0,
+    "diff_pct": 3.497
+   },
+   {
+    "symbol": "005440.KS",
+    "field": "volume",
+    "yahoo": 342449.0,
+    "krx": 338716.0,
+    "diff_pct": 1.09
+   },
+   {
+    "symbol": "004370.KS",
+    "field": "volume",
+    "yahoo": 6424.0,
+    "krx": 6521.0,
+    "diff_pct": 1.488
+   },
+   {
+    "symbol": "483650.KS",
+    "field": "volume",
+    "yahoo": 201561.0,
+    "krx": 206837.0,
+    "diff_pct": 2.551
+   },
+   {
+    "symbol": "005850.KS",
+    "field": "volume",
+    "yahoo": 389585.0,
+    "krx": 401655.0,
+    "diff_pct": 3.005
+   },
+   {
+    "symbol": "279570.KS",
+    "field": "volume",
+    "yahoo": 523651.0,
+    "krx": 514500.0,
+    "diff_pct": 1.748
+   },
+   {
+    "symbol": "103140.KS",
+    "field": "volume",
+    "yahoo": 182354.0,
+    "krx": 156903.0,
+    "diff_pct": 13.957
+   },
+   {
+    "symbol": "204320.KS",
+    "field": "volume",
+    "yahoo": 509764.0,
+    "krx": 520706.0,
+    "diff_pct": 2.101
+   },
+   {
+    "symbol": "112610.KS",
+    "field": "volume",
+    "yahoo": 210676.0,
+    "krx": 194792.0,
+    "diff_pct": 7.54
+   },
+   {
+    "symbol": "030000.KS",
+    "field": "volume",
+    "yahoo": 1575209.0,
+    "krx": 1547320.0,
+    "diff_pct": 1.77
+   },
+   {
+    "symbol": "002790.KS",
+    "field": "volume",
+    "yahoo": 154630.0,
+    "krx": 138149.0,
+    "diff_pct": 10.658
+   },
+   {
+    "symbol": "081660.KS",
+    "field": "volume",
+    "yahoo": 205957.0,
+    "krx": 437361.0,
+    "diff_pct": 52.909
+   },
+   {
+    "symbol": "139480.KS",
+    "field": "volume",
+    "yahoo": 96830.0,
+    "krx": 98577.0,
+    "diff_pct": 1.772
+   },
+   {
+    "symbol": "229640.KS",
+    "field": "volume",
+    "yahoo": 165449.0,
+    "krx": 168495.0,
+    "diff_pct": 1.808
+   },
+   {
+    "symbol": "457190.KS",
+    "field": "volume",
+    "yahoo": 404017.0,
+    "krx": 427410.0,
+    "diff_pct": 5.473
+   },
+   {
+    "symbol": "073240.KS",
+    "field": "volume",
+    "yahoo": 380359.0,
+    "krx": 413379.0,
+    "diff_pct": 7.988
+   },
+   {
+    "symbol": "181710.KS",
+    "field": "volume",
+    "yahoo": 152261.0,
+    "krx": 159191.0,
+    "diff_pct": 4.353
+   },
+   {
+    "symbol": "439260.KS",
+    "field": "volume",
+    "yahoo": 41289.0,
+    "krx": 41910.0,
+    "diff_pct": 1.482
+   },
+   {
+    "symbol": "020560.KS",
+    "field": "volume",
+    "yahoo": 2197735.0,
+    "krx": 1491856.0,
+    "diff_pct": 32.118
+   },
+   {
+    "symbol": "281820.KS",
+    "field": "volume",
+    "yahoo": 210033.0,
+    "krx": 216667.0,
+    "diff_pct": 3.062
+   },
+   {
+    "symbol": "023590.KS",
+    "field": "volume",
+    "yahoo": 63557.0,
+    "krx": 58342.0,
+    "diff_pct": 8.205
+   },
+   {
+    "symbol": "071970.KS",
+    "field": "volume",
+    "yahoo": 103847.0,
+    "krx": 106763.0,
+    "diff_pct": 2.731
+   },
+   {
+    "symbol": "120110.KS",
+    "field": "volume",
+    "yahoo": 91372.0,
+    "krx": 95767.0,
+    "diff_pct": 4.589
+   },
+   {
+    "symbol": "000120.KS",
+    "field": "volume",
+    "yahoo": 36759.0,
+    "krx": 37267.0,
+    "diff_pct": 1.363
+   },
+   {
+    "symbol": "008770.KS",
+    "field": "volume",
+    "yahoo": 112890.0,
+    "krx": 104351.0,
+    "diff_pct": 7.564
+   },
+   {
+    "symbol": "294870.KS",
+    "field": "volume",
+    "yahoo": 87777.0,
+    "krx": 76299.0,
+    "diff_pct": 13.076
+   },
+   {
+    "symbol": "007810.KS",
+    "field": "volume",
+    "yahoo": 533932.0,
+    "krx": 569451.0,
+    "diff_pct": 6.237
+   },
+   {
+    "symbol": "006040.KS",
+    "field": "volume",
+    "yahoo": 35101.0,
+    "krx": 32994.0,
+    "diff_pct": 6.003
+   },
+   {
+    "symbol": "001820.KS",
+    "field": "low",
+    "yahoo": 89400.0,
+    "krx": 89000.0,
+    "diff_pct": 0.447
+   },
+   {
+    "symbol": "001820.KS",
+    "field": "volume",
+    "yahoo": 194176.0,
+    "krx": 205866.0,
+    "diff_pct": 5.678
+   },
+   {
+    "symbol": "012630.KS",
+    "field": "volume",
+    "yahoo": 71521.0,
+    "krx": 76399.0,
+    "diff_pct": 6.385
+   },
+   {
+    "symbol": "093370.KS",
+    "field": "volume",
+    "yahoo": 1441297.0,
+    "krx": 1604890.0,
+    "diff_pct": 10.193
+   },
+   {
+    "symbol": "006280.KS",
+    "field": "volume",
+    "yahoo": 26120.0,
+    "krx": 24242.0,
+    "diff_pct": 7.19
+   },
+   {
+    "symbol": "001800.KS",
+    "field": "volume",
+    "yahoo": 87869.0,
+    "krx": 81778.0,
+    "diff_pct": 6.932
+   },
+   {
+    "symbol": "011210.KS",
+    "field": "volume",
+    "yahoo": 164478.0,
+    "krx": 166978.0,
+    "diff_pct": 1.497
+   },
+   {
+    "symbol": "361610.KS",
+    "field": "volume",
+    "yahoo": 309681.0,
+    "krx": 313142.0,
+    "diff_pct": 1.105
+   },
+   {
+    "symbol": "005070.KS",
+    "field": "volume",
+    "yahoo": 67325.0,
+    "krx": 62104.0,
+    "diff_pct": 7.755
+   }
+  ]
+ },
+ "error": null
+}
