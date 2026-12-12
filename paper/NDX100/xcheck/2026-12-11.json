@@ -11,74 +11,39 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "MNST",
-    "field": "open",
-    "yahoo": 42.90000153,
-    "krx": 42.845,
-    "diff_pct": 0.128
-   },
-   {
-    "symbol": "MSFT",
-    "field": "open",
-    "yahoo": 436.3599854,
-    "krx": 436.99,
-    "diff_pct": 0.144
-   },
-   {
     "symbol": "MSFT",
     "field": "volume",
-    "yahoo": 25681537.0,
+    "yahoo": 26923300.0,
     "krx": 24557124.0,
-    "diff_pct": 4.378
+    "diff_pct": 8.789
    },
    {
     "symbol": "MCHP",
     "field": "volume",
-    "yahoo": 12275870.0,
+    "yahoo": 12739400.0,
     "krx": 12136881.0,
-    "diff_pct": 1.132
-   },
-   {
-    "symbol": "MRVL",
-    "field": "open",
-    "yahoo": 144.9600067,
-    "krx": 144.73,
-    "diff_pct": 0.159
-   },
-   {
-    "symbol": "MAR",
-    "field": "open",
-    "yahoo": 421.2900085,
-    "krx": 423.0,
-    "diff_pct": 0.404
-   },
-   {
-    "symbol": "MDLZ",
-    "field": "open",
-    "yahoo": 65.58999634,
-    "krx": 65.72,
-    "diff_pct": 0.198
+    "diff_pct": 4.73
    },
    {
     "symbol": "MPWR",
     "field": "volume",
-    "yahoo": 761992.0,
+    "yahoo": 776600.0,
     "krx": 748601.0,
-    "diff_pct": 1.757
-   },
-   {
-    "symbol": "META",
-    "field": "open",
-    "yahoo": 667.1400146,
-    "krx": 668.05,
-    "diff_pct": 0.136
+    "diff_pct": 3.605
    },
    {
     "symbol": "META",
     "field": "volume",
-    "yahoo": 22200238.0,
+    "yahoo": 22256400.0,
     "krx": 21823442.0,
-    "diff_pct": 1.697
+    "diff_pct": 1.945
+   },
+   {
+    "symbol": "MSTR",
+    "field": "volume",
+    "yahoo": 29324500.0,
+    "krx": 28785823.0,
+    "diff_pct": 1.837
    }
   ],
   "unlisted": [],
