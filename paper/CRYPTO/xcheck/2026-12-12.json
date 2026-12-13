@@ -1,0 +1,41 @@
+{
+ "market": "CRYPTO",
+ "as_of": "2026-12-12",
+ "source": "Coinbase/Kraken",
+ "status": "mismatch",
+ "checked": "2026-12-12",
+ "index": {
+  "yahoo_close": 47602.0625,
+  "krx_close": 47606.49,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-12-12",
+  "compared": 23,
+  "missing": [
+   "GRAM-USD",
+   "LEO-USD"
+  ],
+  "mismatches": [
+   {
+    "symbol": "XMR-USD",
+    "field": "close",
+    "yahoo": 339.4485168,
+    "krx": 344.35,
+    "diff_pct": 1.423
+   },
+   {
+    "symbol": "SHIB-USD",
+    "field": "close",
+    "yahoo": 3.000000106e-06,
+    "krx": 3.21e-06,
+    "diff_pct": 6.542
+   }
+  ],
+  "venues": {
+   "coinbase": 20,
+   "kraken": 3
+  }
+ },
+ "error": null
+}
