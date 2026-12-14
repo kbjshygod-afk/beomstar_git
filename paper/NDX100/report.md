@@ -8,9 +8,9 @@
 - 데이터 대조 (Tiingo, 2026-12-11 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 5개 · 지수 비교 안 함
   - MSFT volume: Yahoo 26,923,300 vs Tiingo 24,557,124 (+8.79%)
   - MCHP volume: Yahoo 12,739,400 vs Tiingo 12,136,881 (+4.73%)
+  - MSTR volume: Yahoo 29,324,500 vs Tiingo 28,785,823 (+1.84%)
   - MPWR volume: Yahoo 776,600 vs Tiingo 748,601 (+3.60%)
   - META volume: Yahoo 22,256,400 vs Tiingo 21,823,442 (+1.95%)
-  - MSTR volume: Yahoo 29,324,500 vs Tiingo 28,785,823 (+1.84%)
 
 ## 다음 시가 진입 (오늘 신호)
 
