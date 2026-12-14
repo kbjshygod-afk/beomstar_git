@@ -1,0 +1,78 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-14",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-14",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-14",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 474.1499939,
+    "krx": 476.0,
+    "diff_pct": 0.389
+   },
+   {
+    "symbol": "TTWO",
+    "field": "open",
+    "yahoo": 230.4199982,
+    "krx": 230.75,
+    "diff_pct": 0.143
+   },
+   {
+    "symbol": "TER",
+    "field": "open",
+    "yahoo": 222.5,
+    "krx": 222.25,
+    "diff_pct": 0.112
+   },
+   {
+    "symbol": "TMUS",
+    "field": "volume",
+    "yahoo": 5195045.0,
+    "krx": 4981573.0,
+    "diff_pct": 4.109
+   },
+   {
+    "symbol": "TSLA",
+    "field": "volume",
+    "yahoo": 42531914.0,
+    "krx": 41315316.0,
+    "diff_pct": 2.86
+   },
+   {
+    "symbol": "SHOP",
+    "field": "open",
+    "yahoo": 161.0099945,
+    "krx": 161.25,
+    "diff_pct": 0.149
+   },
+   {
+    "symbol": "TRI",
+    "field": "open",
+    "yahoo": 104.8399963,
+    "krx": 105.0,
+    "diff_pct": 0.152
+   },
+   {
+    "symbol": "SPCX",
+    "field": "volume",
+    "yahoo": 108676039.0,
+    "krx": 107569908.0,
+    "diff_pct": 1.018
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
