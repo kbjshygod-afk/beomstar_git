@@ -1,0 +1,22 @@
+{
+ "market": "KOSPI",
+ "as_of": "2026-12-14",
+ "regime": {
+  "benchmark": "^KS11",
+  "mode": "MA200_AND_MA20",
+  "close": 5131.2402,
+  "ma200": 6509.8152,
+  "ma20": 5102.8525,
+  "on": false
+ },
+ "entries_next_open": [],
+ "exits_next_open": [],
+ "positions": [],
+ "watchlist": [],
+ "coverage": {
+  "requested": 200,
+  "loaded": 200,
+  "failed": []
+ },
+ "generated_at": "2026-12-14T09:32:00Z"
+}
