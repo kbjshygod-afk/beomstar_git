@@ -1,0 +1,69 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-14",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-14",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-14",
+  "compared": 20,
+  "missing": [
+   "TECH"
+  ],
+  "mismatches": [
+   {
+    "symbol": "LNT",
+    "field": "open",
+    "yahoo": 69.95999908,
+    "krx": 69.51,
+    "diff_pct": 0.643
+   },
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 474.1499939,
+    "krx": 476.0,
+    "diff_pct": 0.389
+   },
+   {
+    "symbol": "LITE",
+    "field": "open",
+    "yahoo": 577.9199829,
+    "krx": 576.0,
+    "diff_pct": 0.332
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 429.0675049,
+    "krx": 427.59,
+    "diff_pct": 0.344
+   },
+   {
+    "symbol": "VRSN",
+    "field": "open",
+    "yahoo": 323.8699951,
+    "krx": 325.31,
+    "diff_pct": 0.443
+   }
+  ],
+  "unlisted": [],
+  "sampled": 21,
+  "focus": [
+   "AMGN",
+   "BDX",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "GWW",
+   "LLY",
+   "LYV",
+   "PANW",
+   "TECH",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 21
+}
