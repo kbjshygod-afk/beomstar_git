@@ -14,38 +14,59 @@
   "mismatches": [
    {
     "symbol": "LNT",
-    "field": "open",
-    "yahoo": 69.95999908,
-    "krx": 69.51,
-    "diff_pct": 0.643
+    "field": "volume",
+    "yahoo": 3377300.0,
+    "krx": 3127314.0,
+    "diff_pct": 7.402
    },
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 474.1499939,
-    "krx": 476.0,
-    "diff_pct": 0.389
+    "field": "volume",
+    "yahoo": 2787100.0,
+    "krx": 2694367.0,
+    "diff_pct": 3.327
    },
    {
-    "symbol": "LITE",
-    "field": "open",
-    "yahoo": 577.9199829,
-    "krx": 576.0,
-    "diff_pct": 0.332
+    "symbol": "LHX",
+    "field": "volume",
+    "yahoo": 1297400.0,
+    "krx": 1239173.0,
+    "diff_pct": 4.488
+   },
+   {
+    "symbol": "LH",
+    "field": "volume",
+    "yahoo": 551100.0,
+    "krx": 536151.0,
+    "diff_pct": 2.713
+   },
+   {
+    "symbol": "LII",
+    "field": "volume",
+    "yahoo": 545700.0,
+    "krx": 511974.0,
+    "diff_pct": 6.18
+   },
+   {
+    "symbol": "LLY",
+    "field": "volume",
+    "yahoo": 3211600.0,
+    "krx": 2978789.0,
+    "diff_pct": 7.249
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 4373900.0,
+    "krx": 4309545.0,
+    "diff_pct": 1.471
    },
    {
     "symbol": "PANW",
-    "field": "open",
-    "yahoo": 429.0675049,
-    "krx": 427.59,
-    "diff_pct": 0.344
-   },
-   {
-    "symbol": "VRSN",
-    "field": "open",
-    "yahoo": 323.8699951,
-    "krx": 325.31,
-    "diff_pct": 0.443
+    "field": "volume",
+    "yahoo": 5994900.0,
+    "krx": 5909864.0,
+    "diff_pct": 1.418
    }
   ],
   "unlisted": [],
