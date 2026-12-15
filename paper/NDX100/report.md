@@ -9,8 +9,8 @@
   - AMGN volume: Yahoo 2,787,100 vs Tiingo 2,694,367 (+3.33%)
   - TMUS volume: Yahoo 5,195,600 vs Tiingo 4,981,573 (+4.12%)
   - TSLA volume: Yahoo 44,043,600 vs Tiingo 41,315,316 (+6.20%)
-  - SNDK volume: Yahoo 101,550,100 vs Tiingo 99,975,852 (+1.55%)
   - TRI volume: Yahoo 1,527,100 vs Tiingo 1,509,651 (+1.14%)
+  - SNDK volume: Yahoo 101,550,100 vs Tiingo 99,975,852 (+1.55%)
   - SPCX volume: Yahoo 109,295,300 vs Tiingo 107,569,908 (+1.58%)
 
 ## 다음 시가 진입 (오늘 신호)

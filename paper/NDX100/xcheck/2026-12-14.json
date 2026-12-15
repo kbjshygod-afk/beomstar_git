@@ -32,18 +32,18 @@
     "diff_pct": 6.195
    },
    {
-    "symbol": "SNDK",
-    "field": "volume",
-    "yahoo": 101550100.0,
-    "krx": 99975852.0,
-    "diff_pct": 1.55
-   },
-   {
     "symbol": "TRI",
     "field": "volume",
     "yahoo": 1527100.0,
     "krx": 1509651.0,
     "diff_pct": 1.143
+   },
+   {
+    "symbol": "SNDK",
+    "field": "volume",
+    "yahoo": 101550100.0,
+    "krx": 99975852.0,
+    "diff_pct": 1.55
    },
    {
     "symbol": "SPCX",
