@@ -1,0 +1,78 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-15",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-15",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-15",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 3003431.0,
+    "krx": 2900042.0,
+    "diff_pct": 3.442
+   },
+   {
+    "symbol": "ADBE",
+    "field": "open",
+    "yahoo": 202.7606049,
+    "krx": 202.45,
+    "diff_pct": 0.153
+   },
+   {
+    "symbol": "ADBE",
+    "field": "volume",
+    "yahoo": 7067978.0,
+    "krx": 6972484.0,
+    "diff_pct": 1.351
+   },
+   {
+    "symbol": "ADI",
+    "field": "open",
+    "yahoo": 329.5,
+    "krx": 330.97,
+    "diff_pct": 0.444
+   },
+   {
+    "symbol": "TXN",
+    "field": "open",
+    "yahoo": 264.0,
+    "krx": 265.71,
+    "diff_pct": 0.644
+   },
+   {
+    "symbol": "WDC",
+    "field": "volume",
+    "yahoo": 8001758.0,
+    "krx": 6361699.0,
+    "diff_pct": 20.496
+   },
+   {
+    "symbol": "WDAY",
+    "field": "low",
+    "yahoo": 159.8800049,
+    "krx": 159.65,
+    "diff_pct": 0.144
+   },
+   {
+    "symbol": "ABNB",
+    "field": "volume",
+    "yahoo": 5577200.0,
+    "krx": 5510089.0,
+    "diff_pct": 1.203
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
