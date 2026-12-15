@@ -5,15 +5,13 @@
 - 시작일 2026-09-25 · 기준일(마지막 확정 봉) 2026-12-14 · RS 방식 percentile · 손절 -7% · 1회 리스크 0.75% · 비용 편도 0.2%
 - 레짐 (MA200): **OFF** — ^NDX 종가 25,951.63 · 200일선 28,202.93
 - 데이터: 유니버스 101종목 중 100종목 로드 (실패 1)
-- 데이터 대조 (Tiingo, 2026-12-14 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 8개 · 지수 비교 안 함
-  - AMGN open: Yahoo 474 vs Tiingo 476 (+0.39%)
-  - TTWO open: Yahoo 230 vs Tiingo 231 (+0.14%)
-  - TER open: Yahoo 222 vs Tiingo 222 (+0.11%)
-  - TMUS volume: Yahoo 5,195,045 vs Tiingo 4,981,573 (+4.11%)
-  - TSLA volume: Yahoo 42,531,914 vs Tiingo 41,315,316 (+2.86%)
-  - SHOP open: Yahoo 161 vs Tiingo 161 (+0.15%)
-  - TRI open: Yahoo 105 vs Tiingo 105 (+0.15%)
-  - SPCX volume: Yahoo 108,676,039 vs Tiingo 107,569,908 (+1.02%)
+- 데이터 대조 (Tiingo, 2026-12-14 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 6개 · 지수 비교 안 함
+  - AMGN volume: Yahoo 2,787,100 vs Tiingo 2,694,367 (+3.33%)
+  - TMUS volume: Yahoo 5,195,600 vs Tiingo 4,981,573 (+4.12%)
+  - TSLA volume: Yahoo 44,043,600 vs Tiingo 41,315,316 (+6.20%)
+  - SNDK volume: Yahoo 101,550,100 vs Tiingo 99,975,852 (+1.55%)
+  - TRI volume: Yahoo 1,527,100 vs Tiingo 1,509,651 (+1.14%)
+  - SPCX volume: Yahoo 109,295,300 vs Tiingo 107,569,908 (+1.58%)
 
 ## 다음 시가 진입 (오늘 신호)
 

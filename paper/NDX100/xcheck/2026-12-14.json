@@ -12,59 +12,45 @@
   "mismatches": [
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 474.1499939,
-    "krx": 476.0,
-    "diff_pct": 0.389
-   },
-   {
-    "symbol": "TTWO",
-    "field": "open",
-    "yahoo": 230.4199982,
-    "krx": 230.75,
-    "diff_pct": 0.143
-   },
-   {
-    "symbol": "TER",
-    "field": "open",
-    "yahoo": 222.5,
-    "krx": 222.25,
-    "diff_pct": 0.112
+    "field": "volume",
+    "yahoo": 2787100.0,
+    "krx": 2694367.0,
+    "diff_pct": 3.327
    },
    {
     "symbol": "TMUS",
     "field": "volume",
-    "yahoo": 5195045.0,
+    "yahoo": 5195600.0,
     "krx": 4981573.0,
-    "diff_pct": 4.109
+    "diff_pct": 4.119
    },
    {
     "symbol": "TSLA",
     "field": "volume",
-    "yahoo": 42531914.0,
+    "yahoo": 44043600.0,
     "krx": 41315316.0,
-    "diff_pct": 2.86
+    "diff_pct": 6.195
    },
    {
-    "symbol": "SHOP",
-    "field": "open",
-    "yahoo": 161.0099945,
-    "krx": 161.25,
-    "diff_pct": 0.149
+    "symbol": "SNDK",
+    "field": "volume",
+    "yahoo": 101550100.0,
+    "krx": 99975852.0,
+    "diff_pct": 1.55
    },
    {
     "symbol": "TRI",
-    "field": "open",
-    "yahoo": 104.8399963,
-    "krx": 105.0,
-    "diff_pct": 0.152
+    "field": "volume",
+    "yahoo": 1527100.0,
+    "krx": 1509651.0,
+    "diff_pct": 1.143
    },
    {
     "symbol": "SPCX",
     "field": "volume",
-    "yahoo": 108676039.0,
+    "yahoo": 109295300.0,
     "krx": 107569908.0,
-    "diff_pct": 1.018
+    "diff_pct": 1.579
    }
   ],
   "unlisted": [],
