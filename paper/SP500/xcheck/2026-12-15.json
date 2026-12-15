@@ -1,0 +1,76 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-15",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-15",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-15",
+  "compared": 20,
+  "missing": [
+   "TECH"
+  ],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 3003431.0,
+    "krx": 2900042.0,
+    "diff_pct": 3.442
+   },
+   {
+    "symbol": "BIIB",
+    "field": "open",
+    "yahoo": 303.0700073,
+    "krx": 303.85,
+    "diff_pct": 0.257
+   },
+   {
+    "symbol": "BIIB",
+    "field": "high",
+    "yahoo": 304.4400024,
+    "krx": 305.0,
+    "diff_pct": 0.184
+   },
+   {
+    "symbol": "LVS",
+    "field": "high",
+    "yahoo": 37.56999969,
+    "krx": 37.645,
+    "diff_pct": 0.199
+   },
+   {
+    "symbol": "LLY",
+    "field": "volume",
+    "yahoo": 2471868.0,
+    "krx": 2417098.0,
+    "diff_pct": 2.216
+   },
+   {
+    "symbol": "MAR",
+    "field": "volume",
+    "yahoo": 1899612.0,
+    "krx": 1875063.0,
+    "diff_pct": 1.292
+   }
+  ],
+  "unlisted": [],
+  "sampled": 21,
+  "focus": [
+   "AMGN",
+   "BDX",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "GWW",
+   "LLY",
+   "LYV",
+   "PANW",
+   "TECH",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 21
+}

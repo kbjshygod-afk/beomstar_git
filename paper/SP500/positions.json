@@ -2,16 +2,16 @@
  {
   "symbol": "GWW",
   "signal_date": "2026-10-14",
-  "exit_signal_date": null,
+  "exit_signal_date": "2026-12-15",
   "entry_date": "2026-10-15",
   "entry_price": 1339.939941,
   "qty": 5493.013899604515,
   "stop_price": 1205.9459469,
-  "last_close": 1421.23999,
-  "exit_ma": 1395.8684057400003,
-  "unrealized_pnl": 416247.89971494395,
-  "price_pnl_pct": 6.0674397793773815,
-  "exit_pending": false
+  "last_close": 1393.160034,
+  "exit_ma": 1397.9948071000003,
+  "unrealized_pnl": 262312.79828387685,
+  "price_pnl_pct": 3.9718267492109938,
+  "exit_pending": true
  },
  {
   "symbol": "AMGN",
@@ -21,10 +21,10 @@
   "entry_price": 437.8900146,
   "qty": 16811.52663459441,
   "stop_price": 394.10101313999996,
-  "last_close": 474.8299866,
-  "exit_ma": 452.5510021940001,
-  "unrealized_pnl": 590328.889938971,
-  "price_pnl_pct": 8.435901885943586,
+  "last_close": 464.0799866,
+  "exit_ma": 453.77300170600006,
+  "unrealized_pnl": 409966.42643972486,
+  "price_pnl_pct": 5.9809475271830115,
   "exit_pending": false
  },
  {
@@ -35,10 +35,10 @@
   "entry_price": 1256.0,
   "qty": 5829.856722531004,
   "stop_price": 1130.4,
-  "last_close": 1363.349976,
-  "exit_ma": 1337.5987939000001,
-  "unrealized_pnl": 595294.1091146516,
-  "price_pnl_pct": 8.546972611464977,
+  "last_close": 1347.47998,
+  "exit_ma": 1341.6859935999998,
+  "unrealized_pnl": 502959.3458532458,
+  "price_pnl_pct": 7.2834378980891845,
   "exit_pending": false
  },
  {
@@ -49,10 +49,10 @@
   "entry_price": 242.0200043,
   "qty": 30083.193491035752,
   "stop_price": 217.81800387,
-  "last_close": 300.3200073,
-  "exit_ma": 254.90259887199997,
-  "unrealized_pnl": 1721219.631763177,
-  "price_pnl_pct": 24.088919082793335,
+  "last_close": 294.3999939,
+  "exit_ma": 256.318798824,
+  "unrealized_pnl": 1543482.908998618,
+  "price_pnl_pct": 21.642834753060946,
   "exit_pending": false
  },
  {
@@ -63,25 +63,25 @@
   "entry_price": 437.7799988,
   "qty": 16515.049935881743,
   "stop_price": 394.00199892,
-  "last_close": 434.7799988,
-  "exit_ma": 430.17299987800004,
-  "unrealized_pnl": -78365.89367248025,
-  "price_pnl_pct": -0.6852757111387664,
+  "last_close": 432.730011,
+  "exit_ma": 430.793200074,
+  "unrealized_pnl": -112153.83325565793,
+  "price_pnl_pct": -1.1535446602957022,
   "exit_pending": false
  },
  {
   "symbol": "BDX",
   "signal_date": "2026-11-05",
-  "exit_signal_date": null,
+  "exit_signal_date": "2026-12-15",
   "entry_date": "2026-11-06",
   "entry_price": 209.2899933,
   "qty": 31722.005849846617,
   "stop_price": 188.36099397,
-  "last_close": 208.3800049,
-  "exit_ma": 204.488800362,
-  "unrealized_pnl": -55365.317600504495,
-  "price_pnl_pct": -0.4347978542364461,
-  "exit_pending": false
+  "last_close": 203.9600067,
+  "exit_ma": 204.954600532,
+  "unrealized_pnl": -195296.1039397018,
+  "price_pnl_pct": -2.546699207142644,
+  "exit_pending": true
  },
  {
   "symbol": "DIS",
@@ -91,10 +91,10 @@
   "entry_price": 130.7200012,
   "qty": 54661.03057478775,
   "stop_price": 117.64800108000001,
-  "last_close": 132.2100067,
-  "exit_ma": 117.97380019399999,
-  "unrealized_pnl": 52701.18579039909,
-  "price_pnl_pct": 1.139845078275603,
+  "last_close": 129.7200012,
+  "exit_ma": 118.496000206,
+  "unrealized_pnl": -83132.86844295729,
+  "price_pnl_pct": -0.7649938730263761,
   "exit_pending": false
  },
  {
@@ -105,10 +105,10 @@
   "entry_price": 331.5299988,
   "qty": 21836.403625344334,
   "stop_price": 298.37699892,
-  "last_close": 328.1900024,
-  "exit_ma": 311.67020263,
-  "unrealized_pnl": -101745.33394942805,
-  "price_pnl_pct": -1.0074492239282584,
+  "last_close": 324.2900085,
+  "exit_ma": 312.310802604,
+  "unrealized_pnl": -186736.8512043357,
+  "price_pnl_pct": -2.1838115181750495,
   "exit_pending": false
  },
  {
@@ -119,10 +119,10 @@
   "entry_price": 189.5899963,
   "qty": 37862.931354043656,
   "stop_price": 170.63099667,
-  "last_close": 193.6199951,
-  "exit_ma": 179.21419891399998,
-  "unrealized_pnl": 123568.66072415467,
-  "price_pnl_pct": 2.1256389464890946,
+  "last_close": 193.2599945,
+  "exit_ma": 179.66599884,
+  "unrealized_pnl": 109965.24407495093,
+  "price_pnl_pct": 1.9357551936404649,
   "exit_pending": false
  },
  {
@@ -133,10 +133,10 @@
   "entry_price": 461.2900085,
   "qty": 15850.395188833485,
   "stop_price": 415.16100765,
-  "last_close": 430.1300049,
-  "exit_ma": 377.62620116799997,
-  "unrealized_pnl": -522157.09012872446,
-  "price_pnl_pct": -6.7549704146691925,
+  "last_close": 439.6400146,
+  "exit_ma": 378.283801264,
+  "unrealized_pnl": -371721.15295807365,
+  "price_pnl_pct": -4.693358516565405,
   "exit_pending": false
  }
 ]
