@@ -1,7 +1,7 @@
 {
  "market": "KOSDAQ_V2",
  "start_date": "2026-10-02",
- "as_of": "2026-12-15",
+ "as_of": "2026-12-16",
  "days": 51,
  "signal_files": 51,
  "missing_days": [],
@@ -781,11 +781,11 @@
    "revisions": []
   },
   {
-   "date": "2026-12-15",
-   "committed_at": "2026-12-15T08:40:19Z",
-   "compared_file": "2026-12-15.json",
+   "date": "2026-12-16",
+   "committed_at": "2026-12-16T09:27:30Z",
+   "compared_file": "2026-12-16.json",
    "revisions_after_open": [],
-   "deadline": "2026-12-16T00:00:00Z",
+   "deadline": "2026-12-17T00:00:00Z",
    "on_time": true,
    "entries_match": true,
    "exits_match": true,
