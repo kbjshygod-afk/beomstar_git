@@ -6,14 +6,13 @@
 - 레짐 (MA200): **OFF** — ^NDX 종가 25,728.48 · 200일선 28,206.61
 - 데이터: 유니버스 101종목 중 100종목 로드 (실패 1)
 - 데이터 대조 (Tiingo, 2026-12-15 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 7개 · 지수 비교 안 함
-  - AMGN volume: Yahoo 3,003,431 vs Tiingo 2,900,042 (+3.44%)
-  - ADBE open: Yahoo 203 vs Tiingo 202 (+0.15%)
-  - ADBE volume: Yahoo 7,067,978 vs Tiingo 6,972,484 (+1.35%)
-  - ADI open: Yahoo 330 vs Tiingo 331 (+0.44%)
-  - TXN open: Yahoo 264 vs Tiingo 266 (+0.64%)
-  - WDC volume: Yahoo 8,001,758 vs Tiingo 6,361,699 (+20.50%)
-  - WDAY low: Yahoo 160 vs Tiingo 160 (+0.14%)
-  - ABNB volume: Yahoo 5,577,200 vs Tiingo 5,510,089 (+1.20%)
+  - AAPL volume: Yahoo 39,915,900 vs Tiingo 39,504,908 (+1.03%)
+  - AMGN volume: Yahoo 3,015,800 vs Tiingo 2,900,042 (+3.84%)
+  - ADBE volume: Yahoo 7,071,800 vs Tiingo 6,972,484 (+1.40%)
+  - VRTX volume: Yahoo 1,499,600 vs Tiingo 1,480,889 (+1.25%)
+  - WDC volume: Yahoo 8,019,900 vs Tiingo 6,361,699 (+20.68%)
+  - WMT volume: Yahoo 21,055,400 vs Tiingo 20,586,564 (+2.23%)
+  - ABNB volume: Yahoo 5,816,300 vs Tiingo 5,510,089 (+5.26%)
 
 ## 다음 시가 진입 (오늘 신호)
 

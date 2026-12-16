@@ -11,60 +11,53 @@
   "missing": [],
   "mismatches": [
    {
+    "symbol": "AAPL",
+    "field": "volume",
+    "yahoo": 39915900.0,
+    "krx": 39504908.0,
+    "diff_pct": 1.03
+   },
+   {
     "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 3003431.0,
+    "yahoo": 3015800.0,
     "krx": 2900042.0,
-    "diff_pct": 3.442
-   },
-   {
-    "symbol": "ADBE",
-    "field": "open",
-    "yahoo": 202.7606049,
-    "krx": 202.45,
-    "diff_pct": 0.153
+    "diff_pct": 3.838
    },
    {
     "symbol": "ADBE",
     "field": "volume",
-    "yahoo": 7067978.0,
+    "yahoo": 7071800.0,
     "krx": 6972484.0,
-    "diff_pct": 1.351
+    "diff_pct": 1.404
    },
    {
-    "symbol": "ADI",
-    "field": "open",
-    "yahoo": 329.5,
-    "krx": 330.97,
-    "diff_pct": 0.444
-   },
-   {
-    "symbol": "TXN",
-    "field": "open",
-    "yahoo": 264.0,
-    "krx": 265.71,
-    "diff_pct": 0.644
+    "symbol": "VRTX",
+    "field": "volume",
+    "yahoo": 1499600.0,
+    "krx": 1480889.0,
+    "diff_pct": 1.248
    },
    {
     "symbol": "WDC",
     "field": "volume",
-    "yahoo": 8001758.0,
+    "yahoo": 8019900.0,
     "krx": 6361699.0,
-    "diff_pct": 20.496
+    "diff_pct": 20.676
    },
    {
-    "symbol": "WDAY",
-    "field": "low",
-    "yahoo": 159.8800049,
-    "krx": 159.65,
-    "diff_pct": 0.144
+    "symbol": "WMT",
+    "field": "volume",
+    "yahoo": 21055400.0,
+    "krx": 20586564.0,
+    "diff_pct": 2.227
    },
    {
     "symbol": "ABNB",
     "field": "volume",
-    "yahoo": 5577200.0,
+    "yahoo": 5816300.0,
     "krx": 5510089.0,
-    "diff_pct": 1.203
+    "diff_pct": 5.265
    }
   ],
   "unlisted": [],
@@ -74,5 +67,5 @@
   ]
  },
  "error": null,
- "calls": 11
+ "calls": 0
 }
