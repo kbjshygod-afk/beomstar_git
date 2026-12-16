@@ -1,0 +1,43 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-16",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-16",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-16",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMZN",
+    "field": "high",
+    "yahoo": 251.0099945,
+    "krx": 251.8,
+    "diff_pct": 0.314
+   },
+   {
+    "symbol": "APP",
+    "field": "volume",
+    "yahoo": 6641642.0,
+    "krx": 6094090.0,
+    "diff_pct": 8.244
+   },
+   {
+    "symbol": "ARM",
+    "field": "open",
+    "yahoo": 168.9799957,
+    "krx": 168.75,
+    "diff_pct": 0.136
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
