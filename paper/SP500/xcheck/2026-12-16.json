@@ -1,0 +1,67 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-16",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-16",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-16",
+  "compared": 18,
+  "missing": [
+   "TECH"
+  ],
+  "mismatches": [
+   {
+    "symbol": "HPE",
+    "field": "volume",
+    "yahoo": 21760966.0,
+    "krx": 21199879.0,
+    "diff_pct": 2.578
+   },
+   {
+    "symbol": "HST",
+    "field": "volume",
+    "yahoo": 10414049.0,
+    "krx": 10299739.0,
+    "diff_pct": 1.098
+   },
+   {
+    "symbol": "HUBB",
+    "field": "high",
+    "yahoo": 421.4700012,
+    "krx": 422.46,
+    "diff_pct": 0.234
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 3430872.0,
+    "krx": 3328582.0,
+    "diff_pct": 2.981
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 450.0,
+    "krx": 449.52,
+    "diff_pct": 0.107
+   }
+  ],
+  "unlisted": [],
+  "sampled": 19,
+  "focus": [
+   "AMGN",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "LLY",
+   "LYV",
+   "PANW",
+   "TECH",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 19
+}

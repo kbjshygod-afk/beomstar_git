@@ -1,14 +1,14 @@
 {
  "markets": {
   "SP500": {
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-16",
    "start_date": "2026-09-25",
    "regime": {
     "benchmark": "^GSPC",
     "mode": "MA200",
-    "close": 6893.46,
-    "ma200": 7374.6387,
-    "ma20": 7212.531,
+    "close": 6974.0801,
+    "ma200": 7375.4259,
+    "ma20": 7194.2085,
     "on": false
    },
    "entries_next_open": [
@@ -21,24 +21,9 @@
     }
    ],
    "exits_next_open": [
-    "BDX",
-    "GWW"
+    "LLY"
    ],
    "positions": [
-    {
-     "symbol": "GWW",
-     "signal_date": "2026-10-14",
-     "exit_signal_date": "2026-12-15",
-     "entry_date": "2026-10-15",
-     "entry_price": 1339.939941,
-     "qty": 5493.013899604515,
-     "stop_price": 1205.9459469,
-     "last_close": 1393.160034,
-     "exit_ma": 1397.9948071000003,
-     "unrealized_pnl": 262312.79828387685,
-     "price_pnl_pct": 3.9718267492109938,
-     "exit_pending": true
-    },
     {
      "symbol": "AMGN",
      "signal_date": "2026-10-15",
@@ -47,25 +32,25 @@
      "entry_price": 437.8900146,
      "qty": 16811.52663459441,
      "stop_price": 394.10101313999996,
-     "last_close": 464.0799866,
-     "exit_ma": 453.77300170600006,
-     "unrealized_pnl": 409966.42643972486,
-     "price_pnl_pct": 5.9809475271830115,
+     "last_close": 466.9100037,
+     "exit_ma": 455.059201658,
+     "unrealized_pnl": 457448.1804770259,
+     "price_pnl_pct": 6.627232440207376,
      "exit_pending": false
     },
     {
      "symbol": "LLY",
      "signal_date": "2026-10-15",
-     "exit_signal_date": null,
+     "exit_signal_date": "2026-12-16",
      "entry_date": "2026-10-16",
      "entry_price": 1256.0,
      "qty": 5829.856722531004,
      "stop_price": 1130.4,
-     "last_close": 1347.47998,
-     "exit_ma": 1341.6859935999998,
-     "unrealized_pnl": 502959.3458532458,
-     "price_pnl_pct": 7.2834378980891845,
-     "exit_pending": false
+     "last_close": 1331.109985,
+     "exit_ma": 1345.1583935000003,
+     "unrealized_pnl": 407715.48990549427,
+     "price_pnl_pct": 5.9800943471337575,
+     "exit_pending": true
     },
     {
      "symbol": "BIIB",
@@ -75,10 +60,10 @@
      "entry_price": 242.0200043,
      "qty": 30083.193491035752,
      "stop_price": 217.81800387,
-     "last_close": 294.3999939,
-     "exit_ma": 256.318798824,
-     "unrealized_pnl": 1543482.908998618,
-     "price_pnl_pct": 21.642834753060946,
+     "last_close": 298.8599854,
+     "exit_ma": 257.838198544,
+     "unrealized_pnl": 1677385.3546869662,
+     "price_pnl_pct": 23.48565411541066,
      "exit_pending": false
     },
     {
@@ -89,25 +74,11 @@
      "entry_price": 437.7799988,
      "qty": 16515.049935881743,
      "stop_price": 394.00199892,
-     "last_close": 432.730011,
-     "exit_ma": 430.793200074,
-     "unrealized_pnl": -112153.83325565793,
-     "price_pnl_pct": -1.1535446602957022,
+     "last_close": 450.019989,
+     "exit_ma": 431.65779968400005,
+     "unrealized_pnl": 172819.92710451875,
+     "price_pnl_pct": 2.795922662878869,
      "exit_pending": false
-    },
-    {
-     "symbol": "BDX",
-     "signal_date": "2026-11-05",
-     "exit_signal_date": "2026-12-15",
-     "entry_date": "2026-11-06",
-     "entry_price": 209.2899933,
-     "qty": 31722.005849846617,
-     "stop_price": 188.36099397,
-     "last_close": 203.9600067,
-     "exit_ma": 204.954600532,
-     "unrealized_pnl": -195296.1039397018,
-     "price_pnl_pct": -2.546699207142644,
-     "exit_pending": true
     },
     {
      "symbol": "DIS",
@@ -117,10 +88,10 @@
      "entry_price": 130.7200012,
      "qty": 54661.03057478775,
      "stop_price": 117.64800108000001,
-     "last_close": 129.7200012,
-     "exit_ma": 118.496000206,
-     "unrealized_pnl": -83132.86844295729,
-     "price_pnl_pct": -0.7649938730263761,
+     "last_close": 126.2399979,
+     "exit_ma": 118.940200188,
+     "unrealized_pnl": -272972.9940910563,
+     "price_pnl_pct": -3.4271750756379338,
      "exit_pending": false
     },
     {
@@ -131,10 +102,10 @@
      "entry_price": 331.5299988,
      "qty": 21836.403625344334,
      "stop_price": 298.37699892,
-     "last_close": 324.2900085,
-     "exit_ma": 312.310802604,
-     "unrealized_pnl": -186736.8512043357,
-     "price_pnl_pct": -2.1838115181750495,
+     "last_close": 327.730011,
+     "exit_ma": 313.003402702,
+     "unrealized_pnl": -111769.8027082663,
+     "price_pnl_pct": -1.1461972713643909,
      "exit_pending": false
     },
     {
@@ -145,10 +116,10 @@
      "entry_price": 189.5899963,
      "qty": 37862.931354043656,
      "stop_price": 170.63099667,
-     "last_close": 193.2599945,
-     "exit_ma": 179.66599884,
-     "unrealized_pnl": 109965.24407495093,
-     "price_pnl_pct": 1.9357551936404649,
+     "last_close": 192.5099945,
+     "exit_ma": 180.080198668,
+     "unrealized_pnl": 81624.83995644841,
+     "price_pnl_pct": 1.5401647011899833,
      "exit_pending": false
     },
     {
@@ -159,30 +130,30 @@
      "entry_price": 461.2900085,
      "qty": 15850.395188833485,
      "stop_price": 415.16100765,
-     "last_close": 439.6400146,
-     "exit_ma": 378.283801264,
-     "unrealized_pnl": -371721.15295807365,
-     "price_pnl_pct": -4.693358516565405,
+     "last_close": 455.269989,
+     "exit_ma": 378.99100097,
+     "unrealized_pnl": -124475.36446878593,
+     "price_pnl_pct": -1.305040080875719,
      "exit_pending": false
     }
    ],
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 94067264.0,
-    "return_pct": -5.93,
-    "bench_return_pct": -10.98,
+    "equity": 94417355.0,
+    "return_pct": -5.58,
+    "bench_return_pct": -9.94,
     "mdd_pct": -6.86,
-    "closed_trades": 16,
-    "win_rate_pct": 6.2,
-    "avg_win_pct": 4.34,
-    "avg_loss_pct": -7.72,
-    "open_positions": 10
+    "closed_trades": 18,
+    "win_rate_pct": 11.1,
+    "avg_win_pct": 3.72,
+    "avg_loss_pct": -7.48,
+    "open_positions": 8
    },
    "status_csv": "SP500/status.csv",
    "audit": {
-    "days": 57,
-    "signal_files": 57,
+    "days": 58,
+    "signal_files": 58,
     "missing_days": [],
     "late": [],
     "uncommitted": [],
@@ -196,7 +167,8 @@
      "2026-12-10",
      "2026-12-11",
      "2026-12-14",
-     "2026-12-15"
+     "2026-12-15",
+     "2026-12-16"
     ],
     "revised": [
      "2026-10-22",
@@ -209,18 +181,14 @@
    "xcheck": {
     "source": "Tiingo",
     "status": "mismatch",
-    "checked": "2026-12-15",
+    "checked": "2026-12-16",
     "error": null,
     "mismatched_symbols": [
-     "AMGN",
-     "LLY",
-     "LRCX",
-     "LUV",
-     "LVS",
+     "HPE",
+     "HST",
+     "HUBB",
      "LYV",
-     "MAR",
-     "PANW",
-     "VRSN"
+     "PANW"
     ],
     "index_match": null
    },
@@ -612,7 +580,7 @@
    }
   }
  },
- "updated_at": "2026-12-16T20:55:34Z",
+ "updated_at": "2026-12-16T22:50:44Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }
