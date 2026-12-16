@@ -15,44 +15,65 @@
    {
     "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 3003431.0,
+    "yahoo": 3015800.0,
     "krx": 2900042.0,
-    "diff_pct": 3.442
+    "diff_pct": 3.838
    },
    {
-    "symbol": "BIIB",
-    "field": "open",
-    "yahoo": 303.0700073,
-    "krx": 303.85,
-    "diff_pct": 0.257
-   },
-   {
-    "symbol": "BIIB",
-    "field": "high",
-    "yahoo": 304.4400024,
-    "krx": 305.0,
-    "diff_pct": 0.184
+    "symbol": "LRCX",
+    "field": "volume",
+    "yahoo": 9932400.0,
+    "krx": 9527096.0,
+    "diff_pct": 4.081
    },
    {
     "symbol": "LVS",
-    "field": "high",
-    "yahoo": 37.56999969,
-    "krx": 37.645,
-    "diff_pct": 0.199
+    "field": "volume",
+    "yahoo": 7358200.0,
+    "krx": 6113680.0,
+    "diff_pct": 16.913
    },
    {
     "symbol": "LLY",
     "field": "volume",
-    "yahoo": 2471868.0,
+    "yahoo": 2499100.0,
     "krx": 2417098.0,
-    "diff_pct": 2.216
+    "diff_pct": 3.281
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 2733200.0,
+    "krx": 2675989.0,
+    "diff_pct": 2.093
    },
    {
     "symbol": "MAR",
     "field": "volume",
-    "yahoo": 1899612.0,
+    "yahoo": 1952900.0,
     "krx": 1875063.0,
-    "diff_pct": 1.292
+    "diff_pct": 3.986
+   },
+   {
+    "symbol": "PANW",
+    "field": "volume",
+    "yahoo": 6067800.0,
+    "krx": 5925132.0,
+    "diff_pct": 2.351
+   },
+   {
+    "symbol": "LUV",
+    "field": "volume",
+    "yahoo": 6607200.0,
+    "krx": 6541001.0,
+    "diff_pct": 1.002
+   },
+   {
+    "symbol": "VRSN",
+    "field": "volume",
+    "yahoo": 678500.0,
+    "krx": 664813.0,
+    "diff_pct": 2.017
    }
   ],
   "unlisted": [],
@@ -72,5 +93,5 @@
   ]
  },
  "error": null,
- "calls": 21
+ "calls": 0
 }
