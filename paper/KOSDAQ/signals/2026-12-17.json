@@ -1,0 +1,43 @@
+{
+ "market": "KOSDAQ",
+ "as_of": "2026-12-17",
+ "regime": {
+  "benchmark": "^KQ11",
+  "mode": "NONE",
+  "close": 743.46,
+  "ma200": 911.6433,
+  "ma20": 709.205,
+  "on": true
+ },
+ "entries_next_open": [
+  {
+   "symbol": "059090.KQ",
+   "signal_close": 25400.0,
+   "rs": 90.48,
+   "desired_qty": 288.0,
+   "est_stop_from_close": 22860.0
+  }
+ ],
+ "exits_next_open": [],
+ "positions": [
+  "053800.KQ",
+  "086450.KQ",
+  "093320.KQ"
+ ],
+ "watchlist": [
+  {
+   "symbol": "036540.KQ",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 9870.0,
+   "pivot": 10090.0,
+   "to_pivot_pct": 2.23,
+   "rs": 91.16
+  }
+ ],
+ "coverage": {
+  "requested": 150,
+  "loaded": 150,
+  "failed": []
+ },
+ "generated_at": "2026-12-17T08:24:18Z"
+}
