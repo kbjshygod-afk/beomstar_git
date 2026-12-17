@@ -13,9 +13,9 @@
    {
     "symbol": "AMZN",
     "field": "high",
-    "yahoo": 251.0099945,
+    "yahoo": 250.8800049,
     "krx": 251.8,
-    "diff_pct": 0.314
+    "diff_pct": 0.365
    },
    {
     "symbol": "APP",
@@ -39,5 +39,5 @@
   ]
  },
  "error": null,
- "calls": 11
+ "calls": 0
 }
