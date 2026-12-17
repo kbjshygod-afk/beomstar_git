@@ -15,27 +15,6 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "020560.KS",
-    "field": "open",
-    "yahoo": 8550.0,
-    "krx": 0.0,
-    "diff_pct": 100.0
-   },
-   {
-    "symbol": "020560.KS",
-    "field": "high",
-    "yahoo": 8550.0,
-    "krx": 0.0,
-    "diff_pct": 100.0
-   },
-   {
-    "symbol": "020560.KS",
-    "field": "low",
-    "yahoo": 8550.0,
-    "krx": 0.0,
-    "diff_pct": 100.0
-   },
-   {
     "symbol": "000120.KS",
     "field": "open",
     "yahoo": 68580.17969,
@@ -69,6 +48,27 @@
     "yahoo": 64589.0,
     "krx": 61097.0,
     "diff_pct": 5.406
+   },
+   {
+    "symbol": "020560.KS",
+    "field": "open",
+    "yahoo": 8550.0,
+    "krx": 0.0,
+    "diff_pct": 100.0
+   },
+   {
+    "symbol": "020560.KS",
+    "field": "high",
+    "yahoo": 8550.0,
+    "krx": 0.0,
+    "diff_pct": 100.0
+   },
+   {
+    "symbol": "020560.KS",
+    "field": "low",
+    "yahoo": 8550.0,
+    "krx": 0.0,
+    "diff_pct": 100.0
    }
   ]
  },
