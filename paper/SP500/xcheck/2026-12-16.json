@@ -15,37 +15,30 @@
    {
     "symbol": "HPE",
     "field": "volume",
-    "yahoo": 21760966.0,
+    "yahoo": 22533500.0,
     "krx": 21199879.0,
-    "diff_pct": 2.578
+    "diff_pct": 5.918
    },
    {
     "symbol": "HST",
     "field": "volume",
-    "yahoo": 10414049.0,
+    "yahoo": 10415100.0,
     "krx": 10299739.0,
-    "diff_pct": 1.098
-   },
-   {
-    "symbol": "HUBB",
-    "field": "high",
-    "yahoo": 421.4700012,
-    "krx": 422.46,
-    "diff_pct": 0.234
+    "diff_pct": 1.108
    },
    {
     "symbol": "LYV",
     "field": "volume",
-    "yahoo": 3430872.0,
+    "yahoo": 3430900.0,
     "krx": 3328582.0,
-    "diff_pct": 2.981
+    "diff_pct": 2.982
    },
    {
-    "symbol": "PANW",
-    "field": "open",
-    "yahoo": 450.0,
-    "krx": 449.52,
-    "diff_pct": 0.107
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 22680000.0,
+    "krx": 21220661.0,
+    "diff_pct": 6.434
    }
   ],
   "unlisted": [],
