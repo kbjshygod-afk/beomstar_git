@@ -1,9 +1,9 @@
 {
  "market": "KOSPI",
  "start_date": "2026-09-29",
- "as_of": "2026-12-16",
- "days": 55,
- "signal_files": 55,
+ "as_of": "2026-12-17",
+ "days": 56,
+ "signal_files": 56,
  "missing_days": [],
  "late": [
   "2026-11-23"
@@ -829,6 +829,21 @@
    "compared_file": "2026-12-16.json",
    "revisions_after_open": [],
    "deadline": "2026-12-17T00:00:00Z",
+   "on_time": true,
+   "entries_match": true,
+   "exits_match": true,
+   "entries_only_committed": [],
+   "entries_only_recomputed": [],
+   "exits_only_committed": [],
+   "exits_only_recomputed": [],
+   "revisions": []
+  },
+  {
+   "date": "2026-12-17",
+   "committed_at": "2026-12-17T08:24:13Z",
+   "compared_file": "2026-12-17.json",
+   "revisions_after_open": [],
+   "deadline": "2026-12-18T00:00:00Z",
    "on_time": true,
    "entries_match": true,
    "exits_match": true,
