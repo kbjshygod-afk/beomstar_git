@@ -11,25 +11,11 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "AMZN",
-    "field": "high",
-    "yahoo": 250.8800049,
-    "krx": 251.8,
-    "diff_pct": 0.365
-   },
-   {
     "symbol": "APP",
     "field": "volume",
-    "yahoo": 6641642.0,
+    "yahoo": 6657200.0,
     "krx": 6094090.0,
-    "diff_pct": 8.244
-   },
-   {
-    "symbol": "ARM",
-    "field": "open",
-    "yahoo": 168.9799957,
-    "krx": 168.75,
-    "diff_pct": 0.136
+    "diff_pct": 8.459
    }
   ],
   "unlisted": [],
