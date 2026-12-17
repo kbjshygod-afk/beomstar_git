@@ -1,0 +1,59 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-17",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-17",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-17",
+  "compared": 17,
+  "missing": [
+   "TECH"
+  ],
+  "mismatches": [
+   {
+    "symbol": "AXP",
+    "field": "volume",
+    "yahoo": 2922586.0,
+    "krx": 2888471.0,
+    "diff_pct": 1.167
+   },
+   {
+    "symbol": "AXON",
+    "field": "open",
+    "yahoo": 386.730011,
+    "krx": 389.36,
+    "diff_pct": 0.675
+   },
+   {
+    "symbol": "BAC",
+    "field": "volume",
+    "yahoo": 53179914.0,
+    "krx": 52593963.0,
+    "diff_pct": 1.102
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 461.3699951,
+    "krx": 462.59,
+    "diff_pct": 0.264
+   }
+  ],
+  "unlisted": [],
+  "sampled": 18,
+  "focus": [
+   "AMGN",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "LYV",
+   "PANW",
+   "TECH",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 18
+}
