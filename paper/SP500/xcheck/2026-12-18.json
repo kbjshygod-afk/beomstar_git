@@ -1,0 +1,143 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-18",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-18",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-18",
+  "compared": 17,
+  "missing": [
+   "TECH"
+  ],
+  "mismatches": [
+   {
+    "symbol": "BDX",
+    "field": "volume",
+    "yahoo": 2749947.0,
+    "krx": 2706433.0,
+    "diff_pct": 1.582
+   },
+   {
+    "symbol": "BIIB",
+    "field": "open",
+    "yahoo": 298.519989,
+    "krx": 299.14,
+    "diff_pct": 0.207
+   },
+   {
+    "symbol": "BLK",
+    "field": "volume",
+    "yahoo": 1962544.0,
+    "krx": 1935786.0,
+    "diff_pct": 1.363
+   },
+   {
+    "symbol": "BNY",
+    "field": "volume",
+    "yahoo": 6084848.0,
+    "krx": 6005343.0,
+    "diff_pct": 1.307
+   },
+   {
+    "symbol": "BMY",
+    "field": "volume",
+    "yahoo": 26380558.0,
+    "krx": 25679021.0,
+    "diff_pct": 2.659
+   },
+   {
+    "symbol": "BF-B",
+    "field": "volume",
+    "yahoo": 5126563.0,
+    "krx": 5074829.0,
+    "diff_pct": 1.009
+   },
+   {
+    "symbol": "BG",
+    "field": "volume",
+    "yahoo": 4205733.0,
+    "krx": 4130768.0,
+    "diff_pct": 1.782
+   },
+   {
+    "symbol": "CPAY",
+    "field": "volume",
+    "yahoo": 1343175.0,
+    "krx": 1321482.0,
+    "diff_pct": 1.615
+   },
+   {
+    "symbol": "BEN",
+    "field": "volume",
+    "yahoo": 5627861.0,
+    "krx": 5479950.0,
+    "diff_pct": 2.628
+   },
+   {
+    "symbol": "LYV",
+    "field": "high",
+    "yahoo": 193.4799957,
+    "krx": 193.68,
+    "diff_pct": 0.103
+   },
+   {
+    "symbol": "LYV",
+    "field": "low",
+    "yahoo": 187.5899963,
+    "krx": 187.0,
+    "diff_pct": 0.315
+   },
+   {
+    "symbol": "LYV",
+    "field": "volume",
+    "yahoo": 4744957.0,
+    "krx": 4675588.0,
+    "diff_pct": 1.462
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 480.8999939,
+    "krx": 479.685,
+    "diff_pct": 0.253
+   },
+   {
+    "symbol": "VRSN",
+    "field": "open",
+    "yahoo": 325.5,
+    "krx": 326.86,
+    "diff_pct": 0.416
+   },
+   {
+    "symbol": "VRSN",
+    "field": "volume",
+    "yahoo": 2416638.0,
+    "krx": 2299888.0,
+    "diff_pct": 4.831
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 22798097.0,
+    "krx": 22556151.0,
+    "diff_pct": 1.061
+   }
+  ],
+  "unlisted": [],
+  "sampled": 18,
+  "focus": [
+   "AMGN",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "LYV",
+   "PANW",
+   "TECH",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 18
+}
