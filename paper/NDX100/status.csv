@@ -1,19 +1,19 @@
 symbol,as_of,close,status,tt_count,tt_pass,tt1,tt2,tt3,tt4,tt5,tt6,tt7,tt8,regime_on,rs,rs_proxy_pp,pivot,to_pivot_pct,breakout_pct,vol_x,ma50,exit_ma,ma150,ma200,from_high52_pct,in_position,entry_date,entry_price,stop_price,exit_pending,entry_pending,stop_if_filled_at_close
-AAPL,2026-12-17,328.73,후보 아님 (트렌드 템플릿 6/8),6,False,True,True,True,True,False,True,True,False,False,68.37,12.21,359.5,9.36,-8.56,1.41,345.5456,345.5456,325.2183,310.2614,-8.31,False,,,,False,False,305.7189
+AAPL,2026-12-17,328.73,후보 아님 (트렌드 템플릿 6/8),6,False,True,True,True,True,False,True,True,False,False,68.37,12.21,359.5,9.36,-8.56,1.42,345.5456,345.5456,325.2183,310.2614,-8.31,False,,,,False,False,305.7189
 ABNB,2026-12-17,182.45,레짐 OFF — 신규 진입 금지,8,True,True,True,True,True,True,True,True,True,False,86.73,25.75,191.56,4.99,-4.76,0.86,176.9429,176.9429,162.5084,155.386,-4.23,False,,,,False,False,169.6785
 ADBE,2026-12-17,202.45,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,9.18,-17.94,237.0,17.07,-14.58,1.02,234.2118,234.2118,240.3055,242.2818,-43.38,False,,,,False,False,188.2785
 ADI,2026-12-17,362.86,후보 아님 (트렌드 템플릿 4/8),4,False,False,True,True,False,False,True,True,False,False,52.04,5.46,394.62,8.75,-8.05,1.05,379.246,379.246,386.1254,378.2507,-18.55,False,,,,False,False,337.4598
 ADP,2026-12-17,306.51,레짐 OFF — 신규 진입 금지,8,True,True,True,True,True,True,True,True,True,False,89.8,26.43,327.22,6.76,-6.33,1.11,302.0844,302.0844,268.7811,253.1922,-4.78,False,,,,False,False,285.0543
 ADSK,2026-12-17,218.53,후보 아님 (트렌드 템플릿 2/8),2,False,False,False,True,True,False,False,False,False,False,33.67,-3.97,262.98,20.34,-16.9,1.07,245.4286,245.4286,231.7397,234.2338,-27.45,False,,,,False,False,203.2329
 AEP,2026-12-17,123.54,후보 아님 (트렌드 템플릿 1/8),1,False,False,False,False,False,False,False,True,False,False,44.9,1.97,131.55,6.48,-6.09,1.26,126.9798,126.9798,127.2085,128.5357,-10.92,False,,,,False,False,114.8922
-ALAB,2026-12-17,237.81,후보 아님 (트렌드 템플릿 5/8),5,False,False,True,True,False,True,True,False,True,False,75.51,13.97,240.05,0.94,-0.93,1.19,236.3068,236.3068,300.937,264.8247,-50.77,False,,,,False,False,221.1633
+ALAB,2026-12-17,237.81,후보 아님 (트렌드 템플릿 5/8),5,False,False,True,True,False,True,True,False,True,False,75.51,13.97,240.05,0.94,-0.93,1.2,236.3068,236.3068,300.937,264.8247,-50.77,False,,,,False,False,221.1633
 ALNY,2026-12-17,171.22,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,2.04,-38.66,184.03,7.48,-6.96,1.0,183.044,183.044,237.5507,256.5464,-59.47,False,,,,False,False,159.2346
 AMAT,2026-12-17,326.57,후보 아님 (트렌드 템플릿 2/8),2,False,False,True,False,False,False,True,False,False,False,16.33,-15.84,367.63,12.57,-11.17,1.05,367.484,367.484,465.2227,443.6679,-54.83,False,,,,False,False,303.7101
-AMD,2026-12-17,507.18,후보 아님 (트렌드 템플릿 6/8),6,False,False,True,True,False,True,True,True,True,False,95.92,53.7,555.01,9.43,-8.62,0.96,496.189,496.189,509.4673,450.7804,-21.9,False,,,,False,False,471.6774
+AMD,2026-12-17,507.18,후보 아님 (트렌드 템플릿 6/8),6,False,False,True,True,False,True,True,True,True,False,95.92,53.7,555.01,9.43,-8.62,0.97,496.189,496.189,509.4673,450.7804,-21.9,False,,,,False,False,471.6774
 AMGN,2026-12-17,471.95,보유 중 — 50일선 종가 이탈 시 청산,8,True,True,True,True,True,True,True,True,True,False,93.88,33.45,488.53,3.51,-3.39,1.07,456.2366,456.2366,406.4478,392.0279,-2.76,True,2026-10-16,437.89,407.2377,False,False,438.9135
 AMZN,2026-12-17,259.43,후보 아님 (트렌드 템플릿 7/8),7,False,True,True,True,True,True,True,True,False,False,62.24,10.98,274.0,5.62,-5.32,1.07,256.3862,256.3862,254.0387,249.48,-8.66,False,,,,False,False,241.2699
 APP,2026-12-17,450.08,후보 아님 (트렌드 템플릿 3/8),3,False,True,False,False,False,True,True,False,False,False,67.35,12.04,463.0,2.87,-2.79,0.81,348.7484,348.7484,389.2953,404.0244,-38.65,False,,,,False,False,418.5744
-ARM,2026-12-17,192.6,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,True,False,False,False,38.78,-1.12,191.65,-0.49,0.5,2.23,194.6024,194.6024,262.1451,238.1187,-56.17,False,,,,False,False,179.118
+ARM,2026-12-17,192.6,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,True,False,False,False,38.78,-1.12,191.65,-0.49,0.5,2.24,194.6024,194.6024,262.1451,238.1187,-56.17,False,,,,False,False,179.118
 ASML,2026-12-17,1396.2,후보 아님 (트렌드 템플릿 2/8),2,False,False,True,False,False,False,True,False,False,False,30.61,-5.22,1443.72,3.4,-3.29,1.06,1473.9696,1473.9696,1649.5972,1590.8605,-29.82,False,,,,False,False,1298.466
 AVGO,2026-12-17,389.05,후보 아님 (트렌드 템플릿 6/8),6,False,True,True,True,False,True,True,True,False,False,61.22,10.24,369.26,-5.09,5.36,1.48,334.1568,334.1568,368.0843,367.9518,-19.21,False,,,,False,False,361.8165
 AXON,2026-12-17,414.61,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,False,False,True,True,False,False,False,21.43,-11.25,411.04,-0.86,0.87,1.2,374.7434,374.7434,460.7266,453.5571,-35.79,False,,,,False,False,385.5873
@@ -40,19 +40,19 @@ FER,2026-12-17,60.05,후보 아님 (트렌드 템플릿 2/8),2,False,False,False
 FTNT,2026-12-17,179.48,후보 아님 (트렌드 템플릿 7/8),7,False,True,True,True,False,True,True,True,True,False,97.96,54.46,186.37,3.84,-3.7,0.78,155.3342,155.3342,156.3335,138.9802,-7.84,False,,,,False,False,166.9164
 GEHC,2026-12-17,76.73,후보 아님 (트렌드 템플릿 5/8),5,False,True,True,False,True,False,False,True,True,False,74.49,13.92,85.317,11.19,-10.06,0.97,77.9188,77.9188,70.1163,69.937,-12.97,False,,,,False,False,71.3589
 GILD,2026-12-17,154.56,후보 아님 (트렌드 템플릿 7/8),7,False,True,True,True,True,False,True,True,True,False,77.55,14.77,179.68,16.25,-13.98,1.47,164.6982,164.6982,146.1241,144.0085,-13.31,False,,,,False,False,143.7408
-GOOG,2026-12-17,275.29,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,13.27,-16.47,298.15,8.3,-7.67,1.2,295.7668,295.7668,332.7668,331.8089,-31.01,False,,,,False,False,256.0197
+GOOG,2026-12-17,275.29,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,13.27,-16.47,298.15,8.3,-7.67,1.21,295.7668,295.7668,332.7668,331.8089,-31.01,False,,,,False,False,256.0197
 GOOGL,2026-12-17,279.92,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,17.35,-15.59,301.68,7.77,-7.21,1.0,298.8074,298.8074,335.434,334.2812,-30.48,False,,,,False,False,260.3256
 HON,2026-12-17,221.11,후보 아님 (트렌드 템플릿 1/8),1,False,False,False,False,False,False,False,True,False,False,43.88,1.61,238.45,7.84,-7.27,1.27,221.3804,221.3804,224.5893,227.4279,-15.0,False,,,,False,False,205.6323
 HONA,2026-12-17,168.99,후보 아님 (트렌드 템플릿 1/8),1,False,False,False,False,False,True,False,False,False,False,,,175.42,3.8,-3.67,0.96,162.1864,162.1864,,,,False,,,,False,False,157.1607
 IDXX,2026-12-17,706.9,레짐 OFF — 신규 진입 금지,8,True,True,True,True,True,True,True,True,True,False,87.76,25.87,734.13,3.85,-3.71,0.84,648.9686,648.9686,582.0399,579.7118,-2.46,False,,,,False,False,657.417
-INTC,2026-12-17,58.59,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,True,False,False,False,20.41,-12.21,63.92,9.1,-8.34,0.97,69.37,69.37,95.2591,88.5052,-58.43,False,,,,False,False,54.4887
+INTC,2026-12-17,58.59,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,True,False,False,False,20.41,-12.21,63.92,9.1,-8.34,0.98,69.37,69.37,95.2591,88.5052,-58.43,False,,,,False,False,54.4887
 INTU,2026-12-17,274.02,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,7.14,-22.42,322.0,17.51,-14.9,1.05,310.319,310.319,309.8251,335.7186,-59.5,False,,,,False,False,254.8386
 ISRG,2026-12-17,410.22,후보 아님 (트렌드 템플릿 1/8),1,False,False,False,False,True,False,False,False,False,False,29.59,-5.55,437.33,6.61,-6.2,1.01,429.988,429.988,405.8923,420.5128,-30.81,False,,,,False,False,381.5046
 KDP,2026-12-17,32.78,후보 아님 (트렌드 템플릿 5/8),5,False,True,True,True,True,False,False,True,False,False,63.27,11.42,36.24,10.56,-9.55,0.62,34.7358,34.7358,32.2826,31.0523,-14.3,False,,,,False,False,30.4854
 KLAC,2026-12-17,151.3,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,23.47,-8.71,156.9,3.7,-3.57,0.95,152.474,152.474,186.9337,181.3417,-49.85,False,,,,False,False,140.709
 LIN,2026-12-17,492.24,후보 아님 (트렌드 템플릿 4/8),4,False,False,True,True,True,False,False,True,False,False,54.08,6.01,533.94,8.47,-7.81,1.09,510.714,510.714,501.5921,500.4145,-9.95,False,,,,False,False,457.7832
 LITE,2026-12-17,699.42,후보 아님 (트렌드 템플릿 2/8),2,False,False,False,False,False,True,True,False,False,False,58.16,9.55,636.51,-8.99,9.88,0.79,681.6993,681.6993,808.5941,809.5882,-38.29,False,,,,False,False,650.4606
-LRCX,2026-12-17,199.65,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,8.16,-19.82,221.96,11.17,-10.05,1.09,224.8474,224.8474,290.5117,279.5005,-53.93,False,,,,False,False,185.6745
+LRCX,2026-12-17,199.65,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,8.16,-19.82,221.96,11.17,-10.05,1.1,224.8474,224.8474,290.5117,279.5005,-53.93,False,,,,False,False,185.6745
 MAR,2026-12-17,398.22,후보 아님 (트렌드 템플릿 6/8),6,False,True,True,True,True,False,False,True,True,False,79.59,18.32,435.5,9.36,-8.56,1.06,407.9236,407.9236,378.7463,370.0177,-7.84,False,,,,False,False,370.3446
 MCHP,2026-12-17,63.6,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,19.39,-12.45,66.94,5.25,-4.99,1.23,66.5346,66.5346,77.5128,77.3146,-38.2,False,,,,False,False,59.148
 MDLZ,2026-12-17,62.62,후보 아님 (트렌드 템플릿 5/8),5,False,True,True,True,True,False,False,True,False,False,57.14,8.05,68.41,9.25,-8.46,1.22,64.9908,64.9908,62.5617,61.496,-7.65,False,,,,False,False,58.2366
@@ -60,13 +60,13 @@ MELI,2026-12-17,1445.3199,후보 아님 (트렌드 템플릿 0/8),0,False,False,
 META,2026-12-17,703.8,후보 아님 (트렌드 템플릿 6/8),6,False,True,True,False,True,True,True,True,False,False,66.33,11.97,692.65,-1.58,1.61,0.89,649.8688,649.8688,629.473,627.8041,-9.49,False,,,,False,False,654.534
 MNST,2026-12-17,43.81,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,False,True,False,False,55.1,6.08,45.93,4.84,-4.62,1.23,44.8714,44.8714,45.5094,43.6825,-12.33,False,,,,False,False,40.7433
 MPWR,2026-12-17,1539.97,후보 아님 (트렌드 템플릿 7/8),7,False,True,True,True,False,True,True,True,True,False,91.84,31.52,1464.0,-4.93,5.19,1.31,1295.8268,1295.8268,1354.961,1345.8632,-8.87,False,,,,False,False,1432.1721
-MRVL,2026-12-17,176.69,후보 아님 (트렌드 템플릿 4/8),4,False,False,True,True,False,False,True,False,True,False,85.71,22.5,165.76,-6.19,6.59,1.17,181.6354,181.6354,217.7581,194.8604,-44.16,False,,,,False,False,164.3217
+MRVL,2026-12-17,176.69,후보 아님 (트렌드 템플릿 4/8),4,False,False,True,True,False,False,True,False,True,False,85.71,22.5,165.76,-6.19,6.59,1.18,181.6354,181.6354,217.7581,194.8604,-44.16,False,,,,False,False,164.3217
 MSFT,2026-12-17,439.2,후보 아님 (트렌드 템플릿 4/8),4,False,False,True,True,True,False,False,True,False,False,40.82,0.43,526.49,19.87,-16.58,1.36,503.241,503.241,465.9675,449.1856,-20.98,False,,,,False,False,408.456
-MSTR,2026-12-17,58.8,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,1.02,-58.06,95.51,62.43,-38.44,1.49,108.813,108.813,117.8346,126.2228,-69.99,False,,,,False,False,54.684
-MU,2026-12-17,859.81,후보 아님 (트렌드 템플릿 5/8),5,False,False,True,True,False,True,True,False,True,False,98.98,62.37,811.11,-5.66,6.0,1.48,796.4348,796.4348,907.2692,800.3733,-29.15,False,,,,False,False,799.6233
-NBIS,2026-12-17,102.34,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,True,False,False,False,4.08,-31.74,116.93,14.26,-12.48,0.98,132.4466,132.4466,193.428,179.6025,-64.3,False,,,,False,False,95.1762
+MSTR,2026-12-17,58.8,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,1.02,-58.06,95.51,62.43,-38.44,1.51,108.813,108.813,117.8346,126.2228,-69.99,False,,,,False,False,54.684
+MU,2026-12-17,859.81,후보 아님 (트렌드 템플릿 5/8),5,False,False,True,True,False,True,True,False,True,False,98.98,62.37,811.11,-5.66,6.0,1.54,796.4348,796.4348,907.2692,800.3733,-29.15,False,,,,False,False,799.6233
+NBIS,2026-12-17,102.34,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,True,False,False,False,4.08,-31.74,116.93,14.26,-12.48,0.99,132.4466,132.4466,193.428,179.6025,-64.3,False,,,,False,False,95.1762
 NFLX,2026-12-17,60.48,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,6.12,-24.02,62.71,3.69,-3.56,1.03,63.1002,63.1002,72.1953,77.8202,-43.89,False,,,,False,False,56.2464
-NVDA,2026-12-17,137.77,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,5.1,-30.51,171.5,24.48,-19.67,1.57,175.9236,175.9236,201.4434,199.1405,-42.41,False,,,,False,False,128.1261
+NVDA,2026-12-17,137.77,후보 아님 (트렌드 템플릿 1/8),1,False,False,True,False,False,False,False,False,False,False,5.1,-30.51,171.5,24.48,-19.67,1.59,175.9236,175.9236,201.4434,199.1405,-42.41,False,,,,False,False,128.1261
 NXPI,2026-12-17,272.76,후보 아님 (트렌드 템플릿 7/8),7,False,True,True,True,False,True,True,True,True,False,78.57,18.05,287.14,5.27,-5.01,1.02,250.3878,250.3878,258.5796,250.6614,-18.01,False,,,,False,False,253.6668
 ODFL,2026-12-17,167.68,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,28.57,-5.62,188.14,12.2,-10.87,1.34,176.5764,176.5764,198.5753,198.9324,-32.59,False,,,,False,False,155.9424
 ORLY,2026-12-17,87.1,후보 아님 (트렌드 템플릿 2/8),2,False,False,False,False,True,False,False,True,False,False,41.84,0.43,97.37,11.79,-10.55,0.99,90.5476,90.5476,89.0122,89.8679,-14.08,False,,,,False,False,81.003
@@ -75,7 +75,7 @@ PAYX,2026-12-17,107.84,후보 아님 (트렌드 템플릿 4/8),4,False,False,Tru
 PCAR,2026-12-17,103.26,후보 아님 (트렌드 템플릿 0/8),0,False,False,False,False,False,False,False,False,False,False,22.45,-9.66,115.7,12.05,-10.75,0.87,106.7966,106.7966,116.5305,117.1006,-25.29,False,,,,False,False,96.0318
 PDD,2026-12-17,86.29,후보 아님 (트렌드 템플릿 1/8),1,False,False,False,False,False,True,False,False,False,False,39.8,-0.34,93.03,7.81,-7.24,0.93,82.8338,82.8338,83.6183,87.8029,-29.65,False,,,,False,False,80.2497
 PEP,2026-12-17,136.47,후보 아님 (트렌드 템플릿 1/8),1,False,False,False,False,False,False,False,True,False,False,34.69,-2.01,145.42,6.56,-6.15,0.88,137.6044,137.6044,138.5738,142.7734,-19.95,False,,,,False,False,126.9171
-PLTR,2026-12-17,194.8,레짐 OFF — 신규 진입 금지,8,True,True,True,True,True,True,True,True,True,False,81.63,20.65,192.22,-1.32,1.34,0.88,180.4476,180.4476,161.8718,157.5982,-6.82,False,,,,False,False,181.164
+PLTR,2026-12-17,194.8,레짐 OFF — 신규 진입 금지,8,True,True,True,True,True,True,True,True,True,False,81.63,20.65,192.22,-1.32,1.34,0.89,180.4476,180.4476,161.8718,157.5982,-6.82,False,,,,False,False,181.164
 PYPL,2026-12-17,54.24,후보 아님 (트렌드 템플릿 6/8),6,False,True,True,True,True,False,True,True,False,False,60.2,9.83,60.645,11.81,-10.56,0.74,57.0869,57.0869,53.2323,51.6317,-12.94,False,,,,False,False,50.4432
 QCOM,2026-12-17,168.01,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,True,False,False,False,35.71,-1.97,181.46,8.01,-7.41,1.11,168.3366,168.3366,180.6635,172.4207,-33.07,False,,,,False,False,156.2493
 REGN,2026-12-17,1023.72,레짐 OFF — 신규 진입 금지,8,True,True,True,True,True,True,True,True,True,False,94.9,41.62,1068.0,4.33,-4.15,0.9,916.6002,916.6002,781.3879,771.9633,-3.47,False,,,,False,False,952.0596
@@ -84,7 +84,7 @@ ROP,2026-12-17,445.42,후보 아님 (트렌드 템플릿 7/8),7,False,True,True,
 ROST,2026-12-17,198.21,후보 아님 (트렌드 템플릿 3/8),3,False,False,True,True,False,False,False,True,False,False,25.51,-6.75,231.05,16.57,-14.21,1.35,221.6574,221.6574,228.4121,226.0398,-22.34,False,,,,False,False,184.3353
 SBUX,2026-12-17,102.78,후보 아님 (트렌드 템플릿 5/8),5,False,True,True,True,True,False,False,True,False,False,59.18,9.61,112.12,9.09,-8.33,0.97,103.9942,103.9942,102.7369,101.6479,-6.57,False,,,,False,False,95.5854
 SHOP,2026-12-17,166.63,레짐 OFF — 신규 진입 금지,8,True,True,True,True,True,True,True,True,True,False,90.82,30.83,172.05,3.25,-3.15,2.6,154.7414,154.7414,137.5492,133.1305,-7.02,False,,,,False,False,154.9659
-SNDK,2026-12-17,96.55,후보 아님 (트렌드 템플릿 4/8),4,False,False,True,True,False,False,True,False,True,False,80.61,18.8,106.476,10.28,-9.32,1.09,123.3697,123.3697,178.0429,161.8388,-66.92,False,,,,False,False,89.7915
+SNDK,2026-12-17,96.55,후보 아님 (트렌드 템플릿 4/8),4,False,False,True,True,False,False,True,False,True,False,80.61,18.8,106.476,10.28,-9.32,1.11,123.3697,123.3697,178.0429,161.8388,-66.92,False,,,,False,False,89.7915
 SNPS,2026-12-17,474.32,후보 아님 (트렌드 템플릿 5/8),5,False,True,False,False,True,True,False,True,True,False,72.45,13.41,467.27,-1.49,1.51,0.99,449.6014,449.6014,439.1664,440.8791,-11.27,False,,,,False,False,441.1176
 SPCX,2026-12-17,152.41,후보 아님 (트렌드 템플릿 1/8),1,False,False,False,False,False,True,False,False,False,False,,,151.0,-0.93,0.93,1.11,142.162,142.162,,,,False,,,,False,False,141.7413
 STX,2026-12-17,630.78,후보 아님 (트렌드 템플릿 5/8),5,False,False,True,True,False,True,True,False,True,False,76.53,14.66,614.0,-2.66,2.73,1.12,584.634,584.634,775.7836,714.6019,-42.34,False,,,,False,False,586.6254

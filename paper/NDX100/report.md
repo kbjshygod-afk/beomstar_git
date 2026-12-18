@@ -8,7 +8,7 @@
 - 데이터 대조 (Tiingo, 2026-12-17 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 5개 · 지수 비교 안 함
   - COST volume: Yahoo 2,019,000 vs Tiingo 1,920,848 (+4.86%)
   - CDNS volume: Yahoo 2,245,500 vs Tiingo 2,175,619 (+3.11%)
-  - AVGO volume: Yahoo 42,499,900 vs Tiingo 40,902,796 (+3.76%)
+  - AVGO volume: Yahoo 42,654,100 vs Tiingo 40,902,796 (+4.11%)
   - BKR volume: Yahoo 9,795,100 vs Tiingo 9,286,451 (+5.19%)
   - CEG volume: Yahoo 5,064,400 vs Tiingo 4,902,079 (+3.21%)
 
