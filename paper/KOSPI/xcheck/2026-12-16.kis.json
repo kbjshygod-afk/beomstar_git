@@ -54,9 +54,9 @@
  "error": null,
  "calls": 1,
  "guard": {
-  "close_mismatched": 184,
-  "compared": 199,
-  "share_pct": 92.5,
+  "close_mismatched": 0,
+  "compared": 200,
+  "share_pct": 0.0,
   "blocked": false,
   "late": false,
   "enforced": false
