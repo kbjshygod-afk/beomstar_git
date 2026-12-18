@@ -7,10 +7,10 @@
   "entry_price": 176000.0,
   "qty": 40.0,
   "stop_price": 158400.0,
-  "last_close": 175000.0,
-  "exit_ma": 162752.0,
-  "unrealized_pnl": -68080.0,
-  "price_pnl_pct": -0.5681818181818232,
+  "last_close": 173600.0,
+  "exit_ma": 163602.0,
+  "unrealized_pnl": -123968.0,
+  "price_pnl_pct": -1.3636363636363669,
   "exit_pending": false
  },
  {
@@ -21,10 +21,10 @@
   "entry_price": 26200.0,
   "qty": 262.0,
   "stop_price": 23580.0,
-  "last_close": 27150.0,
-  "exit_ma": 25128.0,
-  "unrealized_pnl": 220944.60000000056,
-  "price_pnl_pct": 3.6259541984732913,
+  "last_close": 26700.0,
+  "exit_ma": 25214.0,
+  "unrealized_pnl": 103280.40000000037,
+  "price_pnl_pct": 1.9083969465648831,
   "exit_pending": false
  },
  {
@@ -35,10 +35,24 @@
   "entry_price": 167200.0,
   "qty": 41.0,
   "stop_price": 150480.0,
-  "last_close": 308000.0,
-  "exit_ma": 135526.0,
-  "unrealized_pnl": 5733833.6,
-  "price_pnl_pct": 84.21052631578947,
+  "last_close": 325000.0,
+  "exit_ma": 140520.0,
+  "unrealized_pnl": 6429439.6,
+  "price_pnl_pct": 94.377990430622,
+  "exit_pending": false
+ },
+ {
+  "symbol": "059090.KQ",
+  "signal_date": "2026-12-17",
+  "exit_signal_date": null,
+  "entry_date": "2026-12-18",
+  "entry_price": 25050.0,
+  "qty": 288.0,
+  "stop_price": 22545.0,
+  "last_close": 25300.0,
+  "exit_ma": 20746.2,
+  "unrealized_pnl": 42998.40000000037,
+  "price_pnl_pct": 0.9980039920159722,
   "exit_pending": false
  }
 ]
