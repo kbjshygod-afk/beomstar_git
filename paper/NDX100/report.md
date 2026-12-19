@@ -8,7 +8,7 @@
 - 데이터 대조 (Tiingo, 2026-12-18 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 4개 · 지수 비교 안 함
   - EXC volume: Yahoo 16,844,805 vs Tiingo 16,665,118 (+1.07%)
   - DXCM open: Yahoo 80 vs Tiingo 80 (+0.29%)
-  - DXCM low: Yahoo 79 vs Tiingo 78 (+0.25%)
+  - DXCM low: Yahoo 79 vs Tiingo 78 (+0.30%)
   - CRWD volume: Yahoo 25,327,680 vs Tiingo 25,000,855 (+1.29%)
   - DDOG open: Yahoo 203 vs Tiingo 202 (+0.27%)
 
