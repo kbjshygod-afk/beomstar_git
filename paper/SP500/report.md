@@ -5,16 +5,16 @@
 - 시작일 2026-09-25 · 기준일(마지막 확정 봉) 2026-12-18 · RS 방식 percentile · 손절 -10% · 1회 리스크 0.75% · 비용 편도 0.2%
 - 레짐 (MA200): **OFF** — ^GSPC 종가 7,301.33 · 200일선 7,379.41
 - 데이터: 유니버스 503종목 중 502종목 로드 (실패 1)
-- 데이터 대조 (Tiingo, 2026-12-18 봉): 종목 17개 비교 (표본 18: 보유·대기 8 + 순환), 불일치 13개, Tiingo에 없음 1개 (TECH) · 지수 비교 안 함
-  - BDX volume: Yahoo 2,749,947 vs Tiingo 2,706,433 (+1.58%)
-  - BIIB open: Yahoo 299 vs Tiingo 299 (+0.21%)
-  - BLK volume: Yahoo 1,962,544 vs Tiingo 1,935,786 (+1.36%)
-  - BNY volume: Yahoo 6,084,848 vs Tiingo 6,005,343 (+1.31%)
-  - BMY volume: Yahoo 26,380,558 vs Tiingo 25,679,021 (+2.66%)
-  - BF-B volume: Yahoo 5,126,563 vs Tiingo 5,074,829 (+1.01%)
-  - BG volume: Yahoo 4,205,733 vs Tiingo 4,130,768 (+1.78%)
-  - CPAY volume: Yahoo 1,343,175 vs Tiingo 1,321,482 (+1.61%)
-  - … 외 8건 (xcheck/2026-12-18.json)
+- 데이터 대조 (Tiingo, 2026-12-18 봉): 종목 17개 비교 (표본 18: 보유·대기 8 + 순환), 불일치 12개, Tiingo에 없음 1개 (TECH) · 지수 비교 안 함
+  - BDX volume: Yahoo 2,768,200 vs Tiingo 2,706,433 (+2.23%)
+  - BLK volume: Yahoo 1,962,900 vs Tiingo 1,935,786 (+1.38%)
+  - BNY volume: Yahoo 6,097,600 vs Tiingo 6,005,343 (+1.51%)
+  - BMY volume: Yahoo 26,896,300 vs Tiingo 25,679,021 (+4.53%)
+  - BF-B volume: Yahoo 5,126,600 vs Tiingo 5,074,829 (+1.01%)
+  - BG volume: Yahoo 4,205,700 vs Tiingo 4,130,768 (+1.78%)
+  - CPAY volume: Yahoo 1,345,200 vs Tiingo 1,321,482 (+1.76%)
+  - BEN volume: Yahoo 5,627,900 vs Tiingo 5,479,950 (+2.63%)
+  - … 외 4건 (xcheck/2026-12-18.json)
 
 ## 다음 시가 진입 (오늘 신호)
 
