@@ -11,39 +11,32 @@
   "missing": [],
   "mismatches": [
    {
+    "symbol": "CSCO",
+    "field": "volume",
+    "yahoo": 83941000.0,
+    "krx": 80479810.0,
+    "diff_pct": 4.123
+   },
+   {
     "symbol": "EXC",
     "field": "volume",
-    "yahoo": 16844805.0,
+    "yahoo": 16844800.0,
     "krx": 16665118.0,
     "diff_pct": 1.067
    },
    {
-    "symbol": "DXCM",
-    "field": "open",
-    "yahoo": 79.61000061,
-    "krx": 79.84,
-    "diff_pct": 0.288
-   },
-   {
-    "symbol": "DXCM",
-    "field": "low",
-    "yahoo": 78.73000336,
-    "krx": 78.49,
-    "diff_pct": 0.305
-   },
-   {
     "symbol": "CRWD",
     "field": "volume",
-    "yahoo": 25327680.0,
+    "yahoo": 25437400.0,
     "krx": 25000855.0,
-    "diff_pct": 1.29
+    "diff_pct": 1.716
    },
    {
-    "symbol": "DDOG",
-    "field": "open",
-    "yahoo": 202.7799988,
-    "krx": 202.23,
-    "diff_pct": 0.271
+    "symbol": "CRWV",
+    "field": "volume",
+    "yahoo": 95580600.0,
+    "krx": 94221162.0,
+    "diff_pct": 1.422
    }
   ],
   "unlisted": [],
