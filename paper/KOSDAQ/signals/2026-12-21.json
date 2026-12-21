@@ -1,0 +1,27 @@
+{
+ "market": "KOSDAQ",
+ "as_of": "2026-12-21",
+ "regime": {
+  "benchmark": "^KQ11",
+  "mode": "NONE",
+  "close": 759.19,
+  "ma200": 907.2692,
+  "ma20": 720.454,
+  "on": true
+ },
+ "entries_next_open": [],
+ "exits_next_open": [],
+ "positions": [
+  "053800.KQ",
+  "059090.KQ",
+  "086450.KQ",
+  "093320.KQ"
+ ],
+ "watchlist": [],
+ "coverage": {
+  "requested": 150,
+  "loaded": 150,
+  "failed": []
+ },
+ "generated_at": "2026-12-21T08:30:44Z"
+}
