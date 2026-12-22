@@ -1,0 +1,26 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-22",
+ "regime": {
+  "benchmark": "^NDX",
+  "mode": "MA200",
+  "close": 27528.2559,
+  "ma200": 28268.9487,
+  "ma20": 26816.6793,
+  "on": false
+ },
+ "entries_next_open": [],
+ "exits_next_open": [],
+ "positions": [
+  "AMGN"
+ ],
+ "watchlist": [],
+ "coverage": {
+  "requested": 101,
+  "loaded": 100,
+  "failed": [
+   "WBD"
+  ]
+ },
+ "generated_at": "2026-12-22T22:46:03Z"
+}
