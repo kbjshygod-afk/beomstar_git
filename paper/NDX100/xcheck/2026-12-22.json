@@ -1,0 +1,85 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-22",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-22",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-22",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "PCAR",
+    "field": "volume",
+    "yahoo": 5149486.0,
+    "krx": 3482832.0,
+    "diff_pct": 32.365
+   },
+   {
+    "symbol": "ORLY",
+    "field": "open",
+    "yahoo": 88.23999786,
+    "krx": 87.955,
+    "diff_pct": 0.323
+   },
+   {
+    "symbol": "ORLY",
+    "field": "volume",
+    "yahoo": 4294693.0,
+    "krx": 4235876.0,
+    "diff_pct": 1.37
+   },
+   {
+    "symbol": "NVDA",
+    "field": "volume",
+    "yahoo": 203071043.0,
+    "krx": 199627196.0,
+    "diff_pct": 1.696
+   },
+   {
+    "symbol": "NFLX",
+    "field": "volume",
+    "yahoo": 32200021.0,
+    "krx": 28345422.0,
+    "diff_pct": 11.971
+   },
+   {
+    "symbol": "NXPI",
+    "field": "open",
+    "yahoo": 260.6149902,
+    "krx": 260.99,
+    "diff_pct": 0.144
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 490.1149902,
+    "krx": 489.27,
+    "diff_pct": 0.172
+   },
+   {
+    "symbol": "NBIS",
+    "field": "open",
+    "yahoo": 95.62999725,
+    "krx": 95.75,
+    "diff_pct": 0.125
+   },
+   {
+    "symbol": "NBIS",
+    "field": "volume",
+    "yahoo": 14649873.0,
+    "krx": 14461467.0,
+    "diff_pct": 1.286
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
