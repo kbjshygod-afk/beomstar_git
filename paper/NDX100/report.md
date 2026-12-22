@@ -5,14 +5,10 @@
 - 시작일 2026-09-25 · 기준일(마지막 확정 봉) 2026-12-21 · RS 방식 percentile · 손절 -7% · 1회 리스크 0.75% · 비용 편도 0.2%
 - 레짐 (MA200): **OFF** — ^NDX 종가 27,897.92 · 200일선 28,256.14
 - 데이터: 유니버스 101종목 중 100종목 로드 (실패 1)
-- 데이터 대조 (Tiingo, 2026-12-21 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 5개 · 지수 비교 안 함
-  - AMGN open: Yahoo 471 vs Tiingo 473 (+0.38%)
-  - MSFT volume: Yahoo 27,406,760 vs Tiingo 26,884,264 (+1.91%)
-  - MCHP open: Yahoo 64 vs Tiingo 64 (+0.95%)
-  - MDLZ open: Yahoo 62 vs Tiingo 62 (+0.26%)
-  - MDLZ low: Yahoo 62 vs Tiingo 62 (+0.26%)
-  - MPWR open: Yahoo 1,532 vs Tiingo 1,539 (+0.46%)
-  - MPWR volume: Yahoo 931,578 vs Tiingo 824,234 (+11.52%)
+- 데이터 대조 (Tiingo, 2026-12-21 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 3개 · 지수 비교 안 함
+  - MSFT volume: Yahoo 28,457,500 vs Tiingo 26,884,264 (+5.53%)
+  - MCHP volume: Yahoo 10,378,700 vs Tiingo 9,717,104 (+6.38%)
+  - MPWR volume: Yahoo 961,500 vs Tiingo 824,234 (+14.28%)
 
 ## 다음 시가 진입 (오늘 신호)
 

@@ -11,53 +11,25 @@
   "missing": [],
   "mismatches": [
    {
-    "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 470.7200012,
-    "krx": 472.525,
-    "diff_pct": 0.382
-   },
-   {
     "symbol": "MSFT",
     "field": "volume",
-    "yahoo": 27406760.0,
+    "yahoo": 28457500.0,
     "krx": 26884264.0,
-    "diff_pct": 1.906
+    "diff_pct": 5.528
    },
    {
     "symbol": "MCHP",
-    "field": "open",
-    "yahoo": 64.33000183,
-    "krx": 63.72,
-    "diff_pct": 0.948
-   },
-   {
-    "symbol": "MDLZ",
-    "field": "open",
-    "yahoo": 62.38000107,
-    "krx": 62.22,
-    "diff_pct": 0.256
-   },
-   {
-    "symbol": "MDLZ",
-    "field": "low",
-    "yahoo": 62.38000107,
-    "krx": 62.22,
-    "diff_pct": 0.256
-   },
-   {
-    "symbol": "MPWR",
-    "field": "open",
-    "yahoo": 1531.76001,
-    "krx": 1538.82,
-    "diff_pct": 0.459
+    "field": "volume",
+    "yahoo": 10378700.0,
+    "krx": 9717104.0,
+    "diff_pct": 6.375
    },
    {
     "symbol": "MPWR",
     "field": "volume",
-    "yahoo": 931578.0,
+    "yahoo": 961500.0,
     "krx": 824234.0,
-    "diff_pct": 11.523
+    "diff_pct": 14.276
    }
   ],
   "unlisted": [],
