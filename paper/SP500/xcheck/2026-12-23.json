@@ -1,0 +1,94 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-23",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-23",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-23",
+  "compared": 17,
+  "missing": [
+   "TECH"
+  ],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 468.7200012,
+    "krx": 469.32,
+    "diff_pct": 0.128
+   },
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 1781837.0,
+    "krx": 1716987.0,
+    "diff_pct": 3.64
+   },
+   {
+    "symbol": "COR",
+    "field": "volume",
+    "yahoo": 1223066.0,
+    "krx": 944869.0,
+    "diff_pct": 22.746
+   },
+   {
+    "symbol": "COP",
+    "field": "low",
+    "yahoo": 134.2100067,
+    "krx": 134.0,
+    "diff_pct": 0.156
+   },
+   {
+    "symbol": "COST",
+    "field": "open",
+    "yahoo": 1050.51001,
+    "krx": 1051.73,
+    "diff_pct": 0.116
+   },
+   {
+    "symbol": "COST",
+    "field": "volume",
+    "yahoo": 1148661.0,
+    "krx": 1008531.0,
+    "diff_pct": 12.199
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 494.2099915,
+    "krx": 494.72,
+    "diff_pct": 0.103
+   },
+   {
+    "symbol": "CRM",
+    "field": "volume",
+    "yahoo": 6655023.0,
+    "krx": 6520883.0,
+    "diff_pct": 2.016
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 10170587.0,
+    "krx": 9369341.0,
+    "diff_pct": 7.878
+   }
+  ],
+  "unlisted": [],
+  "sampled": 18,
+  "focus": [
+   "AMGN",
+   "BIIB",
+   "CPAY",
+   "DIS",
+   "LYV",
+   "PANW",
+   "TECH",
+   "VRSN"
+  ]
+ },
+ "error": null,
+ "calls": 18
+}
