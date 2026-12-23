@@ -7,10 +7,10 @@
   "entry_price": 176000.0,
   "qty": 40.0,
   "stop_price": 158400.0,
-  "last_close": 175500.0,
-  "exit_ma": 165546.0,
-  "unrealized_pnl": -48120.0,
-  "price_pnl_pct": -0.28409090909090606,
+  "last_close": 176000.0,
+  "exit_ma": 166478.0,
+  "unrealized_pnl": -28160.0,
+  "price_pnl_pct": 0.0,
   "exit_pending": false
  },
  {
@@ -21,10 +21,10 @@
   "entry_price": 26200.0,
   "qty": 262.0,
   "stop_price": 23580.0,
-  "last_close": 26050.0,
-  "exit_ma": 25306.0,
-  "unrealized_pnl": -66679.0,
-  "price_pnl_pct": -0.5725190839694694,
+  "last_close": 25800.0,
+  "exit_ma": 25337.0,
+  "unrealized_pnl": -132048.0,
+  "price_pnl_pct": -1.526717557251911,
   "exit_pending": false
  },
  {
@@ -35,10 +35,10 @@
   "entry_price": 167200.0,
   "qty": 41.0,
   "stop_price": 150480.0,
-  "last_close": 342500.0,
-  "exit_ma": 150686.0,
-  "unrealized_pnl": 7145504.6,
-  "price_pnl_pct": 104.84449760765551,
+  "last_close": 355000.0,
+  "exit_ma": 155994.0,
+  "unrealized_pnl": 7656979.6,
+  "price_pnl_pct": 112.32057416267942,
   "exit_pending": false
  }
 ]
