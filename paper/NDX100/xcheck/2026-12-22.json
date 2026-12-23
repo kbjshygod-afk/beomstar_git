@@ -46,20 +46,6 @@
     "diff_pct": 11.971
    },
    {
-    "symbol": "NXPI",
-    "field": "open",
-    "yahoo": 260.6149902,
-    "krx": 260.99,
-    "diff_pct": 0.144
-   },
-   {
-    "symbol": "PANW",
-    "field": "open",
-    "yahoo": 490.1149902,
-    "krx": 489.27,
-    "diff_pct": 0.172
-   },
-   {
     "symbol": "NBIS",
     "field": "open",
     "yahoo": 95.62999725,
@@ -72,6 +58,20 @@
     "yahoo": 14649873.0,
     "krx": 14461467.0,
     "diff_pct": 1.286
+   },
+   {
+    "symbol": "NXPI",
+    "field": "open",
+    "yahoo": 260.6149902,
+    "krx": 260.99,
+    "diff_pct": 0.144
+   },
+   {
+    "symbol": "PANW",
+    "field": "open",
+    "yahoo": 490.1149902,
+    "krx": 489.27,
+    "diff_pct": 0.172
    }
   ],
   "unlisted": [],
@@ -81,5 +81,5 @@
   ]
  },
  "error": null,
- "calls": 11
+ "calls": 0
 }

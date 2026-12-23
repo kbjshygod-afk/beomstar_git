@@ -11,9 +11,9 @@
   - ORLY volume: Yahoo 4,294,693 vs Tiingo 4,235,876 (+1.37%)
   - NVDA volume: Yahoo 203,071,043 vs Tiingo 199,627,196 (+1.70%)
   - NFLX volume: Yahoo 32,200,021 vs Tiingo 28,345,422 (+11.97%)
-  - NXPI open: Yahoo 261 vs Tiingo 261 (+0.14%)
-  - PANW open: Yahoo 490 vs Tiingo 489 (+0.17%)
   - NBIS open: Yahoo 96 vs Tiingo 96 (+0.12%)
+  - NBIS volume: Yahoo 14,649,873 vs Tiingo 14,461,467 (+1.29%)
+  - NXPI open: Yahoo 261 vs Tiingo 261 (+0.14%)
   - … 외 1건 (xcheck/2026-12-22.json)
 
 ## 다음 시가 진입 (오늘 신호)
