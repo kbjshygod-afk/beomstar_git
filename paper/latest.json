@@ -185,14 +185,14 @@
    "xcheck_kis": null
   },
   "NDX100": {
-   "as_of": "2026-12-22",
+   "as_of": "2026-12-23",
    "start_date": "2026-09-25",
    "regime": {
     "benchmark": "^NDX",
     "mode": "MA200",
-    "close": 27528.2559,
-    "ma200": 28268.9487,
-    "ma20": 26816.6793,
+    "close": 27865.043,
+    "ma200": 28270.6326,
+    "ma20": 26833.5187,
     "on": false
    },
    "entries_next_open": [],
@@ -206,19 +206,19 @@
      "entry_price": 437.8900146,
      "qty": 24086.34911346862,
      "stop_price": 407.23771357799995,
-     "last_close": 466.9599915,
-     "exit_ma": 459.691602172,
-     "unrealized_pnl": 656600.5460493695,
-     "price_pnl_pct": 6.638648046485973,
+     "last_close": 473.8800049,
+     "exit_ma": 459.83000243999993,
+     "unrealized_pnl": 822945.0489544068,
+     "price_pnl_pct": 8.218956610114958,
      "exit_pending": false
     }
    ],
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 93399704.0,
-    "return_pct": -6.6,
-    "bench_return_pct": -10.06,
+    "equity": 93566382.0,
+    "return_pct": -6.43,
+    "bench_return_pct": -8.96,
     "mdd_pct": -7.81,
     "closed_trades": 10,
     "win_rate_pct": 0.0,
@@ -240,16 +240,16 @@
    "xcheck": {
     "source": "Tiingo",
     "status": "mismatch",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "error": null,
     "mismatched_symbols": [
-     "NBIS",
-     "NFLX",
-     "NVDA",
-     "NXPI",
-     "ORLY",
-     "PANW",
-     "PCAR"
+     "AMGN",
+     "PLTR",
+     "PYPL",
+     "QCOM",
+     "ROST",
+     "SBUX",
+     "SHOP"
     ],
     "index_match": null
    },
@@ -561,7 +561,7 @@
    }
   }
  },
- "updated_at": "2026-12-23T23:46:53Z",
+ "updated_at": "2026-12-23T23:47:57Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }

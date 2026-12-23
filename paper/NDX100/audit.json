@@ -1,7 +1,7 @@
 {
  "market": "NDX100",
  "start_date": "2026-09-25",
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "days": 62,
  "signal_files": 62,
  "missing_days": [],
@@ -927,11 +927,11 @@
    "revisions": []
   },
   {
-   "date": "2026-12-22",
-   "committed_at": "2026-12-22T22:46:07Z",
-   "compared_file": "2026-12-22.json",
+   "date": "2026-12-23",
+   "committed_at": "2026-12-23T23:48:03Z",
+   "compared_file": "2026-12-23.json",
    "revisions_after_open": [],
-   "deadline": "2026-12-23T14:30:00Z",
+   "deadline": "2026-12-24T14:30:00Z",
    "on_time": true,
    "entries_match": true,
    "exits_match": true,

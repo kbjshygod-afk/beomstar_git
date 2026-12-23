@@ -1,0 +1,92 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-23",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-23",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-23",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 468.7200012,
+    "krx": 469.32,
+    "diff_pct": 0.128
+   },
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 1781837.0,
+    "krx": 1716987.0,
+    "diff_pct": 3.64
+   },
+   {
+    "symbol": "ROST",
+    "field": "open",
+    "yahoo": 195.5899963,
+    "krx": 195.24,
+    "diff_pct": 0.179
+   },
+   {
+    "symbol": "QCOM",
+    "field": "volume",
+    "yahoo": 6277417.0,
+    "krx": 5779758.0,
+    "diff_pct": 7.928
+   },
+   {
+    "symbol": "SBUX",
+    "field": "low",
+    "yahoo": 104.7050018,
+    "krx": 104.55,
+    "diff_pct": 0.148
+   },
+   {
+    "symbol": "PYPL",
+    "field": "open",
+    "yahoo": 55.52999878,
+    "krx": 55.43,
+    "diff_pct": 0.18
+   },
+   {
+    "symbol": "PYPL",
+    "field": "low",
+    "yahoo": 55.50500107,
+    "krx": 55.43,
+    "diff_pct": 0.135
+   },
+   {
+    "symbol": "PLTR",
+    "field": "open",
+    "yahoo": 205.2899933,
+    "krx": 205.585,
+    "diff_pct": 0.143
+   },
+   {
+    "symbol": "PLTR",
+    "field": "volume",
+    "yahoo": 17579355.0,
+    "krx": 15551792.0,
+    "diff_pct": 11.534
+   },
+   {
+    "symbol": "SHOP",
+    "field": "open",
+    "yahoo": 175.0700073,
+    "krx": 175.39,
+    "diff_pct": 0.182
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
