@@ -9,7 +9,7 @@
   - 020560.KS open: Yahoo 8,550 vs KRX 0 (+100.00%)
   - 020560.KS high: Yahoo 8,550 vs KRX 0 (+100.00%)
   - 020560.KS low: Yahoo 8,550 vs KRX 0 (+100.00%)
-- 데이터 대조 (KIS): 실패 — FHKST03010100: network timed out
+- 데이터 대조 (KIS, 2026-12-23 봉): 종목 200개 비교, 불일치 0개 · 지수 일치
 
 ## 다음 시가 진입 (오늘 신호)
 
