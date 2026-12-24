@@ -7,8 +7,8 @@
     "benchmark": "^GSPC",
     "mode": "MA200",
     "close": 7378.4399,
-    "ma200": 7385.3725,
-    "ma20": 7223.134,
+    "ma200": 7388.0554,
+    "ma20": 7228.983,
     "on": false
    },
    "entries_next_open": [
@@ -31,7 +31,7 @@
      "qty": 16811.52663459441,
      "stop_price": 394.10101313999996,
      "last_close": 473.8800049,
-     "exit_ma": 459.83000243999993,
+     "exit_ma": 460.91240234399993,
      "unrealized_pnl": 574390.1885723481,
      "price_pnl_pct": 8.218956610114958,
      "exit_pending": false
@@ -45,7 +45,7 @@
      "qty": 30083.193491035752,
      "stop_price": 217.81800387,
      "last_close": 300.6300049,
-     "exit_ma": 263.78959838400004,
+     "exit_ma": 265.17539855399997,
      "unrealized_pnl": 1730526.6981101688,
      "price_pnl_pct": 24.21700667658404,
      "exit_pending": false
@@ -59,7 +59,7 @@
      "qty": 16515.049935881743,
      "stop_price": 394.00199892,
      "last_close": 465.8800049,
-     "exit_ma": 436.82599975799997,
+     "exit_ma": 438.125999758,
      "unrealized_pnl": 434225.0237677526,
      "price_pnl_pct": 6.4187505543937595,
      "exit_pending": false
@@ -73,7 +73,7 @@
      "qty": 54661.03057478775,
      "stop_price": 117.64800108000001,
      "last_close": 134.9400024,
-     "exit_ma": 120.797200154,
+     "exit_ma": 121.26859999599998,
      "unrealized_pnl": 201627.11546028405,
      "price_pnl_pct": 3.228275062163921,
      "exit_pending": false
@@ -87,7 +87,7 @@
      "qty": 21836.403625344334,
      "stop_price": 298.37699892,
      "last_close": 338.0499878,
-     "exit_ma": 315.541202386,
+     "exit_ma": 316.264402458,
      "unrealized_pnl": 113130.67374310456,
      "price_pnl_pct": 1.9666362089704181,
      "exit_pending": false
@@ -101,7 +101,7 @@
      "qty": 37862.931354043656,
      "stop_price": 170.63099667,
      "last_close": 195.8899994,
-     "exit_ma": 181.74579895,
+     "exit_ma": 182.20719879199999,
      "unrealized_pnl": 209345.7796744695,
      "price_pnl_pct": 3.322961771691335,
      "exit_pending": false
@@ -115,7 +115,7 @@
      "qty": 15850.395188833485,
      "stop_price": 415.16100765,
      "last_close": 496.6000061,
-     "exit_ma": 385.32340148199995,
+     "exit_ma": 387.240401604,
      "unrealized_pnl": 529311.545519066,
      "price_pnl_pct": 7.654620076168417,
      "exit_pending": false
@@ -136,8 +136,8 @@
    },
    "status_csv": "SP500/status.csv",
    "audit": {
-    "days": 62,
-    "signal_files": 62,
+    "days": 63,
+    "signal_files": 63,
     "missing_days": [],
     "late": [],
     "uncommitted": [],
@@ -156,6 +156,7 @@
      "2026-12-17",
      "2026-12-18",
      "2026-12-21",
+     "2026-12-22",
      "2026-12-23"
     ],
     "revised": [
@@ -173,10 +174,10 @@
     "error": null,
     "mismatched_symbols": [
      "AMGN",
-     "COP",
      "COR",
      "COST",
      "CRM",
+     "CSCO",
      "DIS",
      "PANW"
     ],
@@ -537,7 +538,7 @@
    }
   }
  },
- "updated_at": "2026-12-24T11:20:13Z",
+ "updated_at": "2026-12-24T13:02:39Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }

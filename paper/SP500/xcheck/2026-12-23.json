@@ -14,66 +14,52 @@
   "mismatches": [
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 468.7200012,
-    "krx": 469.32,
-    "diff_pct": 0.128
-   },
-   {
-    "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 1781837.0,
+    "yahoo": 1881500.0,
     "krx": 1716987.0,
-    "diff_pct": 3.64
+    "diff_pct": 8.744
    },
    {
     "symbol": "COR",
     "field": "volume",
-    "yahoo": 1223066.0,
+    "yahoo": 1339100.0,
     "krx": 944869.0,
-    "diff_pct": 22.746
+    "diff_pct": 29.44
    },
    {
-    "symbol": "COP",
-    "field": "low",
-    "yahoo": 134.2100067,
-    "krx": 134.0,
-    "diff_pct": 0.156
-   },
-   {
-    "symbol": "COST",
-    "field": "open",
-    "yahoo": 1050.51001,
-    "krx": 1051.73,
-    "diff_pct": 0.116
+    "symbol": "CSCO",
+    "field": "volume",
+    "yahoo": 43253700.0,
+    "krx": 39215400.0,
+    "diff_pct": 9.336
    },
    {
     "symbol": "COST",
     "field": "volume",
-    "yahoo": 1148661.0,
+    "yahoo": 1290100.0,
     "krx": 1008531.0,
-    "diff_pct": 12.199
+    "diff_pct": 21.825
    },
    {
     "symbol": "PANW",
-    "field": "open",
-    "yahoo": 494.2099915,
-    "krx": 494.72,
-    "diff_pct": 0.103
+    "field": "volume",
+    "yahoo": 4206400.0,
+    "krx": 3849590.0,
+    "diff_pct": 8.483
    },
    {
     "symbol": "CRM",
     "field": "volume",
-    "yahoo": 6655023.0,
+    "yahoo": 6885900.0,
     "krx": 6520883.0,
-    "diff_pct": 2.016
+    "diff_pct": 5.301
    },
    {
     "symbol": "DIS",
     "field": "volume",
-    "yahoo": 10170587.0,
+    "yahoo": 11005800.0,
     "krx": 9369341.0,
-    "diff_pct": 7.878
+    "diff_pct": 14.869
    }
   ],
   "unlisted": [],
