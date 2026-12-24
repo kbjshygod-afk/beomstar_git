@@ -16,11 +16,11 @@
   "mismatches": []
  },
  "error": null,
- "calls": 151,
+ "calls": 1,
  "guard": {
-  "close_mismatched": 0,
+  "close_mismatched": 120,
   "compared": 150,
-  "share_pct": 0.0,
+  "share_pct": 80.0,
   "blocked": false,
   "late": false,
   "enforced": false
