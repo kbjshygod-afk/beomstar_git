@@ -1,0 +1,161 @@
+{
+ "market": "SP500",
+ "as_of": "2026-12-24",
+ "regime": {
+  "benchmark": "^GSPC",
+  "mode": "MA200",
+  "close": 7430.9302,
+  "ma200": 7391.3311,
+  "ma20": 7241.3905,
+  "on": true
+ },
+ "entries_next_open": [
+  {
+   "symbol": "TECH",
+   "signal_close": 72.99,
+   "rs": null,
+   "desired_qty": 98088.803392,
+   "est_stop_from_close": 65.691
+  }
+ ],
+ "exits_next_open": [],
+ "positions": [
+  "AMGN",
+  "BIIB",
+  "CPAY",
+  "DIS",
+  "LYV",
+  "PANW",
+  "VRSN"
+ ],
+ "watchlist": [
+  {
+   "symbol": "CRL",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 360.28,
+   "pivot": 368.82,
+   "to_pivot_pct": 2.37,
+   "rs": 98.99
+  },
+  {
+   "symbol": "HUM",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 435.11,
+   "pivot": 443.07,
+   "to_pivot_pct": 1.83,
+   "rs": 98.79
+  },
+  {
+   "symbol": "GEN",
+   "label": "1순위 · 임박 (피벗 1% 이내)",
+   "close": 32.82,
+   "pivot": 33.07,
+   "to_pivot_pct": 0.76,
+   "rs": 98.19
+  },
+  {
+   "symbol": "CDW",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 188.06,
+   "pivot": 191.35,
+   "to_pivot_pct": 1.75,
+   "rs": 97.38
+  },
+  {
+   "symbol": "REGN",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 1049.51,
+   "pivot": 1068.0,
+   "to_pivot_pct": 1.76,
+   "rs": 96.98
+  },
+  {
+   "symbol": "PTC",
+   "label": "1순위 · 임박 (피벗 1% 이내)",
+   "close": 196.94,
+   "pivot": 197.15,
+   "to_pivot_pct": 0.11,
+   "rs": 96.77
+  },
+  {
+   "symbol": "RVTY",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 158.55,
+   "pivot": 160.45,
+   "to_pivot_pct": 1.2,
+   "rs": 95.77
+  },
+  {
+   "symbol": "LH",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 381.27,
+   "pivot": 388.81,
+   "to_pivot_pct": 1.98,
+   "rs": 95.16
+  },
+  {
+   "symbol": "HPQ",
+   "label": "1순위 · 임박 (피벗 1% 이내)",
+   "close": 32.94,
+   "pivot": 33.12,
+   "to_pivot_pct": 0.55,
+   "rs": 94.56
+  },
+  {
+   "symbol": "MSI",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 568.7,
+   "pivot": 574.52,
+   "to_pivot_pct": 1.02,
+   "rs": 94.35
+  },
+  {
+   "symbol": "MCK",
+   "label": "1순위 · 임박 (피벗 1% 이내)",
+   "close": 1092.86,
+   "pivot": 1095.08,
+   "to_pivot_pct": 0.2,
+   "rs": 93.35
+  },
+  {
+   "symbol": "PLTR",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 208.16,
+   "pivot": 210.97,
+   "to_pivot_pct": 1.35,
+   "rs": 93.15
+  },
+  {
+   "symbol": "DGX",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 271.21,
+   "pivot": 274.88,
+   "to_pivot_pct": 1.35,
+   "rs": 92.94
+  },
+  {
+   "symbol": "IDXX",
+   "label": "1순위 · 임박 (피벗 1% 이내)",
+   "close": 732.14,
+   "pivot": 734.13,
+   "to_pivot_pct": 0.27,
+   "rs": 92.74
+  },
+  {
+   "symbol": "A",
+   "label": "2순위 · 근접 (피벗 3% 이내)",
+   "close": 185.35,
+   "pivot": 188.14,
+   "to_pivot_pct": 1.51,
+   "rs": 91.94
+  }
+ ],
+ "coverage": {
+  "requested": 503,
+  "loaded": 502,
+  "failed": [
+   "WBD"
+  ]
+ },
+ "generated_at": "2026-12-24T22:48:34Z"
+}
