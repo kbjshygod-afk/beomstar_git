@@ -1,0 +1,43 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-24",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-24",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-24",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 855461.0,
+    "krx": 790414.0,
+    "diff_pct": 7.604
+   },
+   {
+    "symbol": "TTWO",
+    "field": "volume",
+    "yahoo": 849098.0,
+    "krx": 821002.0,
+    "diff_pct": 3.309
+   },
+   {
+    "symbol": "TXN",
+    "field": "volume",
+    "yahoo": 2066356.0,
+    "krx": 1762275.0,
+    "diff_pct": 14.716
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
