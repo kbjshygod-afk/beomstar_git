@@ -60,6 +60,13 @@
     "diff_pct": 0.135
    },
    {
+    "symbol": "SHOP",
+    "field": "open",
+    "yahoo": 175.0700073,
+    "krx": 175.39,
+    "diff_pct": 0.182
+   },
+   {
     "symbol": "PLTR",
     "field": "open",
     "yahoo": 205.2899933,
@@ -72,13 +79,6 @@
     "yahoo": 17579355.0,
     "krx": 15551792.0,
     "diff_pct": 11.534
-   },
-   {
-    "symbol": "SHOP",
-    "field": "open",
-    "yahoo": 175.0700073,
-    "krx": 175.39,
-    "diff_pct": 0.182
    }
   ],
   "unlisted": [],

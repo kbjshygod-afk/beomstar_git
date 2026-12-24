@@ -13,7 +13,7 @@
   - SBUX low: Yahoo 105 vs Tiingo 105 (+0.15%)
   - PYPL open: Yahoo 56 vs Tiingo 55 (+0.18%)
   - PYPL low: Yahoo 56 vs Tiingo 55 (+0.14%)
-  - PLTR open: Yahoo 205 vs Tiingo 206 (+0.14%)
+  - SHOP open: Yahoo 175 vs Tiingo 175 (+0.18%)
   - … 외 2건 (xcheck/2026-12-23.json)
 
 ## 다음 시가 진입 (오늘 신호)
