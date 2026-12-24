@@ -25,18 +25,18 @@
     "diff_pct": 8.007
    },
    {
-    "symbol": "PLTR",
-    "field": "volume",
-    "yahoo": 18166600.0,
-    "krx": 15551792.0,
-    "diff_pct": 14.393
-   },
-   {
     "symbol": "SHOP",
     "field": "volume",
     "yahoo": 7559600.0,
     "krx": 7448507.0,
     "diff_pct": 1.47
+   },
+   {
+    "symbol": "PLTR",
+    "field": "volume",
+    "yahoo": 18166600.0,
+    "krx": 15551792.0,
+    "diff_pct": 14.393
    }
   ],
   "unlisted": [],

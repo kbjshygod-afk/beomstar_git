@@ -8,8 +8,8 @@
 - 데이터 대조 (Tiingo, 2026-12-23 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 4개 · 지수 비교 안 함
   - AMGN volume: Yahoo 1,881,500 vs Tiingo 1,716,987 (+8.74%)
   - QCOM volume: Yahoo 6,282,800 vs Tiingo 5,779,758 (+8.01%)
-  - PLTR volume: Yahoo 18,166,600 vs Tiingo 15,551,792 (+14.39%)
   - SHOP volume: Yahoo 7,559,600 vs Tiingo 7,448,507 (+1.47%)
+  - PLTR volume: Yahoo 18,166,600 vs Tiingo 15,551,792 (+14.39%)
 
 ## 다음 시가 진입 (오늘 신호)
 
