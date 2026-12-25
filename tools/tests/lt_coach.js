@@ -2,7 +2,7 @@
 // 사용: 저장소 맨 위에서 python3 -m http.server 8765 --bind 127.0.0.1 을 켜 두고
 //       NODE_PATH=/opt/node-tools/node_modules node tools/tests/lt_coach.js [base=http://127.0.0.1:8765]
 'use strict';
-const { chromium } = require('playwright');
+const { launch } = require('./browser');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
 const URL = BASE + '/language-teacher/index.html';
 let bad = 0; const chk = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ FAIL ') + m); if (!c) bad++; };
@@ -11,7 +11,7 @@ const MOCK = () => {
   HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };
 };
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const browser = await launch();
   const errors = [];
   const open = async (code, lessons, th) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });

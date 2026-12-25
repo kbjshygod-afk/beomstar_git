@@ -1,7 +1,8 @@
 # 시험 (저장소 안에 보관)
 
 예전 시험 묶음은 저장소 밖 임시 폴더에만 있어서 사라졌어요. 새로 만드는 시험은 모두 여기에 둬요.
-브라우저 시험은 Playwright가 필요해요(`NODE_PATH=/opt/node-tools/node_modules` 또는 직접 설치).
+**한 번에 전부 돌리기**(서버를 스스로 켜고 꺼요): `bash tools/tests/run_all.sh` · 브라우저 없이 되는 것만: `… quick` · 하나만: `… lt_tutor`
+브라우저 시험은 Playwright가 필요해요. 없으면 처음 한 번 `bash tools/tests/setup.sh`(크롬 위치는 `browser.js`가 정하고, `CHROMIUM_PATH`로 바꿀 수 있어요).
 
 | 파일 | 무엇을 | 어떻게 돌리나 |
 |---|---|---|

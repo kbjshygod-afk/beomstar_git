@@ -2,7 +2,7 @@
 // (예전 회귀 시험 묶음은 저장소 밖 임시 폴더에만 있어 사라졌다. 이 시험이 그 빈자리를 메우는 최소한의 안전망이다.)
 // 사용: NODE_PATH=/opt/node-tools/node_modules node tools/tests/lt_smoke.js [base=http://127.0.0.1:8765]
 'use strict';
-const { chromium } = require('playwright');
+const { launch } = require('./browser');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
 const URL = BASE + '/language-teacher/index.html';
 let bad = 0; const chk = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ FAIL ') + m); if (!c) bad++; };
@@ -13,7 +13,7 @@ const MOCK = () => {
   HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };
 };
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const browser = await launch();
   for (const code of ['zh', 'en', 'ja', 'es', 'fr']) {
     console.log('=== ' + code + ' ===');
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
