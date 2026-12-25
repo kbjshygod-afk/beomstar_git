@@ -4,7 +4,7 @@ Claude가 작업을 적고, ChatGPT가 맨 위의 `대기`부터 하나씩 해�
 
 **상태:** `대기` → `검토 대기`(PR 올림) → `끝`(Claude가 합침) · `보류`(이유를 옆에 적음)
 
-> 🔒 **지금 Claude가 고치는 중인 파일** (ChatGPT는 건드리지 않기): `language-teacher/index.html`, `functions/tutor-core.js`, `privacy.html`, `tools/tests/lt_tutor.js`
+> 🔒 **Claude가 맡는 파일** (ChatGPT는 작업에 적혀 있을 때만 고치기): `language-teacher/index.html`, `functions/tutor-core.js`, `privacy.html`, `tools/tests/lt_tutor.js`
 
 ---
 
