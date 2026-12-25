@@ -68,6 +68,15 @@ const MOCK = () => {
   chk(await p.evaluate(n => bbState().n === n && S.coach.ok === 0, n0), '다시 나온 문제는 맞혀도 실력·기억을 다시 세지 않음');
   await ctx.close();
 
+  console.log('=== 답한 뒤 앱을 다시 열어도 켜진다(실력·난이도 기록을 시작할 때 읽는다) ===');
+  ({ ctx, p } = await open('es', 6));
+  await p.evaluate(() => { coachOpen('play'); coachAnswer(true, {}); save(); });
+  const bbSaved = await p.evaluate(() => JSON.stringify(prog().bb.dt));
+  await p.reload();
+  chk(await p.waitForFunction(() => typeof CUR !== 'undefined' && CUR && DATA && S.view === 'home', null, { timeout: 15000 }).then(() => true, () => false), '맞춤 연습을 한 뒤 새로고침해도 앱이 열림');
+  chk(bbSaved !== '{}' && await p.evaluate(() => typeof prog === 'function' && JSON.stringify(prog().bb.dt)).catch(() => null) === bbSaved, '유형 난이도 기록이 그대로(' + bbSaved + ')');
+  await ctx.close();
+
   console.log('=== 실력에 따라 문제 유형이 달라진다(알아보기 → 만들기) ===');
   ({ ctx, p } = await open('es', 6, -2)); const low = await p.evaluate(() => coachBuild().q.filter(x => !x.probe).map(x => x.type)); await ctx.close();
   ({ ctx, p } = await open('es', 6, 6)); const high = await p.evaluate(() => coachBuild().q.filter(x => !x.probe).map(x => x.type)); await ctx.close();

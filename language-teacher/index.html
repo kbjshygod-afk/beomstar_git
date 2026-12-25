@@ -1486,11 +1486,12 @@ function pickMoreObs(a, b) { const na = (a && a.n) || 0, nb = (b && b.n) || 0; i
 function cleanBb(v) {
     if (!isObj(v) || typeof v.th !== 'number' || !Number.isFinite(v.th)) return undefined;
     const num = (x, lo, hi) => typeof x === 'number' && Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : undefined;
-    const dt = cleanMap(v.dt, (x, k) => COACH_TYPES_SET.has(k) ? num(x, -4, 6) : undefined, 10);
+    // ⚠ 이 함수는 시작할 때(let store = loadStore()) 불린다 — 그 줄보다 아래에서 만들어지는 const/let을 쓰면 앱이 켜지지 않는다. 필요한 값은 함수 안에 둔다
+    const types = ['recog', 'listen', 'recall', 'build'];
+    const dt = cleanMap(v.dt, (x, k) => types.includes(k) ? num(x, -4, 6) : undefined, 10);
     const di = capMap(cleanMap(v.di, (x, k) => typeof k === 'string' && k.length <= 200 ? num(x, -4, 6) : undefined, 6000), 3000, (x, y) => Math.abs(y.v) - Math.abs(x.v));
     return { th: num(v.th, -6, 8), n: clampInt(v.n, 0, 1e9, 0), dt, di };
 }
-const COACH_TYPES_SET = new Set(['recog', 'listen', 'recall', 'build']);
 function cleanHlr(v) {
     if (!isObj(v) || !Array.isArray(v.w) || v.w.length !== 3 || !v.w.every(n => typeof n === 'number' && Number.isFinite(n))) return undefined;
     const c = Array.isArray(v.c) && v.c.length === 3 ? v.c.map(n => clampInt(n, 0, 1e9, 0)) : [0, 0, 0];

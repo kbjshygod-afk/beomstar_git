@@ -78,3 +78,13 @@ Each entry gives the date, the lesson, and where it came from. The newest entrie
   (ChatGPT, agreed by Gemini)
 - **2026-11-13: feedback text must match what the code will do next.** "It will come back at the
   end" was shown even when the item would not come back. (Gemini, agreed by ChatGPT)
+- **2026-12-25: code that runs while the saved record is loaded must not use a `const`/`let` declared
+  further down.** `cleanBb` (called from `let store = loadStore()`) read `COACH_TYPES_SET`, declared a
+  few lines below it. Once a learner had answered one 맞춤 연습 question, the next start threw
+  "Cannot access before initialization" and **the app did not open at all** (deployed 2026-11-13 to
+  12-25; the saved record itself was untouched). Both reviewers and every test missed it because the
+  tests seeded state in code and never reloaded. Now: `tools/tests/load_order_check.py` (static),
+  `lt_journey.js` (use the app through the UI, then reload and go offline), and a reload at the end
+  of `lt_smoke.js` and after an answer in `lt_coach.js`.
+- **2026-12-25: "all tests pass" is not "it works after you close and reopen it".** Any feature that
+  saves something new needs a test that saves it, reloads the page, and reads it back.

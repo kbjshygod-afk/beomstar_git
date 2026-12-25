@@ -44,6 +44,9 @@ const MOCK = () => {
     }
     await p.evaluate(() => { closeModal(true); go('play'); }); await p.waitForTimeout(150);
     await p.evaluate(() => { try { handleBack(); } catch (e) { } });
+    // 모든 탭·놀이를 열어 기록이 쌓인 상태에서 다시 열기 — 저장된 기록을 읽다가 멈추면 앱이 아예 안 켜진다
+    await p.evaluate(() => save()); await p.reload();
+    chk(await p.waitForFunction(() => typeof CUR !== 'undefined' && CUR && DATA && S.view === 'home', null, { timeout: 20000 }).then(() => true, () => false), '둘러본 뒤 새로고침해도 앱이 열림');
     chk(!errors.length, 'pageerror 없음' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
     await ctx.close();
   }
