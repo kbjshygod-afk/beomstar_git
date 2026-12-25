@@ -6,9 +6,9 @@
 - 레짐 (MA200): **OFF** — ^NDX 종가 28,003.51 · 200일선 28,298.68
 - 데이터: 유니버스 101종목 중 100종목 로드 (실패 1)
 - 데이터 대조 (Tiingo, 2026-12-24 봉): 종목 11개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 3개 · 지수 비교 안 함
-  - AMGN volume: Yahoo 855,461 vs Tiingo 790,414 (+7.60%)
-  - TTWO volume: Yahoo 849,098 vs Tiingo 821,002 (+3.31%)
-  - TXN volume: Yahoo 2,066,356 vs Tiingo 1,762,275 (+14.72%)
+  - AMGN volume: Yahoo 855,500 vs Tiingo 790,414 (+7.61%)
+  - TTWO volume: Yahoo 849,100 vs Tiingo 821,002 (+3.31%)
+  - TXN volume: Yahoo 2,066,400 vs Tiingo 1,762,275 (+14.72%)
 
 ## 다음 시가 진입 (오늘 신호)
 
