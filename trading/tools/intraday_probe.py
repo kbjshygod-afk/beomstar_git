@@ -133,23 +133,86 @@ def main():
     res.to_csv(out / "intraday_probe.csv.gz", index=False, compression="gzip")
     print(f"rows {len(res)}; symbols with data {stats}; sessions by interval:", flush=True)
     print(res.groupby("interval").agg(codes=("code", "nunique"), days=("date", "nunique"), rows=("date", "size")).to_string(), flush=True)
-    # a first look, printed to the log: share of sessions whose high reaches open+4% only before tau
+    report(res, daily_bars(syms, a.chunk))
+
+
+def daily_bars(syms, chunk):
+    """Official daily bars (the close is the closing-auction price, which the intraday bars lack)."""
+    rows = []
+    for i in range(0, len(syms), chunk):
+        part = syms[i:i + chunk]
+        df = download(part, period="4mo", interval="1d")
+        if df is None:
+            continue
+        for s in part:
+            try:
+                sub = (df[s] if isinstance(df.columns, pd.MultiIndex) else df).dropna(subset=["Close"])
+            except KeyError:
+                continue
+            if sub.empty:
+                continue
+            d = pd.DataFrame({"code": s, "date": [str(x.date()) for x in sub.index], "d_open": sub["Open"].to_numpy(float),
+                              "d_high": sub["High"].to_numpy(float), "d_close": sub["Close"].to_numpy(float),
+                              "d_vol": sub["Volume"].to_numpy(float)})
+            d["d_prev"] = d["d_close"].shift(1)
+            rows.append(d)
+        time.sleep(1.0)
+    return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+
+
+def q(x, ps=(.01, .05, .25, .5, .75, .95, .99)):
+    x = pd.Series(x).dropna()
+    return f"n {len(x)}, mean {x.mean():+.5f}, sd {x.std():.5f}, mean abs {x.abs().mean():.5f}, " + \
+        ", ".join(f"p{int(p * 100):02d} {x.quantile(p):+.4f}" for p in ps) if len(x) else "n 0"
+
+
+def report(res, daily):
+    """Aggregates for the log (the run artifact holds the rows)."""
+    pd.set_option("display.width", 250)
     for interval, g in res.groupby("interval"):
         g = g[(g["first_min"] <= (0 if interval == "5m" else 1)) & (g["amount"] >= 3e9)]
-        for lv in (1.03, 1.04, 1.05):
-            hit = g[g["hi0"] >= lv]
-            if len(hit) < 30:
-                continue
-            line = ", ".join(f"tau={t}: {1 - (hit[f'hi{t}'] >= lv).mean():.3f}" for t in TAUS[interval][1:])
-            print(f"{interval} target +{round((lv - 1) * 100)}%: {len(hit)} sessions reached it; share reached ONLY before tau -> {line}", flush=True)
-            gd = hit[hit["gap"] <= -0.02]
-            if len(gd) >= 30:
-                line = ", ".join(f"tau={t}: {1 - (gd[f'hi{t}'] >= lv).mean():.3f}" for t in TAUS[interval][1:])
-                print(f"   gap <= -2% only ({len(gd)}): {line}", flush=True)
-        d = (g["cl"] / g["p1519"] - 1).dropna()
-        if len(d):
-            print(f"{interval} close vs 15:19 price: mean {d.mean():+.5f}, mean abs {d.abs().mean():.5f}, p05 {d.quantile(.05):+.4f}, p95 {d.quantile(.95):+.4f}; "
-                  f"opening bar volume share median {g['v_first'].median():.4f}, closing auction share median {g['v_last'].median():.4f}", flush=True)
+        print(f"== {interval}: {len(g)} sessions of {g['code'].nunique()} codes on {g['date'].nunique()} days "
+              f"({g['date'].min()}..{g['date'].max()}), traded value >= 3bn, first trade in the first bar", flush=True)
+        for name, sub in (("all", g), ("value < 10bn", g[g["amount"] < 1e10]), ("value >= 10bn", g[g["amount"] >= 1e10]),
+                          ("gap <= -2%", g[g["gap"] <= -0.02]), ("gap <= -4%", g[g["gap"] <= -0.04]), ("gap >= +2%", g[g["gap"] >= 0.02])):
+            for lv in (1.02, 1.03, 1.04, 1.05):
+                hit = sub[sub["hi0"] >= lv]
+                if len(hit) < 30:
+                    continue
+                line = ", ".join(f"{t}m {1 - (hit[f'hi{t}'] >= lv).mean():.4f}" for t in TAUS[interval][1:])
+                print(f"  [{name}] high >= open+{round((lv - 1) * 100)}%: {len(hit)} of {len(sub)} sessions; reached ONLY before -> {line}", flush=True)
+        print(f"  share of the day's volume in the first bar: {q(g['v_first'], (.1, .25, .5, .75, .9))}", flush=True)
+        print(f"     value < 10bn: {q(g[g['amount'] < 1e10]['v_first'], (.1, .25, .5, .75, .9))}", flush=True)
+        print(f"  last bar minute counts (minutes after 09:00): {g['last_min'].value_counts().head(5).to_dict()}", flush=True)
+        if daily.empty:
+            continue
+        m = g.merge(daily, on=["code", "date"], how="inner")
+        m = m[(m["d_open"] > 0) & (m["d_prev"] > 0)]
+        px1519 = m["p1519"] * m["d_open"]                    # ratios are to the intraday open; rescale with the official open
+        m["auc"] = m["d_close"] / px1519 - 1                 # move from the last price before 15:20 to the official close
+        m["r_1519"] = px1519 / m["d_prev"] - 1
+        m["r_cl"] = m["d_close"] / m["d_prev"] - 1
+        ok = (m["auc"].abs() < 0.15) & ((m["hi0"] * m["d_open"]) <= m["d_high"] * 1.003)
+        print(f"  merged with daily bars: {len(m)} sessions, {int(ok.sum())} consistent; daily high above the intraday high by > 0.3%: "
+              f"{((m['d_high'] > m['hi0'] * m['d_open'] * 1.003)).mean():.4f}", flush=True)
+        m = m[ok]
+        print(f"  closing-auction move (official close / last price before 15:20 - 1): {q(m['auc'])}", flush=True)
+        for lo, hi in ((-1, -0.10), (-0.10, -0.05), (-0.05, -0.02), (-0.02, 0.02), (0.02, 0.05), (0.05, 0.10), (0.10, 1)):
+            b = m[(m["r_1519"] > lo) & (m["r_1519"] <= hi)]
+            if len(b) >= 20:
+                print(f"     day's change at 15:19 in ({lo:+.2f}, {hi:+.2f}]: {q(b['auc'], (.05, .5, .95))}", flush=True)
+        for thr in (-0.10, -0.07, -0.05, -0.03):
+            a1, a2 = m["r_1519"] <= thr, m["r_cl"] <= thr
+            if a1.sum() >= 20:
+                print(f"     signal 'down {abs(thr):.0%} or more': at 15:19 {int(a1.sum())}, at the close {int(a2.sum())}, both {int((a1 & a2).sum())} "
+                      f"(kept {(a1 & a2).sum() / a1.sum():.3f}, missed {((~a1) & a2).sum() / max(a2.sum(), 1):.3f})", flush=True)
+        for thr in (0.05, 0.10, 0.15):
+            a1, a2 = m["r_1519"] >= thr, m["r_cl"] >= thr
+            if a1.sum() >= 20:
+                print(f"     signal 'up {thr:.0%} or more': at 15:19 {int(a1.sum())}, at the close {int(a2.sum())}, both {int((a1 & a2).sum())} "
+                      f"(kept {(a1 & a2).sum() / a1.sum():.3f}, missed {((~a1) & a2).sum() / max(a2.sum(), 1):.3f})", flush=True)
+        vshare = 1 - m["vol"] / m["d_vol"].where(m["d_vol"] > 0)
+        print(f"  share of the day's volume not in the intraday bars (closing auction and after): {q(vshare, (.1, .25, .5, .75, .9))}", flush=True)
 
 
 if __name__ == "__main__":

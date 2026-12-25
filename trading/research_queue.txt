@@ -1,2 +1,2 @@
-tools/intraday_probe.py --data DATA --out OUT
+tools/intraday_probe.py --data DATA --out OUT --chunk 50
 KOSDAQ KOSPI
