@@ -15,21 +15,14 @@
    {
     "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 855461.0,
+    "yahoo": 855500.0,
     "krx": 790414.0,
-    "diff_pct": 7.604
-   },
-   {
-    "symbol": "CSX",
-    "field": "open",
-    "yahoo": 49.0,
-    "krx": 49.33,
-    "diff_pct": 0.669
+    "diff_pct": 7.608
    },
    {
     "symbol": "PANW",
     "field": "volume",
-    "yahoo": 2876195.0,
+    "yahoo": 2876200.0,
     "krx": 2707325.0,
     "diff_pct": 5.871
    }
