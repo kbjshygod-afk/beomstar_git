@@ -71,6 +71,22 @@ def test_stop_watcher_fires_near_then_hit_once_each():
     assert "손절가 30,000까지 +1.67%" in kis_ws.alert_text(near[0]) and "지금 주문하지 않습니다" in kis_ws.alert_text(hit[0])
 
 
+def test_hit_alert_states_the_engine_stop_rule():
+    """The stop is intraday: low <= stop exits that day at min(stop, open) (state.py check_exit).
+    The text used to describe the MA exit instead (a close below, out at the next open)."""
+    from swing_engine.state import PositionMachine
+    text = kis_ws.alert_text({"code": "096530", "level": "hit", "price": 29900.0, "stop": 30000.0, "distance_pct": -0.33})
+    assert "현재가 29,900 ≤ 손절가 30,000 (-0.33%)" in text
+    assert "장중 저가가 손절가에 닿은 오늘, 손절가에 청산됩니다 (시가가 이미 손절가 아래였다면 시가)" in text
+    assert text.endswith("지금 주문하지 않습니다.")
+    assert "종가" not in text and "다음 시가" not in text
+    # the rule the sentence describes, from the engine itself
+    for o, fill in ((31000.0, 30000.0), (29500.0, 29500.0)):            # normal day / gap below the stop
+        m = PositionMachine(stop_pct=7.0, entry_price=32000.0, stop_price=30000.0)
+        ev = m.check_exit("2026-12-11", o, 29400.0, 31500.0, 0.0)        # closes back above the stop: still out
+        assert ev.type == "STOP" and ev.price == fill
+
+
 def test_fired_state_carries_alerts_within_one_kst_day(tmp_path):
     """The morning and afternoon Actions runs share the alerts sent that day (checklist 2.6)."""
     f = tmp_path / "state" / "fired.json"

@@ -1,0 +1,52 @@
+# KRX's daily all-stock file (KOSPI and KOSDAQ, delisted stocks included) for 2014 to the last
+# published day, from the KRX Open API, as yearly parquet files in the old FinanceData/marcap
+# layout (that dataset left GitHub in 2026-12). Kept as the run artifact `krx-daily` (90 days),
+# which swing-research.yml downloads to rebuild the delisted index members. Research only:
+# nothing here touches the ledger, the rules or the signals, and no branch is written.
+name: krx-history
+
+on:
+  push:
+    branches: [claude/github-top-10-skills-k1u8yp]
+    paths: ['.github/workflows/krx-history.yml', 'trading/tools/krx_history.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: krx-history
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: trading/requirements.txt
+      - run: pip install -r trading/requirements.txt pyarrow
+      - name: Per-day cache (an interrupted run resumes)
+        uses: actions/cache@v4
+        with:
+          path: trading/krx_days
+          key: krx-days-${{ github.run_id }}
+          restore-keys: krx-days-
+      - name: Download
+        working-directory: trading
+        env:
+          KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+        run: |
+          if [ -z "$KRX_API_KEY" ]; then echo "::error::KRX_API_KEY secret is not set"; exit 2; fi
+          END=$(TZ=Asia/Seoul date -d yesterday +%F)
+          python tools/krx_history.py --start 2014-01-01 --end "$END" --out krx_daily --cache krx_days
+          ls -la krx_daily
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krx-daily
+          path: trading/krx_daily/
+          retention-days: 90
