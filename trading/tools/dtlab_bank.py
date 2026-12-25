@@ -35,6 +35,16 @@ STYLES = {
     "lim3_t4_s7_d3":  Exec("limit", off=-0.03, target=0.04, stop=0.07, max_days=3),
     "lim5_t4_s7_d3":  Exec("limit", off=-0.05, target=0.04, stop=0.07, max_days=3),
 }
+# family A grid: opening limit buys at several depths, targets and holding rules (added before session 2)
+for _o in (1, 2, 3, 4, 5, 6):
+    STYLES.setdefault(f"loo{_o}_t4_d1", Exec("loo", off=-_o / 100, target=0.04, stop=None, max_days=1))
+    STYLES.setdefault(f"loo{_o}_t4_s7_d3", Exec("loo", off=-_o / 100, target=0.04, stop=0.07, max_days=3))
+for _o in (2, 3, 4):
+    STYLES[f"loo{_o}_t3_d1"] = Exec("loo", off=-_o / 100, target=0.03, stop=None, max_days=1)
+    STYLES[f"loo{_o}_t5_d1"] = Exec("loo", off=-_o / 100, target=0.05, stop=None, max_days=1)
+    STYLES[f"loo{_o}_t4_d2"] = Exec("loo", off=-_o / 100, target=0.04, stop=None, max_days=2)
+    STYLES[f"loo{_o}_t4_d3"] = Exec("loo", off=-_o / 100, target=0.04, stop=None, max_days=3)
+    STYLES[f"loo{_o}_t5_s10_d5"] = Exec("loo", off=-_o / 100, target=0.05, stop=0.10, max_days=5)
 KEEP = ("filled", "entry_t", "exit_t", "net", "gross", "reason", "days", "day1_target", "reopen_exit", "entry_px", "exit_px")
 
 
@@ -63,8 +73,10 @@ def main(argv):
         f = d["BASE_filled"]
         print(f"{s:16s} filled {f.mean():.4f}  mean net BASE {d['BASE_net'][f].mean() * 100:7.3f}%  C2 {d['C2_net'][d['C2_filled']].mean() * 100:7.3f}%  "
               f"E0 {d['E0_net'][d['E0_filled']].mean() * 100:7.3f}%  gross {d['BASE_gross'][f].mean() * 100:7.3f}%  {time.time() - t0:5.1f}s", flush=True)
-    json.dump({s: {k: getattr(STYLES[s], k) for k in ("entry", "off", "target", "stop", "max_days", "time_exit")} for s in names},
-              open(out / "styles.json", "w"), indent=1)
+    sj = out / "styles.json"
+    done = json.load(open(sj)) if sj.exists() else {}
+    done.update({s: {k: getattr(STYLES[s], k) for k in ("entry", "off", "target", "stop", "max_days", "time_exit")} for s in names})
+    json.dump(done, open(sj, "w"), indent=1)
 
 
 if __name__ == "__main__":

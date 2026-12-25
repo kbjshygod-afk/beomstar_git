@@ -56,10 +56,12 @@ class Bank:
         net, et = R[f"{variant}_net"][m].astype(np.float64), R[f"{variant}_entry_t"][m]
         blk = lab.block_rows(self.styles[style]["max_days"])
         mean, t = lab.cluster_t(net, et, blk)
+        bm, tb, nb = lab.block_mean_t(net, et, blk)
         days, inv, cnt = np.unique(et, return_inverse=True, return_counts=True)
         dm = np.bincount(inv, weights=net) / cnt
         yr = self.year[m]
-        out.update({"mean": mean * 100, "t": t, "entry_days": int(days.size), "win": float((net > 0).mean()),
+        out.update({"mean": mean * 100, "t": t, "block_mean": bm * 100, "t_block": tb, "blocks": int(nb), "t_gate": float(min(t, tb)),
+                    "entry_days": int(days.size), "win": float((net > 0).mean()),
                     "gross": float(R[f"{variant}_gross"][m].mean()) * 100, "sd": float(net.std()) * 100,
                     "mean_per_day": float(dm.mean()) * 100, "avg_days": float(R[f"{variant}_days"][m].mean()),
                     "top10_days_share": float(np.sort(cnt)[::-1][:10].sum() / n),
