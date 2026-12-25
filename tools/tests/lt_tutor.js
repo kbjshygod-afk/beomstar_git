@@ -2,7 +2,7 @@
 // 앞부분 = 내 키 방식(기본), 뒷부분 = 중계 방식(tutorUrl이 있을 때)
 // 사용: NODE_PATH=/opt/node-tools/node_modules node tools/tests/lt_tutor.js [base=http://127.0.0.1:8765]
 'use strict';
-const { chromium } = require('playwright');
+const { launch } = require('./browser');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
 const URL = BASE + '/language-teacher/index.html', TUTOR = 'https://tutor.test/t';
 const KEY = 'AIzaTESTkey_0123456789abcdefghijklmnopq', GOOD = t => ({ status: 200, json: { candidates: [{ content: { parts: [{ text: t }] }, finishReason: 'STOP' }] } });
@@ -16,7 +16,7 @@ const MOCK = () => {
   window.SpeechRecognition = class { constructor() { window.__srs.push(this); } start() { this.started = true; } stop() { this.stopped = true; if (!window.__srNoEnd) setTimeout(() => this.onend && this.onend(), 30); } abort() { this.aborted = true; } };
 };
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const browser = await launch();
   const errors = [];
   // withUrl: 설정 파일에 tutorUrl을 끼워 넣는다 · 파이어베이스 묶음은 막아 로그인 상태를 시험이 정한다
   // ghandler(n, {model, body, list}) : 구글(Gemini) 쪽 가짜 응답. 없으면 목록 200 · 답 '你好'

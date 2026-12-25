@@ -4,15 +4,15 @@
 // 사용: 저장소 맨 위에서 python3 -m http.server 8765 --bind 127.0.0.1 을 켜 두고
 //       NODE_PATH=/opt/node-tools/node_modules node tools/tests/lt_journey.js [언어 …]   (기본: zh en ja es fr)
 'use strict';
-const { chromium } = require('playwright');
-const URL = 'http://127.0.0.1:8765/language-teacher/index.html';
+const { launch } = require('./browser');
+const URL = (process.env.LT_BASE || 'http://127.0.0.1:8765').replace(/\/$/, '') + '/language-teacher/index.html';
 let bad = 0; const chk = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ FAIL ') + m); if (!c) bad++; };
 const MOCK = () => {
   try { Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak(u) { setTimeout(() => u.onend && u.onend({}), 10); }, cancel() { }, getVoices() { return []; } } }); } catch (e) { }
   HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };
 };
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const browser = await launch();
   for (const code of process.argv.slice(2).length ? process.argv.slice(2) : ['zh', 'en', 'ja', 'es', 'fr']) {
     console.log('=== ' + code + ' — 처음 쓰는 사람 ===');
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
