@@ -1,12 +1,18 @@
-# dtlab fill model (specification, version 2)
+# dtlab fill model (specification, version 3)
 
 Everything is computed on exchange days (rows) of KRX's daily all-stock file. A signal of row `t`
 uses rows `0..t` only. Prices are unadjusted (`O H L C`); `adjf` makes them continuous over
 corporate actions: `A(x, d) = x[d] * adjf[d]`. Returns are measured on adjusted prices.
 Every order is sent to KRX (never smart-routed) by a batch that runs at fixed times; nothing here
-needs intraday monitoring. Version 2 follows the engine review of 2026-12-25 (trade-through fills
-and the real sell tax in the base costs, the opening-auction limit order, halt and delisting rules,
-cash blocked by open orders, the exchange's lower-limit formula, no row limit on a waiting sell).
+needs intraday monitoring. Version 2 follows the engine review of 2026-12-25 (trade-through fills,
+the sell tax of each year with a floor of 0.20% in the base costs, the opening-auction limit order,
+halt and delisting rules, cash blocked by open orders, the exchange's lower-limit formula, no row
+limit on a waiting sell).
+Version 3 follows the second review: the share count of a reopening row is compared with the last
+TRADED row (panel), and the rules of the lab, of the statistics and of the sealed runs are written
+down at the end of this file. The fill model and the portfolio rules are those of version 2; the
+sentences an independent implementation found open to two readings are now explicit (undefined
+impact, block origin, known simplifications).
 
 ## Panel fields per row d and code n
 `open high low close` (unadjusted; open/high/low are 0 on a halted row), `volume`, `amount` (KRW),
@@ -16,9 +22,12 @@ open, high, low, volume > 0), `market` (1 KOSPI, 2 KOSDAQ), `step`, `adjf`, `reo
 
 `step`: `ref / previous row's close` when that differs from 1 by more than 0.002, else exactly 1.0,
 with two exceptions that keep real price moves out of the factor:
-- the row is tradable, the previous row of the code was not tradable (halted), and `ref == open`
-  (the stock was reopened by auction): if `stocks` equals the previous row's `stocks` within 0.1%,
-  `step = 1.0` (the gap is a return); otherwise the step is kept and `reopen` is true for that row;
+- the row is tradable, the previous row of the code was not tradable (halted), the step as computed
+  above is not 1.0 and `ref == open` (the stock was reopened by auction at a price other than its
+  last close): if `stocks` equals the `stocks` of the code's last TRADABLE
+  row within 0.1%, `step = 1.0` (the gap is a return); otherwise the step is kept and `reopen` is
+  true for that row. (A halted row can already show the new share count, so the comparison is not
+  made with the previous row.);
 - the market code differs from the previous row's and the step is within 0.006 of 1: `step = 1.0`.
 A code's first row has step 1. `adjf` = product of `step` of all LATER rows of the code (1.0 on the
 last row). "The code's last row" = its last row with `present`.
@@ -29,11 +38,11 @@ Tick size of a price (KRW). Until 2023-01-24, KOSPI: <1,000: 1; <5,000: 5; <10,0
 else 100. From 2023-01-25, both: <2,000: 1; <5,000: 5; <20,000: 10; <50,000: 50; <200,000: 100;
 <500,000: 500; else 1,000. `tick(p)` is the tick of the band holding p. `floor_tick(p) =
 floor(p / tick(p) + 1e-7) * tick(p)`, `ceil_tick(p) = ceil(p / tick(p) - 1e-7) * tick(p)` (the 1e-7
-absorbs binary rounding: `ceil_tick(30 * 1.1)` is 33). Daily limit: `pct(d)` = 0.30 from 2015-06-15,
+absorbs binary rounding: `50 * 1.1` is 55.00000000000001 and `ceil_tick` of it is 55). Daily limit: `pct(d)` = 0.30 from 2015-06-15,
 0.15 before. The exchange cuts the limit WIDTH down to the tick of the reference price and then snaps
 to the grid of the band the limit lands in: with `r = max(ref[d], 1)` and `w = floor(r * pct / tick(r)
 + 1e-7) * tick(r)`, `upper(d) = floor_tick(r + w)` and `lower(d) = ceil_tick(max(r - w, 1))`
-(ref 1,310 on KOSDAQ in 2015: w = 390, lower = 920, not 917). Tick table (by the row's date) and
+(ref 1,310 on KOSDAQ from 2015-06-15: w = 390, lower = 920, not 917). Tick table (by the row's date) and
 market are always those of the row in question.
 
 ## One trade per signal (t, n)
@@ -47,7 +56,8 @@ Costs: `commission` per side; `tax_floor`, `tax_schedule`; `s0`, `impact_mult`; 
 Per-signal input `impact` (0 when not given): the caller passes `sigma20 * sqrt(Q / ADV20)`, where
 `sigma20` is the standard deviation (n-1) of `close / ref - 1` over the tradable rows among
 `t-19..t` (at least 15), `ADV20` the median of `amount` over the tradable rows among `t-19..t` (at
-least 15) and `Q` the intended order value; an undefined value counts as 0.02.
+least 15) and `Q` the intended order value; an undefined `impact` is the number 0.02 and goes
+through the same formula (so it gives slip 0.02 under BASE and C2 and slip 0 under C0).
 `slip = min(s0 + impact_mult * impact, 0.02)` is the slippage of every auction fill of the trade.
 
 ### Entry
@@ -151,8 +161,76 @@ profit and loss included). `xB` = sum over days of (portfolio return - exposure 
 Not modelled: integer share counts, partial fills other than the two caps, a sale larger than 2%
 of the exit day's traded value (orders are at most 0.2% of the median traded value).
 
+## Known simplifications (all measured on the train panel; none is in the trader's favour beyond the
+## size stated)
+- Trade-through on a band edge: `thr = lim - tick(lim)` uses the tick of the band `lim` lies in.
+  When `lim` is exactly the first price of a band, the real next price below is 2 or 5 times
+  closer, so the fill needs 2 or 5 real ticks through. 860 of 299,691 signals with a -1% limit sit
+  on such an edge; 92 traded through by one real tick and are not counted as filled; 6 are booked
+  at `lim` although the open was one real tick below it (the buyer would have paid less).
+- Orders that cannot fill for a reason known before the open (entry row is an ex-date, a reopening
+  row or a halted row) are still candidates: they take a slot and block cash for that day. 0.10%
+  of random market-on-open signals; the floor universe removes most of them.
+- Comparisons of adjusted prices (target, gap through the target) carry no tolerance. 0.12% of
+  trades span a corporate-action step; an exact tie on such a trade can resolve differently on two
+  panels that end on different days. The stop test alone has a tolerance (step 7).
+- A position still held on a halted row when the PANEL ends is valued like one whose code ends
+  halted (`halt_end_haircut`). On a panel cut at the end of a period this is the unfavourable
+  reading for a stock that trades again later.
+- `lim` is not checked against the day's price limits, and the liquidation test (step 0) and the
+  30.5% comparison are evaluated in binary64 as written.
+
 ## Statistics
+All statistics are computed on unrounded numbers; no gate compares a rounded value.
 `t_cluster` = mean net return of the trades divided by its standard error with trades clustered on
-blocks of `max(5, 4 * max_days)` consecutive rows of the entry day (cluster-robust formula with the
-G / (G - 1) correction). `t_day` (clusters = single entry days) is reported next to it and is NOT
-used by any gate: with holdings of 5 rows its standard deviation under a zero-mean null is about 2.
+blocks of `B = max(5, 4 * max_days)` consecutive rows of the entry day: block of a trade = `entry
+row // B`, rows counted from the first row of the panel (2014-01-02 for every panel of this study,
+so that a trade is in the same block on the train, validation and full panels). Cluster-robust
+formula with the G / (G - 1) correction: with `s_g`, `c_g` the sum and the count of block g and
+`m` the mean of all trades, `var = sum_g (s_g - m * c_g)^2 / (sum_g c_g)^2 * G / (G - 1)`. `t_block_mean` = the t-statistic of the block MEANS, every block with at
+least one trade counting once (mean of the block means divided by their standard deviation /
+sqrt(G)). `t_gate = min(t_cluster, t_block_mean)` is the statistic of every gate; `blocks` = G.
+(`t_cluster` alone rejects a zero mean too often when a few blocks hold most of the trades.)
+`t_day` (clusters = single entry days) is reported and is NOT used by any gate.
+For every cost / fill variant two means are kept: `mean_net_pct`, of the trades the portfolio takes
+when it is run under that variant, and `same_trades_mean_pct`, of the trades the BASE portfolio took
+repriced under the variant. The gates use the second one and the variant portfolio's total return.
+`blend` = (1 - PHI) * BASE mean + PHI * E0 same-trades mean, PHI = 0.50. `phi*` = BASE mean /
+(BASE mean - E0 same-trades mean): the share of the entry-day target fills counted by BASE only at
+which the mean is zero. `stress15` = (BASE mean + C2 same-trades mean) / 2.
+
+## The lab (`lab.Lab`)
+- Floor universe: every signal mask is ANDed with `Feat.universe()`; the number of signals dropped is
+  reported (`outside_floor`). Only a scratch lab (tests, diagnostics) can switch it off.
+- Period: `start` = first signal day; `end` cuts the panel (no later row is loaded); the last `tail`
+  = 15 rows carry no signals so that every trade can finish; portfolio, benchmark and calendar years
+  are measured from `start` to the last row. A panel holding rows after 2021-12-30 opens only through
+  `dtlab.sealed`.
+- Look-ahead check, on every run (nothing is reused): the panel is cut after a day, its code
+  columns are randomly permuted, the signal and gate functions are run again and their output for
+  that day (mapped back) must equal the full-panel output: the mask exactly, scores to 1e-4, and the
+  order of the day's signals by score exactly. Half of the cut days have signals in the full run
+  and half have none (a look-ahead that removes a whole day shows only there). Default 40 cut days chosen from the hash
+  of the rule's code; 100 for a train report; every day of the period for a nomination. A function that
+  holds panel data outside its argument is refused. A failed check is written to the trial log.
+- Parameters: every number of the rule is an entry of `params` (at most 8); signal and gate code
+  holds no other number than 0, 1, -1; slots 5..20, weight at most 0.20, max_days at most 10, one
+  fixed target between 3% and 5%.
+- Trial log: every run (trials, neighbours, staggered starts, noise draws, sealed runs) appends one
+  line. The id of a run is the hash of: family, params, order rules, slots, weight, orders per day,
+  gate present, hash of the signal and gate code, account, excluded codes, start shift, period,
+  floor flag, noise flag and the SHA-256 of the panel files.
+- Benchmark: the 50/50 daily-rebalanced blend of KOSPI and KOSDAQ for every candidate; a candidate
+  with at least 90% of its taken trades in one market is also compared with that market's index.
+  The index comparison gives the label "beats the index"; it is not part of a pass.
+- Gate runs use the account K0 = 100,000,000 KRW and no excluded codes; the excluded-codes path is
+  used by the top-5 test only, which logs the list.
+
+## Sealed runs (`python -m dtlab.sealed`)
+NOMINATE (train panel; all train gates and the look-ahead check on every day of the period; at most 3
+specs in the project, at most 2 of one family, the list closes at the first sealed run), VALID
+(2022-01-03..2024-06-28, each nominated spec once), HOLD (2024-07-01..2026-12-10, one spec in the
+project), FINAL (one continuous run 2022-01-03..2026-12-10 for the verdict of section 7; the run
+from 2015-07-01 is attached for information). The spec file's hash and the engine's hash must equal
+those of the nomination; each (spec, period) is logged with the panel's hash before anything is
+computed and never runs twice.

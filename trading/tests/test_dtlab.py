@@ -1,9 +1,11 @@
 """dtlab: the fill model of SPEC.md on hand-made bars, the portfolio accounting and the panel build."""
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from dtlab import feat, krx, lab, panel, port, sim
+from dtlab import feat, gates, krx, lab, panel, port, sim
 from dtlab.sim import Costs, Exec
 
 # no costs, touch fills: the arithmetic of the rules alone
@@ -349,10 +351,15 @@ def test_panel_reopening_after_a_halt_is_a_return_unless_shares_changed():
     # a market transfer: reference 10,050 is the previous close 10,040 rounded to the new tick
     t = _rows("000030", "마바", "KOSDAQ", [10040, 10100], [0, 50])
     t[1]["Market"] = "KOSPI"
-    p = panel.build(pd.DataFrame(rows + t))
+    # the file shows the new share count already on a halted row: still a changed share count, because the
+    # comparison is with the last TRADED row (a 3:1 reduction read as a price move would be a fake +200%)
+    u = _rows("000040", "사아", "KOSPI", [1000, 1000, 1000, 3300], [0, 0, 0, 300], opens=[1000, 0, 0, 3000],
+              stocks=[3e6, 3e6, 1e6, 1e6])
+    p = panel.build(pd.DataFrame(rows + t + u))
     assert p["step"][3, 0] == 1.0 and not p["reopen"][3, 0] and p["adjf"][0, 0] == 1.0
     assert p["step"][3, 1] == pytest.approx(4.0) and p["reopen"][3, 1]
     assert p["step"][1, 2] == 1.0
+    assert p["step"][3, 3] == pytest.approx(3.0) and p["reopen"][3, 3] and p["adjf"][0, 3] == pytest.approx(3.0)
     r = one(p, Exec("moo", target=0.04, max_days=1), STRICT, t=0, n=0)                # not filled: day 1 is halted
     assert not r["filled"]
 
@@ -379,7 +386,7 @@ def _lab(tmp_path, T=260, N=6, tail=8):
     bars = [[(float(px[t, n]),) * 4 for t in range(T)] for n in range(N)]
     P = mk(bars)
     panel.save(P, tmp_path / "p")
-    return lab.Lab(tmp_path / "p", start=str(P["dates"][150]), tail=tail)
+    return lab.Lab(tmp_path / "p", start=str(P["dates"][150]), tail=tail, floor=False, scratch=True)
 
 
 def test_lookahead_check_catches_a_peeking_signal_every_time(tmp_path):
@@ -415,9 +422,9 @@ def test_lookahead_check_catches_a_peeking_signal_every_time(tmp_path):
         def f(F):
             return F.trd & (feat.lag(F.ret(3), lag) < thr), -F.ret(3)
         return f
-    assert "reused" not in L.run("a", make(-0.01, 0), ex, slots=3)["lookahead"]
-    assert L.run("b", make(-0.02, 0), ex, slots=3)["lookahead"]["reused"]         # only a threshold changed
-    assert "reused" not in L.run("c", make(-0.02, 1), ex, slots=3)["lookahead"]   # an int may be a lag: checked again
+    for nm, f in (("a", make(-0.01, 0)), ("b", make(-0.02, 0)), ("c", make(-0.02, 1))):
+        la = L.run(nm, f, ex, slots=3)["lookahead"]                    # every run is checked: nothing is reused
+        assert la["cuts"] > 0 and la["shuffled"] and "reused" not in la
     with pytest.raises(ValueError):                # trades of 10 rows cannot finish in a tail of 8
         L.run("long", honest, Exec("moo", target=0.04, max_days=10), slots=3)
 
@@ -452,6 +459,191 @@ def test_lookahead_check_covers_the_gate_and_refuses_outside_data(tmp_path):
         L.run("oa", outside_array, ex)
 
 
+def test_lookahead_check_is_never_skipped_for_wrapped_or_parameterised_functions(tmp_path):
+    # review R01 / R02: a partial, a bound method, a callable object, a numpy lag, a keyword-only default, a
+    # setting held in an object, a global used inside a nested lambda and a deep helper chain all used to
+    # share the look-ahead check of an honest twin. Each peeking form must be refused, each honest one run.
+    import functools
+    L = _lab(tmp_path)
+    ex = Exec("moo", target=0.04, max_days=2)
+
+    def base(F, thr=-0.0, peek=False):
+        m = F.trd & (F.ret(3) < thr)
+        if peek:
+            m = m & (np.roll(F.r1, -1, axis=0) > 0)
+        return m, -F.ret(3)
+
+    class Rule:
+        def __init__(self, peek):
+            self.peek = peek
+        def sig(self, F):
+            return base(F, peek=self.peek)
+        def __call__(self, F):
+            return base(F, peek=self.peek)
+
+    def by_shift(k):
+        def f(F):
+            return F.trd & (np.roll(F.r1, k, axis=0) > 0), -F.ret(3)
+        return f
+
+    def kw_only(F, *, peek=False):
+        return base(F, peek=peek)
+    kw_peek = types_function_with_kwdefault(kw_only, peek=True)
+
+    class Settings:
+        peek = False
+    st_ok, st_bad = Settings(), Settings()
+    st_bad.peek = True
+
+    def with_settings(st):
+        def f(F):
+            return base(F, peek=st.peek)
+        return f
+
+    def deep(peek):
+        def a(F): return base(F, peek=peek)
+        def b(F): return a(F)
+        def c(F): return b(F)
+        def d(F): return c(F)
+        def e(F): return d(F)
+        return e
+
+    pairs = [
+        (functools.partial(base, peek=False), functools.partial(base, peek=True)),
+        (Rule(False).sig, Rule(True).sig),
+        (Rule(False), Rule(True)),
+        (by_shift(np.int64(1)), by_shift(np.int64(-1))),                # a numpy integer lag
+        (by_shift(1.0.__int__()), by_shift(int(-1.0))),
+        (kw_only, kw_peek),
+        (with_settings(st_ok), with_settings(st_bad)),
+        (deep(False), deep(True)),
+    ]
+    for i, (good, bad) in enumerate(pairs):
+        assert L.run(f"good{i}", good, ex, slots=3)["lookahead"]["cuts"] > 0
+        with pytest.raises(ValueError, match="look-ahead check FAILED"):
+            L.run(f"bad{i}", bad, ex, slots=3)
+
+
+def types_function_with_kwdefault(fn, **kw):
+    import types
+    g = types.FunctionType(fn.__code__, fn.__globals__, fn.__name__, fn.__defaults__, fn.__closure__)
+    g.__kwdefaults__ = dict(fn.__kwdefaults__ or {}, **kw)
+    return g
+
+
+def test_data_from_outside_the_argument_is_refused_whatever_holds_it(tmp_path):
+    # review R03: tomorrow's change read from outside F is the same for the cut and the full panel, so only
+    # the scan and the column shuffle can catch it. Every holder below used to be accepted.
+    import functools
+    import pandas as pd
+    L = _lab(tmp_path)
+    ex = Exec("moo", target=0.04, max_days=2)
+    nxt = np.roll(np.asarray(L.F.r1), -1, axis=0)                      # row t holds the change of t+1
+    box, tup = {"x": nxt}, (nxt,)
+    frame = pd.DataFrame(nxt)
+    small = nxt.T.copy()                                               # transposed: the first dimension is N, not T
+
+    class Holder:
+        def __init__(self, a):
+            self.a = a
+    held = Holder(L.F)
+    np.save(tmp_path / "nxt.npy", nxt)
+    path = str(tmp_path / "nxt.npy")
+
+    def from_dict(F): return F.trd & (box["x"][: F.T] > 0), -F.ret(3)
+    def from_tuple(F): return F.trd & (tup[0][: F.T] > 0), -F.ret(3)
+    def from_frame(F): return F.trd & (frame.to_numpy()[: F.T] > 0), -F.ret(3)
+    def from_transposed(F): return F.trd & (small.T[: F.T] > 0), -F.ret(3)
+    def from_object(F): return F.trd & (np.roll(held.a.r1, -1, axis=0)[: F.T] > 0), -F.ret(3)
+    def from_lambda(F): return (lambda: F.trd & (nxt[: F.T] > 0))(), -F.ret(3)
+    def from_kwdefault(F, *, a=nxt): return F.trd & (a[: F.T] > 0), -F.ret(3)
+    def from_partial_arg(F, a): return F.trd & (a[: F.T] > 0), -F.ret(3)
+    def from_disk(F): return F.trd & (np.load(path)[: F.T] > 0), -F.ret(3)   # invisible to the scan: only the shuffle sees it
+
+    def aligned_by_date(F):                                            # a side table keyed by date and column
+        rows = np.searchsorted(L_dates, F.dates)
+        return F.trd & (np.load(path)[rows] > 0), -F.ret(3)
+    L_dates = [str(d) for d in L.dates]                                # a plain list of strings: nothing for the scan to see
+    L_dates = np.array(L_dates, "datetime64[D]").tolist()
+
+    for name, f in (("dict", from_dict), ("tuple", from_tuple), ("frame", from_frame), ("transposed", from_transposed),
+                    ("object", from_object), ("lambda", from_lambda), ("kwdefault", from_kwdefault),
+                    ("partial", functools.partial(from_partial_arg, a=nxt))):
+        with pytest.raises(ValueError, match="outside its argument"):
+            L.run(name, f, ex, slots=3)
+    for name, f in (("disk", from_disk), ("by_date", aligned_by_date)):
+        with pytest.raises(ValueError, match="look-ahead check FAILED"):
+            L.run(name, f, ex, slots=3)
+
+    def gate_from_dict(F):                                             # the same for a gate
+        return np.nan_to_num(box["x"][: F.T]).mean(axis=1) > 0
+
+    def honest(F): return F.trd & (F.ret(3) < 0), -F.ret(3)
+    with pytest.raises(ValueError, match="outside its argument"):
+        L.run("g", honest, ex, slots=3, gate=gate_from_dict)
+
+
+def test_floor_universe_is_applied_to_every_signal_and_the_end_date_cuts_the_panel(tmp_path):
+    T, N = 300, 5
+    rng = np.random.default_rng(3)
+    px = 10000 * np.cumprod(1 + rng.normal(0, 0.02, (T, N)), axis=0).round(4)
+    P = mk([[(float(px[t, n]),) * 4 for t in range(T)] for n in range(N)])
+    P["marcap"][:, :3] = 1e11                                          # codes 3 and 4 are below the 50 bn floor
+    P["marcap"][:, 3:] = 1e10
+    panel.save(P, tmp_path / "p")
+    start = str(P["dates"][150])
+
+    def everything(F):
+        return F.trd, -F.ret(3)
+    L = lab.Lab(tmp_path / "p", start=start, tail=8, scratch=True)
+    ti, ni, _, _ = L.signals(everything)
+    assert set(ni.tolist()) == {0, 1, 2} and L.outside_floor == 2 * (L.end_t - L.start_t + 1)
+    assert set(lab.Lab(tmp_path / "p", start=start, tail=8, floor=False, scratch=True).signals(everything)[1].tolist()) == {0, 1, 2, 3, 4}
+    # `end` cuts the panel itself: no later row is loaded, the factors are those of the cut day
+    cut = str(P["dates"][249])
+    Lc = lab.Lab(tmp_path / "p", start=start, end=cut, tail=8, scratch=True)
+    assert Lc.T == 250 and Lc.end_t == 241 and str(Lc.dates[-1]) == cut and Lc.P["close"].shape[0] == 250
+    ex = Exec("moo", target=0.04, max_days=2)
+    a, b = L.run("full", everything, ex, slots=3, check=False), Lc.run("cut", everything, ex, slots=3, check=False)
+    assert b["period"] == [start, str(P["dates"][241]), cut] and a["period"][2] == str(P["dates"][-1])
+    assert b["trades"]["n"] < a["trades"]["n"] and b["portfolio"]["years"] < a["portfolio"]["years"]
+    with pytest.raises(ValueError):
+        gates_train_report_needs_floor(tmp_path, start)
+
+
+def gates_train_report_needs_floor(tmp_path, start):
+    L = lab.Lab(tmp_path / "p", start=start, tail=8, floor=False, scratch=True)
+    gates.train_report(L, lambda p: {}, {})
+
+
+def test_every_number_of_a_rule_must_be_a_listed_parameter(tmp_path):
+    L = _lab(tmp_path)
+
+    def make(p):
+        def sig(F):
+            return F.trd & (F.ret(p["n"]) < p["drop"]), -F.ret(p["n"])
+        return dict(sig=sig, ex=Exec("moo", target=p["target"], max_days=p["max_days"]), slots=p["slots"])
+    p = {"n": 3, "drop": -0.01, "target": 0.04, "max_days": 2, "slots": 5}
+    ok = L.run("ok", params=p, **make(p))["spec_check"]
+    assert ok == {"n_params": 5, "literals": [], "unlisted": [], "bounds": [], "ok": True}
+
+    def literal(F):                                                    # 3 and -0.01 are written in the code
+        return F.trd & (F.ret(3) < -0.01), -F.ret(3)
+    c = L.run("lit", literal, Exec("moo", target=0.04, max_days=2), params=p, slots=5)["spec_check"]
+    assert c["literals"] == [-0.01, 3.0] and not c["ok"]
+    q = dict(p, n=2)                                                   # the function holds n = 3, the list says 2
+    c = L.run("unlisted", params=q, **make(p))["spec_check"]
+    assert c["unlisted"] == ["value 3"] and not c["ok"]
+    c = L.run("stop", make(p)["sig"], Exec("moo", target=0.04, stop=0.07, max_days=2), params=p, slots=5)["spec_check"]
+    assert c["unlisted"] == ["stop"] and not c["ok"]
+    big = dict(p, target=0.08, max_days=3, slots=4)
+    c = L.run("bounds", params=big, weight=0.25, **make(big))["spec_check"]
+    assert c["bounds"] == ["slots 4", "weight 0.25", "target 0.08"] and c["unlisted"] == ["weight"]
+    many = dict(p, a=1.5, b=2.5, c=3.5, d=4.5)
+    assert L.run("many", params=many, **make(p))["spec_check"]["n_params"] == 9
+    assert not L.run("many2", params=many, **make(p))["gates"]["T11"] and L.run("ok2", params=p, **make(p))["gates"]["T11"]
+
+
 def test_price_levels_do_not_change_when_later_corporate_actions_are_added():
     rows = [(10000 + 100 * (t % 7),) * 4 for t in range(40)] + [(5000 + 50 * (t % 7),) * 4 for t in range(40, 60)]
     P = mk([rows, [FLAT] * 60], step={(40, 0): 0.5})                   # 2:1 split on row 40
@@ -478,3 +670,220 @@ def test_t_statistic_is_clustered_on_blocks_of_entry_rows():
     var = ((s - m2 * 3) ** 2).sum() / 36 * 2
     assert m1 == pytest.approx(m2) and t2 == pytest.approx(m2 / np.sqrt(var)) and t1 != pytest.approx(t2)
     assert lab.block_rows(1) == 5 and lab.block_rows(3) == 12
+
+
+# ---------------------------------------------------------------------------------------------
+# third edition: complete trial records, the seal, the gate statistics and the sealed-run rules
+# ---------------------------------------------------------------------------------------------
+def _floor_panel(tmp_path, T=260, N=6, start=None):
+    rng = np.random.default_rng(3)
+    px = 10000 * np.cumprod(1 + rng.normal(0, 0.02, (T, N)), axis=0).round(4)
+    P = mk([[(float(px[t, n]),) * 4 for t in range(T)] for n in range(N)]) if start is None else \
+        mk([[(float(px[t, n]),) * 4 for t in range(T)] for n in range(N)], start=np.datetime64(start))
+    panel.save(P, tmp_path / "p")
+    return P
+
+
+def _dip(F):
+    return F.trd & (F.ret(3) < 0), -F.ret(3)
+
+
+def test_a_lab_needs_a_trial_log_and_sealed_rows_open_only_on_request(tmp_path):
+    P = _floor_panel(tmp_path)
+    start = str(P["dates"][150])
+    with pytest.raises(ValueError, match="trial log"):
+        lab.Lab(tmp_path / "p", start=start, tail=8)
+    with pytest.raises(ValueError, match="scratch lab only"):
+        lab.Lab(tmp_path / "p", log=tmp_path / "t.jsonl", start=start, tail=8, floor=False)
+    lab.Lab(tmp_path / "p", log=tmp_path / "t.jsonl", start=start, tail=8)
+    (tmp_path / "late").mkdir()
+    P2 = _floor_panel(tmp_path / "late", start="2021-06-01")            # 260 calendar days: runs into 2022
+    assert P2["dates"][-1] > np.datetime64(lab.TRAIN_END)
+    with pytest.raises(ValueError, match="sealed"):
+        lab.Lab(tmp_path / "late" / "p", start="2021-11-01", tail=8, scratch=True)
+    lab.Lab(tmp_path / "late" / "p", start="2021-11-01", tail=8, scratch=True, allow_sealed=True)
+    cut = lab.Lab(tmp_path / "late" / "p", start="2021-11-01", end=lab.TRAIN_END, tail=8, scratch=True)   # cut at the seal: allowed
+    assert str(cut.dates[-1]) <= lab.TRAIN_END
+
+
+def test_every_run_is_recorded_and_the_id_covers_everything_that_defines_it(tmp_path):
+    P = _floor_panel(tmp_path)
+    log = tmp_path / "t.jsonl"
+    L = lab.Lab(tmp_path / "p", log=log, start=str(P["dates"][150]), tail=8)
+    ex = Exec("moo", target=0.04, max_days=2)
+    a = L.run("a", _dip, ex, slots=3, check=False)
+    same = L.run("another name", _dip, ex, slots=3, check=False)
+    assert a["id"] == same["id"] and a["kind"] == "run" and len(a["panel"]) == 64
+    tk = a["taken"]
+    assert tk["t_gate"] == min(tk["t_cluster"], tk["t_block_mean"]) and tk["blocks"] >= 1
+    ids = {a["id"]}
+    for kw in (dict(account=3e8), dict(skip_codes=[0]), dict(start_shift=5), dict(slots=4)):
+        r = L.run("a", _dip, ex, check=False, **({"slots": 3} | kw))
+        assert r["id"] not in ids, kw
+        ids.add(r["id"])
+
+    def dip2(F):
+        return F.trd & (F.ret(4) < 0), -F.ret(4)
+    assert L.run("a", dip2, ex, slots=3, check=False)["id"] not in ids          # another rule text
+    thr = lambda x: (lambda F: (F.trd & (F.ret(3) < x), -F.ret(3)))
+    assert L.run("a", thr(-0.01), ex, slots=3, check=False)["id"] != L.run("a", thr(-0.02), ex, slots=3, check=False)["id"]
+    gates.staggered(L, lambda p: dict(sig=_dip, ex=ex, slots=3), {}, n=2)        # the tools' own runs are recorded too
+    rows = [json.loads(x) for x in log.read_text().splitlines()]
+    assert len(rows) == 11 and [x["kind"] for x in rows[-2:]] == ["staggered", "staggered"]
+    assert all(k in rows[0] for k in ("account", "skip_codes", "start_shift", "code", "panel", "period", "id"))
+    with pytest.raises(ValueError, match="scratch"):
+        gates.train_report(lab.Lab(tmp_path / "p", start=str(P["dates"][150]), tail=8, scratch=True), lambda p: {}, {})
+    with pytest.raises(ValueError, match="K0"):
+        gates.train_report(lab.Lab(tmp_path / "p", log=log, start=str(P["dates"][150]), tail=8, account=5e7), lambda p: {}, {})
+
+
+def test_block_mean_t_is_not_carried_by_one_crowded_block():
+    rng = np.random.default_rng(0)
+    day = np.concatenate([np.repeat(np.arange(0, 400, 10), 2), np.full(300, 405)])      # 40 thin blocks and one crowded block
+    net = np.concatenate([rng.normal(0.0, 0.03, 80), rng.normal(0.02, 0.03, 300)])
+    m, t = lab.cluster_t(net, day, 5)
+    bm, bt, G = lab.block_mean_t(net, day, 5)
+    assert G == 41 and m > 0.012 and abs(bm) < 0.008 and abs(bt) < 2.0
+
+
+def _out(mean=1.0, c2=0.4, e0=0.2, total=0.2, c2_total=0.05, bench=0.5, n=300, days=120, blocks=40, t=3.0, mdd=-0.1, xB=0.05,
+         by=None, top5=1.0):
+    return {"taken": {"n": n, "entry_days": days, "blocks": blocks, "mean_net_pct": mean, "t_gate": t, "by_year": {}},
+            "portfolio": {"total": total, "mdd": mdd, "xB": xB, "bench_req_total": bench, "by_year": by or {2022: 0.05, 2023: 0.06, 2024: 0.03}},
+            "variants": {"C2": {"same_trades_mean_pct": c2, "mean_net_pct": c2, "total": c2_total},
+                         "E0": {"same_trades_mean_pct": e0, "mean_net_pct": e0, "total": 0.0}},
+            "concentration": {"ex_top5_codes_krw": top5}}
+
+
+def test_sealed_period_gates_follow_the_document():
+    g = lab.valid_gates(_out(), train_mean_pct=1.5, neighbors_positive=0.8)
+    assert g["all"] and not g["index"] and "V8" not in g                       # the index comparison is a label, not a gate
+    assert lab.valid_gates(_out(bench=0.1), 1.5, 0.8)["index"]
+    assert not lab.valid_gates(_out(mean=0.5), 1.5, 0.8)["V2"]                 # below 40% of the train mean
+    assert not lab.valid_gates(_out(t=1.99), 1.5, 0.8)["V2"]
+    assert not lab.valid_gates(_out(c2=-1.01), 1.5, 0.8)["V3"]                 # (1.0 - 1.01) / 2 < 0: fails one and a half times the costs
+    assert lab.valid_gates(_out(c2=-0.99, c2_total=-0.3), 1.5, 0.8)["V3"]      # the C2 total itself is reported, not gated here
+    assert not lab.valid_gates(_out(e0=-1.01), 1.5, 0.8)["V3"]                 # half of the entry-day target fills lost
+    assert not lab.valid_gates(_out(blocks=24), 1.5, 0.8)["V1"]
+    assert not lab.valid_gates(_out(by={2022: -0.01, 2023: -0.02, 2024: 0.3}), 1.5, 0.8)["V5"]
+    assert not lab.valid_gates(_out(by={2022: -0.09, 2023: 0.2, 2024: 0.3}), 1.5, 0.8)["V5"]
+    assert not lab.valid_gates(_out(), 1.5, None)["V6"] and not lab.valid_gates(_out(), 1.5, 0.69)["V6"]
+    assert lab.valid_gates(_out(), 1.5, 0.8, close_noise=False)["V8"] is False
+    by = {2024: 0.01, 2025: 0.1, 2026: -0.05}
+    h = lab.hold_gates(_out(by=by), lcb_mean_pct=0.1)
+    assert h["all"] and not h["inconclusive"]
+    assert not lab.hold_gates(_out(by=by), lcb_mean_pct=-0.01)["H2"] and not lab.hold_gates(_out(by=by, t=1.6), 0.1)["H2"]
+    assert not lab.hold_gates(_out(by=by, c2=-1.2), 0.1)["H3"] and not lab.hold_gates(_out(by=by, e0=-1.2), 0.1)["H4"]
+    assert not lab.hold_gates(_out(by={2024: 0.2, 2025: -0.01, 2026: -0.01}), 0.1)["H6"]
+    assert not lab.hold_gates(_out(by={2024: 0.2, 2025: -0.13, 2026: 0.3}), 0.1)["H6"]
+    few = lab.hold_gates(_out(by=by, n=149), 0.1)
+    assert few["inconclusive"] and not few["all"]
+    assert lab.phi_star({"mean_net_pct": 1.0}, {"E0": {"same_trades_mean_pct": -0.25}}) == pytest.approx(0.8)
+    assert lab.phi_star({"mean_net_pct": 1.0}, {"E0": {"same_trades_mean_pct": 1.0}}) is None
+
+
+def test_neighbours_come_from_the_parameters():
+    nb = gates.auto_neighbors({"n": 3, "drop": -0.10, "target": 0.04, "max_days": 3, "slots": 10, "big": 20, "slots2": 1, "name": "x"})
+    assert nb["n"] == [2, 4] and nb["max_days"] == [2, 4] and nb["slots"] == [9, 11] and nb["big"] == [16, 24]
+    assert nb["drop"] == pytest.approx([-0.08, -0.12]) and "target" not in nb and "name" not in nb and nb["slots2"] == [2]
+    assert gates.auto_neighbors({"slots": 12})["slots"] == [10, 14]
+
+
+def test_sealed_runs_are_counted_for_the_whole_project():
+    from dtlab import sealed
+    reg = {"nominated": [{"hash": "a"}, {"hash": "b"}]}
+    ok = lambda per, h, log: sealed.allowed(per, h, reg, log)
+    assert ok("VALID", "a", []) is None and "not in the registry" in ok("VALID", "z", [])
+    started = [{"hash": "a", "period": "VALID", "status": "started"}]
+    assert "already been run" in ok("VALID", "a", started)                    # a crashed run is spent too
+    done = lambda h, v, lcb, per="VALID": [{"hash": h, "period": per, "status": "started"},
+                                           {"hash": h, "period": per, "status": "done", "verdict": v, "lcb_cagr_c2": lcb}]
+    assert "every nominated spec" in ok("HOLD", "a", done("a", "pass", 0.05))
+    both = done("a", "pass", 0.05) + done("b", "pass", 0.08)
+    assert ok("HOLD", "b", both) is None and "another spec" in ok("HOLD", "a", both)
+    assert "stays sealed" in ok("HOLD", "a", done("a", "fail", 0.05) + done("b", "fail", 0.08))
+    held = both + done("b", "fail", None, "HOLD")
+    assert "used by 1 spec" in ok("HOLD", "a", held)                           # one hold-out run in the whole project
+    assert ok("FINAL", "b", held) is None and "had the hold-out run" in ok("FINAL", "a", held)
+    assert "at most 3" in sealed.allowed("VALID", "a", {"nominated": [{"hash": x} for x in "abcd"]}, [])
+    assert sealed.PERIODS["FINAL"] == ("2022-01-03", "2026-12-10") and sealed.MAX_SPECS == {"VALID": 3, "HOLD": 1, "FINAL": 1}
+
+
+# ---- second review (R05-R07, G01, G02) ---------------------------------------------------------
+def _lab_wide(tmp_path, T=700, N=12, tail=8):
+    rng = np.random.default_rng(1)
+    px = (10000 * np.cumprod(1 + rng.normal(0, 0.02, (T, N)), axis=0)).round(0)
+    P = mk([[(float(px[t, n]),) * 4 for t in range(T)] for n in range(N)], market=2)
+    panel.save(P, tmp_path / "p")
+    return lab.Lab(tmp_path / "p", start=str(P["dates"][150]), tail=tail, scratch=True)
+
+
+def test_lookahead_check_cuts_days_without_signals_and_compares_the_ranking(tmp_path):
+    L = _lab_wide(tmp_path)
+
+    def honest(F):
+        return F.trd & (F.ret(3) < -0.02), -F.ret(3)
+
+    def veto(F):                                   # no signal at all on a day before the market falls
+        nxt = np.roll(np.nan_to_num(F.ret(1)).mean(axis=1), -1)
+        return F.trd & (F.ret(3) < -0.02) & F.day(~(nxt < -0.005)), -F.ret(3)
+
+    def tie_peek(F):                               # equal scores, ranked by a term far below the value tolerance
+        nxt = np.nan_to_num(np.roll(F.ret(1), -1, axis=0), nan=0.0)
+        return F.trd & (F.ret(3) < -0.02), 1.0 + 1e-9 * nxt.astype(np.float64)
+    a, b = np.asarray(honest(L.F)[0]), np.asarray(veto(L.F)[0])
+    rows = slice(L.start_t, L.end_t + 1)
+    assert ((a[rows].sum(axis=1) > 0) & (b[rows].sum(axis=1) == 0)).sum() >= 5        # whole signal days are removed
+    ok = L.check_lookahead(honest, n_cuts=None)
+    assert ok["ok"] and ok["every_day"] and ok["cuts"] == L.end_t - L.start_t + 1 and ok["quiet_days_cut"] > 0
+    assert not L.check_lookahead(veto, n_cuts=None)["ok"]
+    res = L.check_lookahead(tie_peek, n_cuts=None)
+    assert not res["ok"] and res["problems"][0]["what"] == "rank"
+    some = L.check_lookahead(honest, n_cuts=40, seed=3)
+    assert some["ok"] and some["signal_days_cut"] >= 20 and some["quiet_days_cut"] >= 1
+
+
+def test_features_are_read_only(tmp_path):
+    L = _lab(tmp_path)
+    before = np.array(L.F.ret(5))
+
+    def sig(F):
+        s = F.ret(5)
+        s *= -1                                    # would flip the array every later run gets
+        return F.trd & (F.ret(3) < 0), s
+    with pytest.raises(ValueError):
+        L.run("inplace", sig, Exec("moo", target=0.04, max_days=2), slots=3)
+    assert np.array_equal(L.F.ret(5), before, equal_nan=True)
+
+
+class _Stub:
+    """A lab whose run() returns the number the configuration carries."""
+    start_t, end_t = 0, 1600
+
+    def __init__(self):
+        self.calls = []
+
+    def run(self, name, sig, ex, **kw):
+        mean = float(sig(None))
+        self.calls.append((name, ex, kw))
+        return {"taken": {"mean_net_pct": mean, "n": 500 + int(round(mean * 100))}, "portfolio": {"total": mean / 10.0}}
+
+
+def test_plateau_refuses_ignored_parameters_and_hand_made_neighbours():
+    centre = {"drop": 0.10, "hold": 3, "target": 0.04, "ghost": 7}
+    smooth = lambda p: dict(sig=lambda F: 1.0 + p["drop"] + 0.01 * p["hold"] + p["target"], ex=Exec("moo", target=p["target"], max_days=int(p["hold"])))
+    out = gates.plateau(_Stub(), smooth, centre)
+    assert out["dead_params"] == ["ghost"] and not out["T10"]                  # changing `ghost` changes nothing: not a parameter
+    live = {k: v for k, v in centre.items() if k != "ghost"}
+    assert gates.plateau(_Stub(), smooth, live)["T10"]
+    fixed_target = lambda p: dict(sig=lambda F: 1.0 + p["drop"] + 0.01 * p["hold"], ex=Exec("moo", target=0.04, max_days=int(p["hold"])))
+    assert gates.plateau(_Stub(), fixed_target, live)["dead_params"] == ["target"]
+    own = gates.plateau(_Stub(), smooth, live, {"drop": [0.10, 0.10]})
+    assert own["own_neighbors"] and not own["T10"]                             # neighbours picked by hand never make the gate
+
+
+def test_staggered_starts_are_spread_over_the_first_half_of_the_period():
+    L = _Stub()
+    out = gates.staggered(L, lambda p: dict(sig=lambda F: 1.0, ex=Exec("moo", target=0.04, max_days=2)), {})
+    shifts = [kw["start_shift"] for _, _, kw in L.calls]
+    assert len(shifts) == 20 and shifts[0] == 0 and shifts[1] == 40 and max(shifts) == 760 and out["T13"]

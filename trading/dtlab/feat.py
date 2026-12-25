@@ -51,8 +51,18 @@ def _roll(x, w, how, minp=None, dtype=np.float32):
         with np.errstate(invalid="ignore"):
             out = s if how == "sum" else s / np.maximum(n, 1)
         return np.where(n >= max(minp, 1), out, np.nan).astype(dtype)
-    r = pd.DataFrame(np.asarray(x, dtype)).rolling(w, min_periods=minp)
-    return getattr(r, how)().to_numpy(dtype)
+    x = np.asarray(x, dtype)
+    if how in ("median", "max", "min") and x.ndim == 2 and w > 1:
+        # pandas walks a frame column by column, and on a wide panel the per-column overhead is most
+        # of the time. These three statistics depend on the window's content only, so all columns
+        # can go through one call as a single series, each column followed by w-1 empty rows.
+        T, N = x.shape
+        buf = np.full((T + w - 1, N), np.nan, dtype)
+        buf[:T] = x
+        r = pd.Series(buf.T.reshape(-1)).rolling(w, min_periods=minp)
+        return np.ascontiguousarray(getattr(r, how)().to_numpy(dtype).reshape(N, T + w - 1).T[:T])
+    r = pd.DataFrame(x).rolling(w, min_periods=minp)
+    return getattr(r, how)().to_numpy(dtype).reshape(x.shape)
 
 
 def rmean(x, w, minp=None): return _roll(x, w, "mean", minp)
@@ -69,6 +79,15 @@ def xrank(x, mask=None):
     return pd.DataFrame(a).rank(axis=1, pct=True).to_numpy(np.float32)
 
 
+def _frozen(v):
+    """The cache hands the same array to every caller: make it read-only, so that an in-place
+    operation in a signal function raises instead of changing the feature for every later run."""
+    for a in (v if isinstance(v, (tuple, list)) else v.values() if isinstance(v, dict) else (v,)):
+        if isinstance(a, np.ndarray) and a.flags.writeable:
+            a.flags.writeable = False
+    return v
+
+
 class Feat:
     def __init__(self, P: dict):
         self.P = P
@@ -80,7 +99,7 @@ class Feat:
         if key in self._c:
             self._c.move_to_end(key)
             return self._c[key]
-        v = fn()
+        v = _frozen(fn())
         self._c[key] = v
         while len(self._c) > CACHE_MAX:
             self._c.popitem(last=False)
@@ -184,20 +203,20 @@ class Feat:
 
     def ma(self, w):
         """Average close of the last w rows, in the units of day t (compare with F.close)."""
-        return self._get(("ma", w), lambda: self._level("close", w, "mean", max(2, int(w * 0.8))))
+        return self._get(("ma", w), lambda: self._level("close", w, "mean", min(w, max(2, int(w * 0.8)))))
 
     def tvmed(self, w=20):
         """Median traded value (KRW) of the last w rows, halted days skipped."""
-        return self._get(("tvmed", w), lambda: rmed(self.amount, w, max(2, int(w * 0.75))))
+        return self._get(("tvmed", w), lambda: rmed(self.amount, w, min(w, max(2, int(w * 0.75)))))
 
     def tvmean(self, w=20):
-        return self._get(("tvmean", w), lambda: rmean(self.amount, w, max(2, int(w * 0.75))))
+        return self._get(("tvmean", w), lambda: rmean(self.amount, w, min(w, max(2, int(w * 0.75)))))
 
     def vol(self, w=20):
-        return self._get(("vol", w), lambda: rstd(self.r1, w, max(3, int(w * 0.75))))
+        return self._get(("vol", w), lambda: rstd(self.r1, w, min(w, max(3, int(w * 0.75)))))
 
     def atrp(self, w=20):
-        return self._get(("atrp", w), lambda: rmean(self.rng, w, max(2, int(w * 0.75))))
+        return self._get(("atrp", w), lambda: rmean(self.rng, w, min(w, max(2, int(w * 0.75)))))
 
     def rsi(self, w=3):
         """Cutler's RSI (simple sums, no warm-up dependence), 0..100."""
@@ -211,11 +230,11 @@ class Feat:
 
     def hh(self, w):
         """Highest high of the last w rows (today included), in the units of day t."""
-        return self._get(("hh", w), lambda: self._level("high", w, "max", max(2, int(w * 0.75))))
+        return self._get(("hh", w), lambda: self._level("high", w, "max", min(w, max(2, int(w * 0.75)))))
 
     def ll(self, w):
         """Lowest low of the last w rows (today included), in the units of day t."""
-        return self._get(("ll", w), lambda: self._level("low", w, "min", max(2, int(w * 0.75))))
+        return self._get(("ll", w), lambda: self._level("low", w, "min", min(w, max(2, int(w * 0.75)))))
 
     def halt_recent(self, w=20):
         """True when any of the last w rows (today included) was a halted day."""

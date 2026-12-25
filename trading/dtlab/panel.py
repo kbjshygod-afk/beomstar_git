@@ -121,24 +121,27 @@ def build(df: pd.DataFrame) -> dict:
     with np.errstate(divide="ignore", invalid="ignore"):
         r = np.where((prev_close > 0) & present & (ref > 0), ref / prev_close, 1.0)
     step = np.where(np.isfinite(r) & (r > 0) & (np.abs(r - 1) > FACTOR_TOLERANCE), r, 1.0)
-    # previous row's tradable flag, share count and market, per code
+    # previous row's tradable flag and market, and the share count of the last TRADED row, per code.
+    # The file already carries the new share count on the halted rows before a reopening, so the
+    # previous row cannot tell whether the share count changed during the halt.
     prev_trad = np.zeros((T, N), bool)
-    prev_stocks = np.zeros((T, N))
+    traded_stocks = np.zeros((T, N))
     prev_mkt = np.zeros((T, N), np.int8)
     lt, ls, lm = np.zeros(N, bool), np.zeros(N), np.zeros(N, np.int8)
     seen = np.zeros(N, bool)
     for t in range(T):
-        prev_trad[t], prev_stocks[t], prev_mkt[t] = lt, ls, lm
+        prev_trad[t], traded_stocks[t], prev_mkt[t] = lt, ls, lm
         p = present[t]
         lt = np.where(p, tradable[t], lt)
-        ls = np.where(p, raw["stocks"][t], ls)
+        ls = np.where(p & tradable[t], raw["stocks"][t], ls)
         lm = np.where(p, market[t], lm)
         prev_trad[t] |= ~seen                       # a first row is not "after a halt"
         seen |= p
-    # (a) reopened by auction after a halt: the gap is a price move, not a corporate action
+    # (a) reopened by auction after a halt: the gap is a price move, not a corporate action, when the
+    # share count is the one of the last traded row; otherwise the holder's result is unknown
     after_halt = present & tradable & ~prev_trad & (step != 1.0) & (ref == raw["open"])
     with np.errstate(divide="ignore", invalid="ignore"):
-        same_shares = np.abs(np.where(prev_stocks > 0, raw["stocks"] / prev_stocks, 0.0) - 1.0) <= 0.001
+        same_shares = np.abs(np.where(traded_stocks > 0, raw["stocks"] / traded_stocks, 0.0) - 1.0) <= 0.001
     step = np.where(after_halt & same_shares, 1.0, step)
     reopen = after_halt & ~same_shares
     # (b) market transfer: the reference is the previous close rounded to the new market's tick
@@ -201,6 +204,18 @@ def save(panel: dict, path: Path) -> None:
         if k in F32:
             a = a.astype(np.float32)
         np.save(path / f"{k}.npy", a)
+
+
+def fingerprint(path: Path | str) -> str:
+    """SHA-256 of a saved panel: every .npy file's name and bytes, in name order."""
+    import hashlib
+    h = hashlib.sha256()
+    for f in sorted(Path(path).glob("*.npy")):
+        h.update(f.name.encode() + b"\0")
+        with f.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 24), b""):
+                h.update(chunk)
+    return h.hexdigest()
 
 
 def load(path: Path | str, mmap: bool = True) -> dict:

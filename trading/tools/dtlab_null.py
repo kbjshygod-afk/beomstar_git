@@ -6,7 +6,7 @@ import numpy as np
 from dtlab import lab, sim
 from dtlab.sim import Exec
 
-L = lab.Lab(sys.argv[1], log=None, family="null")   # usage: python3 tools/dtlab_null.py PANEL_DIR
+L = lab.Lab(sys.argv[1], family="null", scratch=True)   # usage: python3 tools/dtlab_null.py PANEL_DIR
 F = L.F
 U = F.universe()
 rng = np.random.default_rng(7)
