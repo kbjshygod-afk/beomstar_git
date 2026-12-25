@@ -88,3 +88,14 @@ Each entry gives the date, the lesson, and where it came from. The newest entrie
   of `lt_smoke.js` and after an answer in `lt_coach.js`.
 - **2026-12-25: "all tests pass" is not "it works after you close and reopen it".** Any feature that
   saves something new needs a test that saves it, reloads the page, and reads it back.
+- **2026-12-25: splitting mixed text by script needs a rule for characters without a script.** The
+  tutor's read-aloud glued digits to the previous piece, so "It's 3 o'clock. 3시예요." read the
+  Korean "3" with the English voice. Digits belong to the word they touch. (independent review, #91)
+- **2026-12-25: a bracketed reading is not only "kanji + same kana".** Katakana words, two
+  sentences, a reading on the next line, and a reading together with a meaning in one bracket were
+  all read twice. Test the forms the model actually writes, not only the tidy one.
+- **2026-12-25: every way into a screen must do the clean-up, not only its button.** Speech kept
+  going on the key screen when the key was rejected, because only the 🔑 button stopped it. Put
+  the stop where the screen is drawn.
+- **2026-12-25: a check made "right after the click" is a race.** Hold the fake reply with a gate
+  and assert while it is held; the first version of a voice test failed 3 of 6 runs in parallel.

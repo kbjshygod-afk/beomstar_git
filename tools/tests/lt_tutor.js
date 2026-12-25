@@ -226,7 +226,7 @@ const MOCK = () => {
     ({ ctx, p } = await newPage(false)); await open(p, 'zh', false); await withKey(p); await (await tile(p)).click(); await p.waitForTimeout(200);
     chk(!!(await p.$('#tuMic')) && (await p.innerText('#tuMicLang')).trim() === '中' && await p.$eval('#tuHeard', e => e.hidden), '마이크 단추와 언어 단추가 있고, 듣는 중 표시는 숨어 있음');
     sm = await small(p); chk(!sm.length, '마이크 단추 포함 44px 이상' + (sm.length ? ' → ' + sm.join(',') : ''));
-    chk(await p.evaluate(() => document.documentElement.scrollWidth) <= 390 && /음성 인식으로 보내질 수/.test(await p.innerText('.lg-note')), '가로 넘침 없음 · 음성 인식 안내 문구');
+    chk(await p.evaluate(() => document.documentElement.scrollWidth) <= 390 && /음성 인식으로, 🔊로 읽는 글은/.test(await p.innerText('.lg-note')), '가로 넘침 없음 · 음성 인식 안내 문구');
     await p.fill('#tuIn', '쓰던 글'); await hold(p);
     let st = await last(p);
     chk(st && st.started && st.lang === 'zh-CN' && st.continuous && st.interim, '누르면 듣기 시작(중국어 · 이어 듣기)');
@@ -288,6 +288,124 @@ const MOCK = () => {
     ({ ctx, p } = await newPage(false)); await p.addInitScript(() => { window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined; });
     await open(p, 'en', false); await withKey(p); await (await tile(p)).click(); await p.waitForTimeout(200);
     chk(!(await p.$('#tuMic')) && !(await p.$('#tuMicLang')) && !!(await p.$('#tuIn')) && !/음성 인식/.test(await p.innerText('.lg-note')), '음성 인식이 없는 브라우저: 마이크 단추 없이 글로만'); await ctx.close();
+  }
+
+  console.log('=== 🔊 소리로 답하기: 배우는 말과 한국어를 나눠 각각의 목소리로 읽는다 (음성은 가짜 — 무엇을 어떤 언어로 읽었는지 기록) ===');
+  {
+    const VOICE = () => {   // 끝 신호는 시험이 정한다: 기본 40ms 뒤, __ttsHold면 releaseTts()를 부를 때까지 읽는 중
+      const V = window.__noKo ? [] : [{ name: 'Google 한국어', lang: 'ko-KR', voiceURI: 'ko' }];
+      ['zh-CN', 'en-US', 'ja-JP', 'es-ES', 'fr-FR'].filter(l => l !== window.__noVoice).forEach(l => V.push({ name: 'Test ' + l, lang: l, voiceURI: l }));
+      window.__said = []; window.__cancels = 0; let live = [];
+      const end = u => { if (live.includes(u)) { live = live.filter(x => x !== u); if (u.onend) u.onend({}); } };
+      window.releaseTts = () => { window.__ttsHold = false; live.slice().forEach(end); };
+      window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; this.volume = 1; } };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+        speaking: false, getVoices: () => V, cancel() { window.__cancels++; if (live.length) window.__said.push({ text: '(끊음)', lang: 'cut', voice: '', volume: 1 }); live = []; },
+        speak(u) { window.__said.push({ text: u.text, lang: u.lang || '', voice: u.voice ? u.voice.lang : '', volume: u.volume }); live.push(u); setTimeout(() => { if (u.onstart) u.onstart({}); }, 5); if (!window.__ttsHold && !(window.__koNoEnd && /^ko/.test(u.lang))) setTimeout(() => end(u), 40); } } });
+    };
+    const start = async (code, reply, o) => {
+      o = o || {}; ({ ctx, p } = await newPage(false, null, async (n, g) => g.list ? { status: 200, json: {} } : (typeof reply === 'function' ? reply(n, g) : GOOD(reply))));
+      if (o.noKo) await p.addInitScript(() => { window.__noKo = true; });
+      if (o.noVoice) await p.addInitScript(l => { window.__noVoice = l; }, o.noVoice);
+      await p.addInitScript(VOICE); await open(p, code, false, o.lessons == null ? 6 : o.lessons); await withKey(p);
+      await p.evaluate(() => { store.settings.voiceMode = 'device'; });   // 녹음이 아니라 기기 음성으로 — 무엇을 읽는지 전부 보이게
+      p.wokeNow = await p.evaluate(() => { const n = window.__said.length; document.querySelector('[data-play="tutor"]').click(); return window.__said.length - n; }); await p.waitForTimeout(200);   // 누른 그 순간(같은 이벤트 안)에 무엇을 읽었는지
+    };
+    const said = p => p.evaluate(() => window.__said.filter(x => x.volume !== 0 && x.lang !== 'cut').map(x => (x.lang || '?').slice(0, 2) + ':' + x.text));
+    const ask = async (p, t) => { await p.fill('#tuIn', t); await p.click('#tuSend'); await p.waitForFunction(() => !TUTOR.busy, null, { timeout: 5000 }); };
+    const quiet = p => until(p, () => !tutorSaying(), null, 6000);
+
+    let holdZ = null, gateZ = null; const holdReply = () => { holdZ = new Promise(r => { gateZ = r; }); }, letReply = () => { gateZ(); holdZ = null; };   // 답을 붙잡아 두어 '기다리는 동안'을 시험이 정한다
+    await start('zh', async () => { if (holdZ) await holdZ; return GOOD('你好！(nǐ hǎo) 안녕하세요! 👋\n**你今天好吗？** (Nǐ jīntiān hǎo ma?)'); });
+    chk(p.wokeNow === 1 && await p.evaluate(() => window.__said.length === 1 && window.__said[0].volume === 0), '타일을 누를 때 소리 없이 한 번 깨움(아이폰: 나중에 저절로 읽을 수 있게)');
+    chk(await p.getAttribute('#tuVoice', 'aria-pressed') === 'true' && (await p.innerText('#tuVoice')).trim() === '🔊', '처음에는 소리로 읽기가 켜져 있음');
+    sm = await small(p); chk(!sm.length && await p.evaluate(() => document.documentElement.scrollWidth) <= 390, '단추 44px 이상 · 가로 넘침 없음' + (sm.length ? ' → ' + sm.join(',') : ''));
+    await ask(p, '안녕'); await quiet(p);
+    chk((await said(p)).join(' | ') === 'zh:你好！ | ko:안녕하세요! | zh:你今天好吗？', '답이 오면 저절로 읽음: 중국어는 중국어 목소리, 한국어는 한국어 목소리 · 병음·그림 글자·별표는 읽지 않음 → ' + (await said(p)).join(' | '));
+    chk(await p.evaluate(() => window.__said.slice(1).every(x => x.voice === x.lang)), '조각마다 그 언어의 목소리를 씀');
+    chk(await p.evaluate(() => { const d = document.querySelector('details.tu-note'); return !!d && !d.open && /Google\(Gemini\)로 바로/.test(d.textContent) && d.querySelector('summary').getBoundingClientRect().height >= 44; }), '대화가 시작되면 안내문을 한 줄로 접음(누르면 전체가 보임)');
+    chk(!(await p.$('.tu-say.playing')) && (await p.$$('[data-tu-say]')).length === 1, '다 읽으면 "읽는 중" 표시가 꺼짐 · 내 말풍선에는 듣기 단추 없음');
+
+    console.log('=== 🔊 다시 듣기 · 멈추기 · 말하거나 보내거나 떠나면 멈춤 ===');
+    await p.evaluate(() => { window.__said = []; window.__ttsHold = true; });
+    await p.click('[data-tu-say]'); await p.waitForTimeout(120);
+    chk((await said(p)).join() === 'zh:你好！' && !!(await p.$('.tu-say.playing')), '듣기 단추: 다시 읽음(읽는 중 표시)');
+    sm = await small(p); chk(!sm.length, '듣기 단추 44px 이상');
+    await p.click('[data-tu-say]'); await p.waitForTimeout(100);
+    chk(!(await p.$('.tu-say.playing')) && (await said(p)).length === 1, '읽는 중에 누르면 멈춤(다음 조각을 읽지 않음)');
+    await p.evaluate(() => { window.releaseTts(); window.__ttsHold = true; }); await p.waitForTimeout(700); chk((await said(p)).length === 1, '멈춘 뒤 늦은 끝 신호가 와도 이어 읽지 않음');
+    await p.click('[data-tu-say]'); await p.waitForTimeout(100);
+    { const b = await p.$('#tuMic'), box = await b.boundingBox(); await p.mouse.move(box.x + 20, box.y + 20); await p.mouse.down(); await p.waitForTimeout(100);
+      chk(await p.evaluate(() => !tutorSaying() && !document.querySelector('.tu-say.playing') && TUTOR_MIC.held), '🎤를 누르면 읽기를 멈추고 듣기 시작(AI 목소리가 마이크에 들어가지 않게)');
+      await p.waitForTimeout(400); await p.evaluate(() => tutorMicAbort()); await p.mouse.up(); }
+    await p.evaluate(() => { window.__said = []; }); await p.click('[data-tu-say]'); await p.waitForTimeout(100);
+    holdReply(); await p.fill('#tuIn', '再见'); await p.click('#tuSend'); await p.waitForTimeout(100);
+    chk(await p.evaluate(() => TUTOR.busy && !tutorSaying() && !document.querySelector('.tu-say.playing')) && (await said(p)).length === 1, '새 말을 보내면 앞의 답 읽기를 멈춤');
+    letReply();
+    await p.waitForFunction(() => !TUTOR.busy, null, { timeout: 5000 }); await p.waitForTimeout(150);
+    chk(await p.evaluate(() => tutorSaying(S.tutor.msgs[3])) && (await p.$$('.tu-say.playing')).length === 1, '새 답만 읽는 중 표시');
+    await p.evaluate(() => { window.releaseTts(); window.__ttsHold = true; }); await p.waitForTimeout(400);
+    chk((await said(p)).length === 3 && await p.evaluate(() => document.querySelector('[data-tu-say="3"]').classList.contains('playing')), '두 번째 조각을 읽는 동안에도 읽는 중 표시가 남음');
+    await p.click('#tuKeyBtn'); await p.waitForTimeout(100); chk(await p.evaluate(() => !tutorSaying()) && !!(await p.$('#tuKey')), '🔑 키 화면으로 가면 멈춤(거기엔 멈춤 단추가 없으므로)'); await p.click('#tuKeyDone'); await p.waitForTimeout(100);
+    await p.click('[data-tu-say="3"]'); await p.waitForTimeout(100);
+    await p.evaluate(() => { document.querySelector('details.tu-note').open = true; document.getElementById('tuVoice').focus(); }); await p.waitForTimeout(50); await p.keyboard.press('Enter'); await p.waitForTimeout(100);
+    chk(await p.evaluate(() => !tutorSaying() && document.activeElement && document.activeElement.id === 'tuVoice' && document.querySelector('details.tu-note').open && document.getElementById('tuVoice').getAttribute('aria-pressed') === 'false'), '읽는 중에 🔊를 끄면 멈추고, 초점과 펼친 안내는 그대로');
+    await p.keyboard.press('Enter'); await p.waitForTimeout(50); chk(await p.evaluate(() => tutorSayOn() && document.getElementById('tuVoice').textContent === '🔊'), '다시 누르면 켜짐');
+    // 답을 기다리는 동안: 키 화면으로 갔거나 화면을 껐으면(다른 앱) 읽지 않는다
+    let n8 = (await said(p)).length; holdReply(); await p.fill('#tuIn', '一'); await p.click('#tuSend'); await p.waitForTimeout(80); await p.click('#tuKeyBtn'); letReply(); await p.waitForFunction(() => !TUTOR.busy, null, { timeout: 5000 }); await p.waitForTimeout(150);
+    chk((await said(p)).length === n8, '기다리는 동안 키 화면으로 갔으면 답을 읽지 않음'); await p.click('#tuKeyDone'); await p.waitForTimeout(100);
+    chk(await p.evaluate(() => document.querySelector('details.tu-note').open), '새 답이 와도 펼친 안내는 그대로');
+    holdReply(); await p.fill('#tuIn', '二'); await p.click('#tuSend'); await p.waitForTimeout(80); await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); }); letReply(); await p.waitForFunction(() => !TUTOR.busy, null, { timeout: 5000 }); await p.waitForTimeout(150);
+    chk((await said(p)).length === n8, '화면을 끄거나 다른 앱을 보는 동안 온 답은 읽지 않음'); await p.evaluate(() => { delete document.hidden; });
+    await p.click('[data-tu-say="3"]'); await p.waitForTimeout(100);
+    await p.evaluate(() => go('play')); await p.waitForTimeout(100); const n9 = (await said(p)).length; await p.evaluate(() => window.releaseTts()); await p.waitForTimeout(600);
+    chk((await said(p)).length === n9 && !(await p.evaluate(() => tutorSaying())), '다른 화면으로 가면 멈춤'); await ctx.close();
+
+    console.log('=== 🔇 끄기 · 새로고침 뒤에도 유지 · 답이 오기 전에 떠나면 읽지 않음 · 실패하면 읽지 않음 ===');
+    let gate2, hold2 = null; const reply2 = async () => { if (hold2) await hold2; return GOOD("Hi! It's nice to meet you. (만나서 반가워요)"); };
+    await start('en', reply2); await p.click('#tuVoice'); await p.waitForTimeout(100);
+    chk(await p.getAttribute('#tuVoice', 'aria-pressed') === 'false' && (await p.innerText('#tuVoice')).trim() === '🔇', '누르면 꺼짐');
+    await ask(p, 'hello'); await p.waitForTimeout(250); chk((await said(p)).length === 0, '꺼 두면 저절로 읽지 않음');
+    await p.click('[data-tu-say]'); await quiet(p); chk((await said(p)).join(' | ') === "en:Hi! It's nice to meet you. | ko:만나서 반가워요", '꺼 두어도 듣기 단추로는 읽음 → ' + (await said(p)).join(' | '));
+    await p.reload(); await until(p, () => typeof CUR !== 'undefined' && CUR && DATA && S.view === 'home', null, 20000);
+    chk(await p.evaluate(() => store.settings.tutorVoice === false && !tutorSayOn()), '새로고침해도 앱이 열리고 끈 상태가 그대로');
+    await p.evaluate(() => { store.settings.voiceMode = 'device'; closeModal(true); go('play'); }); await p.waitForTimeout(200); await (await tile(p)).click(); await p.waitForTimeout(150); await p.click('#tuVoice');
+    hold2 = new Promise(r => { gate2 = r; }); await p.evaluate(() => { window.__said = []; });
+    await p.fill('#tuIn', 'hi'); await p.click('#tuSend'); await p.waitForTimeout(100); await p.evaluate(() => go('play')); gate2(); hold2 = null;
+    await p.waitForFunction(() => !TUTOR.busy, null, { timeout: 5000 }); await p.waitForTimeout(250);
+    chk((await said(p)).length === 0, '답을 기다리다 다른 화면으로 가면 거기서 갑자기 읽지 않음'); await ctx.close();
+    let fail3 = false; await start('en', () => fail3 ? { status: 503, json: { error: { code: 503 } } } : GOOD('Hello!')); await ask(p, 'hi'); await quiet(p); fail3 = true; const n7 = (await said(p)).length; await ask(p, 'again'); await p.waitForTimeout(250);
+    chk(n7 === 1 && (await said(p)).length === 1, '답을 못 받으면 읽지 않음(앞의 답을 다시 읽지도 않음)');
+    fail3 = false; await p.evaluate(() => { window.__ttsHold = true; }); await p.click('[data-tu-say]'); await p.waitForTimeout(80); await p.evaluate(() => { S.tutor.keyEdit = true; renderTutor(); }); await p.waitForTimeout(80);
+    chk(await p.evaluate(() => !tutorSaying()), '키가 거절돼 키 화면으로 넘어가도 읽던 것을 멈춤'); await ctx.close();
+
+    console.log('=== 🔊 한국어 목소리가 없는 기기 · 언어별 조각 나누기 · 녹음한 원어민 음성 ===');
+    await start('es', '¡Hola! ¿Cómo estás? (안녕! 어떻게 지내?)\n"Me llamo Ana"는 \'제 이름은 아나예요\'라는 뜻이에요.', { noKo: true }); await ask(p, 'hola'); await quiet(p);
+    chk((await said(p)).join(' | ') === 'es:¡Hola! ¿Cómo estás? | es:Me llamo Ana', '한국어 목소리가 없으면 배우는 말만 읽고 멈추지 않음 → ' + (await said(p)).join(' | '));
+    const n6 = (await said(p)).length; await p.evaluate(() => { S.tutor.msgs.push({ role: 'user', text: 'x' }, { role: 'assistant', text: '아주 좋아요!' }); renderTutor(); }); await p.click('[data-tu-say="3"]'); await p.waitForTimeout(150);
+    chk((await said(p)).length === n6 && /한국어 음성이 없어서/.test(await toast(p)), '한국어뿐인 답인데 한국어 목소리가 없으면: 아무 일도 없는 대신 이유를 알려 줌');
+    const cut = await p.evaluate(() => { const j = (t, c) => tutorSayParts(t, c).map(x => (x.ko ? 'ko:' : c + ':') + x.text).join(' | ');
+      return { ja1: j('今日(きょう)は元気(げんき)ですか？\nお名前は何ですか？(おなまえはなんですか？) 이름이 뭐예요?', 'ja'), ja2: j('ありがとう(고마워요)는 친구에게 써요. Arigatou gozaimasu', 'ja'), zh: j('1. 你叫什么名字？ Nǐ jiào shénme míngzi?\n2) 我用wifi学习。', 'zh'), num: [j("It's 3 o'clock. 3시예요.", 'en'), j('맞아요! 3点了。', 'zh'), j('지금은 3時です。', 'ja'), j('고친 문장: 2 coffees, please.', 'en'), j("It's $5.50. 5달러예요.", 'en'), j('Tengo 25 años. 25살이에요.', 'es')],
+        ja3: ['トイレはどこですか？(といれはどこですか？)', '私は学生です。よろしくね。(わたしはがくせいです。よろしくね。)', '今日はいい天気ですね。\n(きょうはいいてんきですね。)', 'お名前は何ですか？(おなまえはなんですか？ / 이름이 뭐예요?)', '私は学生です。さようなら(じゃあね)', 'iPhoneを買いました。'].map(t => j(t, 'ja')), comma: tutorSayParts('설명이 길어지면, 쉼표로만 이어지는 문장도 있는데, 이런 문장은 숨을 쉴 곳이 없어서, 기기에 따라서는 도중에 소리가 끊길 수 있고, 그러면 학습자가 답답하니까, 쉼표에서 나눠 읽어요', 'en').map(x => x.text.length), zl: tutorSayParts('我每天早上七点起床，然后刷牙洗脸，吃早饭，八点出门去公司上班，晚上六点下班回家，吃完晚饭以后看电视或者看书。', 'zh').map(x => x.text.length),
+        fr: j("J’ai 20 ans = 저는 스무 살이에요.\nl'eau는 '물'이에요.", 'fr'), en: j("(1) 자연스럽게: I'm going home.\nhttps://example.com/a 참고", 'en'), none: tutorSayParts('😊👍 (…)', 'en').length, long: tutorSayParts('This is a sentence. '.repeat(30), 'en').map(x => x.text.length) }; });
+    chk(cut.ja1 === 'ja:今日は元気ですか？ | ja:お名前は何ですか？ | ko:이름이 뭐예요?', '일본어: 괄호 안 읽는 법은 두 번 읽지 않음 → ' + cut.ja1);
+    chk(cut.ja2 === 'ja:ありがとう | ko:고마워요, 는 친구에게 써요.', '일본어: 뜻풀이는 한국어로, 로마자 읽기는 뺌 → ' + cut.ja2);
+    chk(cut.zh === 'zh:你叫什么名字？ | zh:我用wifi学习。', '중국어: 괄호 밖 병음·줄 번호는 빼고, 문장 속 wifi는 읽음 → ' + cut.zh);
+    chk(cut.fr === "fr:J’ai 20 ans | ko:저는 스무 살이에요. | fr:l'eau | ko:는 물이에요.", "프랑스어: 아포스트로피가 든 말을 쪼개지 않음 → " + cut.fr);
+    chk(cut.en === "ko:자연스럽게 | en:I'm going home. | ko:참고", '영어: 번호·주소는 읽지 않음 → ' + cut.en);
+    chk(cut.num.join(' / ') === "en:It's 3 o'clock. | ko:3시예요. / ko:맞아요! | zh:3点了。 / ko:지금은 | ja:3時です。 / ko:고친 문장 | en:2 coffees, please. / en:It's $5.50. | ko:5달러예요. / es:Tengo 25 años. | ko:25살이에요.", '숫자는 붙어 있는 말의 언어로 읽음 → ' + cut.num.join(' / '));
+    chk(cut.ja3.join(' / ') === 'ja:トイレはどこですか？ / ja:私は学生です。よろしくね。 / ja:今日はいい天気ですね。 / ja:お名前は何ですか？ | ko:이름이 뭐예요? / ja:私は学生です。さようなら, じゃあね / ja:iPhoneを買いました。', '일본어: 가타카나·두 문장·다음 줄·뜻과 함께 적은 읽는 법은 빼고, 다른 말은 남김 → ' + cut.ja3.join(' / '));
+    chk(cut.comma.length >= 2 && cut.comma.every(n => n <= 80) && cut.zl.length >= 2 && cut.zl.every(n => n <= 45), '마침표가 없는 긴 글은 쉼표에서 나눔(' + cut.comma.join(',') + ' · ' + cut.zl.join(',') + '자)');
+    chk(cut.none === 0 && cut.long.length >= 4 && cut.long.every(n => n <= 160), '읽을 말이 없으면 0조각 · 긴 글은 문장 끝에서 나눔(' + cut.long.join(',') + '자)');
+    await ctx.close();
+    await start('en', '안녕하세요!\nHello!', { noVoice: 'en-US' }); await ask(p, 'hi'); await p.waitForTimeout(100);
+    chk(/이 기기에 영어 음성이 없어요/.test(await toast(p)), '배우는 말의 목소리가 없는 기기: 한 번 알려 줌'); await ctx.close();
+    await start('en', '안녕하세요!\nHello!'); await p.evaluate(() => { window.__koNoEnd = true; }); await ask(p, 'hi'); await p.waitForTimeout(300);
+    chk((await said(p)).join() === 'ko:안녕하세요!' && await until(p, () => window.__said.some(x => x.text === 'Hello!'), null, 7000), '한국어 음성이 끝 신호를 주지 않아도 다음 조각으로 넘어감');
+    chk(await p.evaluate(() => { const a = window.__said.map(x => x.text); return a.indexOf('(끊음)') > a.indexOf('안녕하세요!') && a.indexOf('(끊음)') < a.indexOf('Hello!'); }), '넘어갈 때는 읽던 것을 끊어 소리가 겹치지 않음'); await ctx.close();
+    await start('zh', '你好！\n안녕하세요!'); await p.evaluate(() => { store.settings.voiceMode = 'natural'; }); await until(p, () => clipsReady(), null, 6000);
+    const rec = await p.evaluate(() => { const l = ALL.flatMap(x => x.words || []).map(nativeText).find(t => clipFor(t)); window.__clips = []; const o = window.playClip; window.playClip = (k, r, end) => { window.__clips.push(k.url); setTimeout(end, 20); }; S.tutor.msgs = [{ role: 'user', text: 'a' }, { role: 'assistant', text: l + '\n안녕하세요!' }]; renderTutor(); window.__said = []; tutorSay(S.tutor.msgs[1]); return l; });
+    await quiet(p); chk(await p.evaluate(() => window.__clips.length === 1 && /audio\/zh\//.test(window.__clips[0])) && (await said(p)).join() === 'ko:안녕하세요!', '레슨에 있는 말("' + rec + '")은 녹음한 원어민 음성으로, 한국어는 기기 음성으로'); await ctx.close();
   }
 
   console.log('=== 내 키 방식 실패 처리: 한도(429)·서버 오류·빈 답·연결 끊김 → 토스트, 글은 입력칸으로 · 키 오류면 키 화면으로 ===');
@@ -357,7 +475,7 @@ const MOCK = () => {
   console.log('=== 이어 말하기: 기록이 함께 가고, AI를 바꾸면 engine이 바뀐다 ===');
   await p.click('[data-tu-engine="openai"]'); await p.waitForTimeout(100);
   chk(await p.getAttribute('[data-tu-engine="openai"]', 'aria-pressed') === 'true', 'ChatGPT 선택됨');
-  chk(/OpenAI/.test(await p.innerText('.lg-note')), '안내문이 고른 AI 이름으로 바뀜');
+  chk(/OpenAI/.test(await p.textContent('.lg-note')), '안내문이 고른 AI 이름으로 바뀜');
   await p.fill('#tuIn', '你好吗？'); await p.press('#tuIn', 'Enter'); await p.waitForFunction(() => !TUTOR.busy && document.querySelectorAll('.tu-row.ai .tu-bub:not(.typing)').length >= 2, null, { timeout: 5000 });
   const r2 = p.reqs[1];
   chk(r2.body.engine === 'openai', '두 번째 요청 engine=openai');
