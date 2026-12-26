@@ -26,7 +26,8 @@ What was done, in order:
 4. Two candidates nominated by the pre-registered ranking: `sealed/nominations.json`, `sealed/specs/`.
 5. One validation run each: `sealed/sealed-runs.log`, `sealed/reports/VALID_*.json`. Both fail.
 6. The hold-out period (2024-07 onward) was **not opened**, as the pre-registration requires when no
-   candidate passes validation. It stays unseen for a future study with a new pre-registration.
+   candidate passes validation. Section 6.8 of the pre-registration also ends research on this data, so the
+   period is not available to a new study either (corrected 2026-12-26; the first version said it was).
 
 Limits of this result: daily bars only (no intraday rule could be tested); the gates can detect an edge of
 about +1% a trade, so "nothing passes" means no large edge was found, not that no edge exists. Anything
