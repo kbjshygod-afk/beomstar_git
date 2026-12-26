@@ -1,0 +1,33 @@
+# Daily ETF prices to 2024-06-28 for docs/redesign-2026-12/methods (M4-3, M5). Research only: artifact, no branch.
+name: etf-prices
+on:
+  push:
+    branches: [claude/github-top-10-skills-k1u8yp]
+    paths: ['.github/workflows/etf-prices.yml', 'trading/tools/m45_etf.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install yfinance
+      - run: |
+          mkdir out && python - <<'PY'
+          import time, yfinance as yf
+          for t in "069500.KS 229200.KS 132030.KS 148070.KS 261240.KS SPY EFA TLT GLD DBC".split():
+              d = yf.Ticker(t).history(start="2000-01-01", end="2024-06-29", auto_adjust=False)
+              d.index = d.index.strftime("%Y-%m-%d"); assert len(d) > 1000, t
+              d[["Open", "High", "Low", "Close", "Adj Close", "Volume"]].to_csv(f"out/{t}.csv"); time.sleep(1)
+          PY
+      - run: python trading/tools/m45_etf.py out result.json && echo RESULT_JSON && python -c "import json;print(json.dumps(json.load(open('result.json')),ensure_ascii=False))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etf-prices
+          path: out/
+          retention-days: 90
