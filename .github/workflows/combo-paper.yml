@@ -1,0 +1,66 @@
+# Forward paper trading of the KOSDAQ oversold candidate (docs/redesign-2026-12/combo/PAPER.md).
+# Separate from swing-paper: its own branch (combo-paper), no shared code path, cache or queue.
+# The exchange publishes a day's file the next morning, so a run started before that waits for it
+# and commits the signal file before the 09:00 KST open. Prices are never written to the branch.
+name: combo-paper
+
+on:
+  schedule:                       # active once this file is on the default branch; early on purpose, runs wait
+    - cron: '7 20 * * 1-5'
+    - cron: '37 22 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [claude/github-top-10-skills-k1u8yp]
+    paths: ['.github/workflows/combo-paper.yml', 'trading/tools/combo_paper.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: combo-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: trading/requirements.txt
+      - run: pip install -r trading/requirements.txt pyarrow
+      - uses: actions/cache@v4
+        with:
+          path: trading/krx_days
+          key: combo-krx-days-${{ github.run_id }}
+          restore-keys: combo-krx-days-
+      - name: Fill the day cache
+        working-directory: trading
+        run: |
+          [ -n "$KRX_API_KEY" ] || { echo "::error::KRX_API_KEY secret is not set"; exit 2; }
+          python tools/krx_history.py --start 2025-10-01 --end "$(TZ=Asia/Seoul date -d yesterday +%F)" --out /tmp/warm --cache krx_days
+      - name: Wait for the last session's file
+        if: github.event_name != 'push'
+        working-directory: trading
+        run: python tools/combo_paper.py --wait-krx
+      - name: Run
+        working-directory: trading
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tools/krx_history.py --start 2025-10-01 --end "$(TZ=Asia/Seoul date -d yesterday +%F)" --out krx_daily --cache krx_days
+          git config --global user.name "combo-paper[bot]"
+          git config --global user.email "combo-paper@users.noreply.github.com"
+          git init -q ../ledger && cd ../ledger
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          if git fetch -q origin combo-paper; then git checkout -q -b combo-paper FETCH_HEAD; else git checkout -q --orphan combo-paper; fi
+          (cd ../trading && python tools/combo_paper.py --marcap-dir krx_daily --ledger ../ledger)
+          git add -A
+          git diff --cached --quiet || git commit -qm "combo-paper $(python -c "import json; print(json.load(open('latest.json'))['as_of'])")"
+          git push -q origin combo-paper
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
