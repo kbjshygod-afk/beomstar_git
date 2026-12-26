@@ -1,5 +1,5 @@
 """Indicator combinations of docs/redesign-2026-12/combo/PLAN.md.
-    python tools/combo_lab.py KR_PANEL OUT.json"""
+    python tools/combo_lab.py DATA_ROOT OUT.json"""
 import itertools
 import json
 import sys
@@ -26,7 +26,7 @@ def load(m):
         return days.to_numpy(), list(c.columns), o, h, l, c, v, U, np.full(len(days), .002)
     import hold_lab as hl
     from dtlab import panel
-    P = panel.load(sys.argv[1]); D = hl.Data(P); adj = np.asarray(P["adjf"], float)
+    P = panel.load(Path(sys.argv[1]) / "redesign3/sealed/valid"); D = hl.Data(P); adj = np.asarray(P["adjf"], float)
     U = D.U & (np.asarray(P["market"]) == {"KOSPI": 1, "KOSDAQ": 2}[m]); keep = U.any(0)
     f = lambda k: pd.DataFrame(np.where(D.trd, np.asarray(P[k], float) * adj, np.nan)[:, keep])
     v = pd.DataFrame(np.where(D.trd, np.asarray(P["volume"], float) / adj, np.nan)[:, keep])
