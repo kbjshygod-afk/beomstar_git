@@ -1,0 +1,60 @@
+{
+ "nominated": [
+  {
+   "name": "A2_crowd15",
+   "family": "A",
+   "hash": "eef97f7b7471ed67",
+   "engine": "b22a4c5160757fe6",
+   "panel": "7fedcfdf24b44dda6f558ebe7d7a800d83ce2d7cdee7048350419537d6b9a1e5",
+   "time": "2026-12-25T18:17:04Z",
+   "params": {
+    "drop": -0.06,
+    "crowd": 15,
+    "off": -0.02,
+    "target": 0.04,
+    "max_days": 3,
+    "slots": 20
+   },
+   "train_mean_pct": 1.1801420027998397,
+   "train_lcb_cagr_c2": 0.03243213993457518,
+   "lookahead": {
+    "ok": true,
+    "cuts": 1586,
+    "signal_days_cut": 370,
+    "quiet_days_cut": 1216,
+    "signals_compared": 44260,
+    "shuffled": true,
+    "every_day": true,
+    "long_history_cuts": 0
+   }
+  },
+  {
+   "name": "A2_crowd12",
+   "family": "A",
+   "hash": "89c97a24e4632d79",
+   "engine": "b22a4c5160757fe6",
+   "panel": "7fedcfdf24b44dda6f558ebe7d7a800d83ce2d7cdee7048350419537d6b9a1e5",
+   "time": "2026-12-25T18:22:15Z",
+   "params": {
+    "drop": -0.06,
+    "crowd": 12,
+    "off": -0.02,
+    "target": 0.04,
+    "max_days": 3,
+    "slots": 20
+   },
+   "train_mean_pct": 1.037420416863636,
+   "train_lcb_cagr_c2": 0.025756815548616786,
+   "lookahead": {
+    "ok": true,
+    "cuts": 1586,
+    "signal_days_cut": 492,
+    "quiet_days_cut": 1094,
+    "signals_compared": 48937,
+    "shuffled": true,
+    "every_day": true,
+    "long_history_cuts": 0
+   }
+  }
+ ]
+}

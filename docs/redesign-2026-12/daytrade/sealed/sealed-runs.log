@@ -1,0 +1,4 @@
+{"time": "2026-12-25T18:23:04Z", "period": "VALID", "name": "A2_crowd15", "hash": "eef97f7b7471ed67", "engine": "b22a4c5160757fe6", "panel": "1f8a18cb3ffad3492799c5857d7445a0dff1afed9962128d279f0eae36e92a15", "status": "started"}
+{"time": "2026-12-25T18:23:26Z", "period": "VALID", "name": "A2_crowd15", "hash": "eef97f7b7471ed67", "engine": "b22a4c5160757fe6", "status": "done", "verdict": "fail", "index": true, "lcb_cagr_c2": -0.13425999741702951}
+{"time": "2026-12-25T18:23:27Z", "period": "VALID", "name": "A2_crowd12", "hash": "89c97a24e4632d79", "engine": "b22a4c5160757fe6", "panel": "1f8a18cb3ffad3492799c5857d7445a0dff1afed9962128d279f0eae36e92a15", "status": "started"}
+{"time": "2026-12-25T18:23:52Z", "period": "VALID", "name": "A2_crowd12", "hash": "89c97a24e4632d79", "engine": "b22a4c5160757fe6", "status": "done", "verdict": "fail", "index": true, "lcb_cagr_c2": -0.1693391375340631}

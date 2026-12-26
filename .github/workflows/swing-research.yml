@@ -1,0 +1,128 @@
+# Research runs on the point-in-time data (former members included, delisted Korean names rebuilt
+# from KRX's daily all-stock file, krx-history.yml). Research only: nothing here reads or writes the paper ledger,
+# the rules or the signals. The Claude session cannot reach the data sources itself (its network
+# allows GitHub only), and its container is replaced from time to time, so the data is built here
+# on every run (cached by snapshot commit) and the results come back as a run artifact.
+#
+# Start a run by pushing a change to trading/research_queue.txt on the work branch (first line: the
+# command, second line: the markets to rebuild), or with workflow_dispatch once this file is on the
+# default branch. DATA and OUT in the command are replaced by the data and artifact directories:
+#   tools/redesign_study.py --data DATA --out OUT
+name: swing-research
+
+on:
+  push:
+    branches: [claude/github-top-10-skills-k1u8yp]
+    paths: ['trading/research_queue.txt']
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: 'Command run in trading/: tools/<name>.py [args]; DATA and OUT are substituted'
+        required: true
+      markets:
+        description: 'Markets whose delisted members are rebuilt (space separated)'
+        default: 'KOSDAQ KOSPI'
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: swing-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: trading/requirements.txt
+      - run: pip install -r trading/requirements.txt pyarrow
+      - name: Read the request
+        id: req
+        env:
+          IN_CMD: ${{ github.event.inputs.cmd }}
+          IN_MARKETS: ${{ github.event.inputs.markets }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            CMD=$(sed -n 1p trading/research_queue.txt); MARKETS=$(sed -n 2p trading/research_queue.txt)
+          else
+            CMD="$IN_CMD"; MARKETS="$IN_MARKETS"
+          fi
+          MARKETS="${MARKETS:-KOSDAQ KOSPI}"
+          {
+            echo "cmd<<EOF_CMD"; echo "$CMD"; echo "EOF_CMD"
+            echo "markets=$MARKETS"
+          } >> "$GITHUB_OUTPUT"
+      - name: Check the command
+        env:
+          CMD: ${{ steps.req.outputs.cmd }}
+          MARKETS: ${{ steps.req.outputs.markets }}
+        run: |
+          # Only a repository tool with plain arguments: no shell syntax reaches the run step.
+          echo "$CMD" | grep -Eq '^tools/[a-z0-9_]+\.py( [-A-Za-z0-9_.,=/:]+)*$' || { echo "::error::cmd not allowed: $CMD"; exit 2; }
+          echo "$MARKETS" | grep -Eq '^(KOSDAQ|KOSPI)( (KOSDAQ|KOSPI))*$' || { echo "::error::markets not allowed: $MARKETS"; exit 2; }
+      - name: Snapshot (swing-data branch)
+        id: snap
+        run: |
+          git fetch --no-tags --depth=1 origin swing-data
+          echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          mkdir -p snap && git --work-tree=snap checkout FETCH_HEAD -- . && git reset -q
+          ls -la snap
+      - name: KRX daily all-stock files (artifact of the latest successful krx-history run)
+        id: krxrun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(gh api "repos/${{ github.repository }}/actions/workflows/krx-history.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -z "$RID" ]; then echo "::error::no successful krx-history run yet"; exit 2; fi
+          echo "id=$RID" >> "$GITHUB_OUTPUT"
+      - name: Built data cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: trading/research_data
+          key: research-data-${{ steps.snap.outputs.sha }}-${{ steps.krxrun.outputs.id }}-${{ hashFiles('trading/tools/krx_delisted_bars.py') }}-${{ steps.req.outputs.markets }}
+      - uses: actions/download-artifact@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          name: krx-daily
+          path: trading/marcap
+          run-id: ${{ steps.krxrun.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Build point-in-time data (KRX daily files -> delisted Korean members)
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: trading
+        env:
+          MARKETS: ${{ steps.req.outputs.markets }}
+        run: |
+          mkdir -p research_data
+          ls marcap
+          for m in $MARKETS; do
+            python tools/krx_delisted_bars.py --data ../snap --market $m --marcap-dir marcap --out research_data --check 30
+          done
+          # Markets without delisted rebuilding are copied as they are (US membership, crypto).
+          for f in ../snap/*; do b=$(basename "$f"); [ -e "research_data/$b" ] || cp "$f" research_data/; done
+          ls -la research_data
+      - name: Run
+        working-directory: trading
+        env:
+          CMD: ${{ steps.req.outputs.cmd }}
+        run: |
+          mkdir -p research_out
+          read -ra ARGS <<< "${CMD//DATA/research_data}"
+          ARGS=("${ARGS[@]//OUT/research_out}")
+          set -o pipefail
+          python "${ARGS[@]}" 2>&1 | tee research_out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-${{ github.run_id }}
+          path: trading/research_out/
+          retention-days: 90

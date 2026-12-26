@@ -3,10 +3,29 @@
 # (2026-09-28: the Monday KRX run never started; the 2-hourly schedule merged on 09-29 had
 # not fired once 9 hours later), while dispatched runs start within seconds.
 #
-# One keeper job runs for 5 h 45 min: it dispatches swing-paper at 0 h, 2 h and 4 h, then
-# dispatches the next keeper before the 6-hour job limit. A workflow_dispatch made with
-# GITHUB_TOKEN may start a new run (other GITHUB_TOKEN events may not). The schedule below
-# restarts the chain if it ever breaks, whenever GitHub gets around to firing it.
+# One keeper job runs for 5 h 45 min and dispatches swing-paper at 0 h, 2 h and 4 h. A
+# workflow_dispatch made with GITHUB_TOKEN may start a new run (other GITHUB_TOKEN events may not).
+#
+# Hand-over: the keeper queues its successor as soon as it starts, not at its end. The successor
+# waits in the concurrency group below and starts the moment this run ends, however it ends: on
+# 2026-12-07 a keeper lost its runner after 3 h 43 min, before the hand-over at its end, and nothing
+# ran for 5 h 20 min (the 08:50 kis-ws slot was missed; the 6-hourly schedule below, the only
+# revival, arrives 15-19 hours late). At its end the keeper only checks that a successor is still
+# queued. The price: cancelling the running keeper no longer stops the chain. To stop it, cancel
+# the queued keeper first and then the running one (or disable the workflow).
+#
+# The keeper also keeps the two daily kis-ws slots (stop-proximity alerts) running: on KRX weekdays
+# slot=am from 08:50 to 12:00 KST and slot=pm from 12:05 to 15:35 KST. It wakes every 30 seconds, so
+# a start is at most 30 seconds late. While a slot lasts (until 5 minutes before its end) it looks
+# every 2 minutes, and dispatches kis-ws.yml for the slot unless
+#   * the slot's "done" marker of today exists (the cache entry kis-ws saves after a full listen), or
+#   * a run titled "kis-ws slot <slot>" is queued or running (another keeper before a hand-over,
+#     the Claude session's backup, GitHub's own schedule).
+# So a slot whose run failed or lost its runner is started again for the time that is left
+# (2026-12-01: a run that ended early left 2 h 54 min unwatched), and a keeper that starts in the
+# middle of a slot takes it over. After a dispatch it waits 5 minutes before the next look, and it
+# dispatches a slot at most 6 times a day, so a run that fails at once cannot be restarted forever.
+# An extra dispatch is harmless: kis-ws serializes the daily runs and stops on the marker.
 name: swing-paper-keeper
 
 on:
@@ -21,10 +40,10 @@ permissions:
   actions: write
   contents: read
 
-# One keeper at a time: a new one waits for the running one (only the newest waits), and
-# the hand-over is skipped when a run is cancelled, so keepers cannot restart each other.
+# One keeper at a time: a new one waits for the running one, and only the newest waits (a later
+# start replaces the one already waiting), so there is one chain however many starts arrive.
 # Push smoke tests use their own group: a waiting smoke test would otherwise replace the
-# next keeper that the running one has just dispatched, and the chain would stop.
+# next keeper that the running one has queued, and the chain would stop.
 concurrency:
   group: swing-paper-keeper-${{ github.event_name == 'push' && 'smoke' || 'chain' }}
   cancel-in-progress: false
@@ -39,16 +58,98 @@ jobs:
     steps:
       - name: Smoke test (push) - one crypto-only dispatch, no loop
         if: github.event_name == 'push'
-        run: gh workflow run swing-paper.yml -f markets=CRYPTO
-      - name: Dispatch swing-paper at 0 h, 2 h and 4 h
+        run: |
+          gh workflow run swing-paper.yml -f markets=CRYPTO
+          # The read-only queries the loop uses to see whether a kis-ws slot is running or done (checks
+          # that this runner's gh and token accept them; the counts themselves do not matter here).
+          since=$(date -u -d "@$(( $(date +%s) - 86400 ))" +%FT%TZ)
+          day=$(TZ=Asia/Seoul date +%F)
+          for slot in am pm; do
+            live=$(gh run list --workflow kis-ws.yml --created ">=$since" --limit 30 --json displayTitle,status \
+              --jq "[.[] | select(.displayTitle == \"kis-ws slot $slot\" and .status != \"completed\")] | length")
+            marked=$(gh api "repos/$GH_REPO/actions/caches?key=kis-ws-slot-$day-$slot" --jq '.total_count')
+            echo "kis-ws slot $slot: $live run queued or running in the last 24 h, $marked done marker for $day"
+          done
+          # ...and the one the hand-over uses to see a queued successor.
+          gh run list --workflow swing-paper-keeper.yml --limit 20 --json databaseId,status,event \
+            --jq "[.[] | select(.status != \"completed\" and .event != \"push\" and .databaseId != $GITHUB_RUN_ID)] | length"
+      - name: Queue the next keeper, dispatch swing-paper at 0 h, 2 h and 4 h, and keep the kis-ws slots running
+        id: loop
         if: github.event_name != 'push'
         run: |
-          for i in 1 2 3; do
-            gh workflow run swing-paper.yml -f tries=1 \
-              && echo "dispatched swing-paper $i/3 at $(date -u +%FT%TZ)" \
-              || echo "::warning::dispatch $i/3 failed"
-            if [ "$i" -lt 3 ]; then sleep 7200; else sleep 6300; fi
+          start=$(date +%s); n=0; heir=0
+          declare -A slot_done slot_next slot_sent slot_note     # per slot; slot_sent per slot and day
+          while :; do
+            now=$(date +%s); el=$((now - start))
+            if [ "$el" -ge 20700 ]; then break; fi                  # 5 h 45 min: the successor takes over
+            if [ "$heir" = 0 ]; then                                # first of all, and until it works
+              if gh workflow run swing-paper-keeper.yml; then
+                heir=1; echo "queued the next keeper at $(date -u +%FT%TZ); it starts when this run ends"
+              else
+                echo "::warning::could not queue the next keeper; trying again at the next tick"
+              fi
+            fi
+            if [ "$n" -lt 3 ] && [ "$el" -ge $((n * 7200)) ]; then
+              n=$((n + 1))
+              gh workflow run swing-paper.yml -f tries=1 \
+                && echo "dispatched swing-paper $n/3 at $(date -u +%FT%TZ)" \
+                || echo "::warning::dispatch $n/3 failed"
+            fi
+            # kis-ws slots, Mon-Fri: am 08:50-12:00 KST (minutes 530-720), pm 12:05-15:35 (725-935);
+            # nothing is started in a slot's last 5 minutes.
+            read -r dow hh mm day <<< "$(TZ=Asia/Seoul date '+%u %H %M %F')"
+            hm=$((10#$hh * 60 + 10#$mm))
+            for slot in am pm; do
+              if [ "$slot" = am ]; then from=530; to=715; else from=725; to=930; fi
+              if [ "$dow" -gt 5 ] || [ "$hm" -lt "$from" ] || [ "$hm" -ge "$to" ]; then continue; fi
+              if [ "${slot_done[$slot]:-}" = "$day" ] || [ "$now" -lt "${slot_next[$slot]:-0}" ]; then continue; fi
+              slot_next[$slot]=$((now + 120))
+              marked=$(gh api "repos/$GH_REPO/actions/caches?key=kis-ws-slot-$day-$slot" --jq '.total_count' 2>/dev/null || echo 0)
+              if [ "${marked:-0}" -gt 0 ] 2>/dev/null; then
+                echo "kis-ws slot $slot of $day is done (marker found)"; slot_done[$slot]=$day; continue
+              fi
+              since=$(date -u -d "@$((now - 21600))" +%FT%TZ)
+              live=$(gh run list --workflow kis-ws.yml --created ">=$since" --limit 30 --json displayTitle,status \
+                --jq "[.[] | select(.displayTitle == \"kis-ws slot $slot\" and .status != \"completed\")] | length" \
+                2>/dev/null || echo 0)
+              if [ "${live:-0}" -gt 0 ] 2>/dev/null; then
+                if [ "${slot_note[$slot]:-}" != "$day" ]; then echo "kis-ws slot $slot is queued or running ($live run); not dispatching"; fi
+                slot_note[$slot]=$day; continue
+              fi
+              sent=${slot_sent[$slot$day]:-0}
+              if [ "$sent" -ge 6 ]; then
+                echo "::warning::kis-ws slot $slot was dispatched $sent times today and is still not done; giving up for $day"
+                slot_done[$slot]=$day; continue
+              fi
+              if gh workflow run kis-ws.yml -f slot="$slot"; then
+                slot_sent[$slot$day]=$((sent + 1)); slot_next[$slot]=$((now + 300)); slot_note[$slot]=""
+                echo "dispatched kis-ws slot $slot at $(date -u +%FT%TZ) (dispatch $((sent + 1)) of at most 6 today)"
+              else
+                slot_next[$slot]=0
+                echo "::warning::kis-ws slot $slot dispatch failed; trying again at the next tick"
+              fi
+            done
+            sleep 30
           done
-      - name: Hand over to the next keeper
+      - name: Make sure the next keeper is queued
         if: ${{ !cancelled() && github.event_name != 'push' }}
-        run: gh workflow run swing-paper-keeper.yml
+        env:
+          LOOP: ${{ steps.loop.outcome }}
+        run: |
+          # A loop that failed early must not let its successor start at once, or keepers would
+          # restart each other in a tight circle. Hold the concurrency group for a while first.
+          if [ "$LOOP" != "success" ]; then
+            echo "::warning::the keeper loop ended with '$LOOP'; waiting 20 minutes before the hand-over"
+            sleep 1200
+          fi
+          # The successor was queued when the loop started. Dispatch one only if none is waiting
+          # (the early dispatch never worked, or someone cancelled it); when the look itself fails,
+          # dispatch anyway: a second waiting keeper only replaces the first.
+          queued=$(gh run list --workflow swing-paper-keeper.yml --limit 20 --json databaseId,status,event \
+            --jq "[.[] | select(.status != \"completed\" and .event != \"push\" and .databaseId != $GITHUB_RUN_ID)] | length" \
+            2>/dev/null || echo 0)
+          if [ "${queued:-0}" -gt 0 ] 2>/dev/null; then
+            echo "the next keeper is already queued ($queued run)"
+          else
+            gh workflow run swing-paper-keeper.yml
+          fi
