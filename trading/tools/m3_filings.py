@@ -23,27 +23,34 @@ def kind(name):
     return next((k for k, (y, no) in KINDS.items() if re.search(y, n) and not re.search(no, n)), None)
 
 
-def anystock(D, s, e, x):
-    """Net return of buying every stock of day s's universe at the same open and selling at the same close."""
-    m = D.U[s] & D.can_buy[e]
-    g = float(np.nanmean(D.ac[x, m] / D.ao[e, m]))
-    return g * (1 - .0025 - hl.COM - D.tax[x]) / (1 + .0025 + hl.COM) - 1
+EXITS = {}
+
+
+def exits(D, x):
+    """Sale price and row for every stock at the close of row x. Halted: next open within 20 days, else -30%."""
+    if x not in EXITS:
+        px, q = D.ac[x] * np.where(D.trd[x], 1, .7), np.full(D.ac.shape[1], x)
+        late = np.isfinite(D.ao[x + 1:x + 21])
+        if len(late):
+            j = np.flatnonzero(~D.trd[x] & late.any(axis=0)); q[j] = x + 1 + late[:, j].argmax(axis=0); px[j] = D.ao[q[j], j]
+        EXITS[x] = px, q
+    return EXITS[x]
 
 
 def trades(D, ev, H):
-    """ev: (filing date, column). Entry = open of the first trading day AFTER the filing date."""
-    out, busy, T = [], {}, len(D.dates)
+    """ev: (filing date, column). Entry = open of the first trading day AFTER the filing date. The comparison is
+    the mean of every stock of the same day's universe, bought and sold the same way at the same cost."""
+    out, busy, T, any_ = [], {}, len(D.dates), {}
     for day, n in sorted(ev):
         e = int(np.searchsorted(D.dates, np.datetime64(day), side="right")); s = e - 1
         if s < 1 or e + H - 1 >= T or not D.U[s, n] or not D.can_buy[e, n] or busy.get(n, -1) >= e:
             continue
         x = e + H - 1; busy[n] = x
-        ep, px, q = D.ao[e, n], D.ac[x, n], x
-        if not D.trd[x, n]:                                    # halted at the exit: next open within 20 days, else -30%
-            q = next((d for d in range(x + 1, min(x + 21, T)) if np.isfinite(D.ao[d, n])), None)
-            px, q = (D.ao[q, n], q) if q else (D.ac[x, n] * .7, x)
-        f = lambda sl: px * (1 - sl - hl.COM - D.tax[q]) / (ep * (1 + sl + hl.COM)) - 1
-        out.append((str(D.dates[e]), n, f(.0025), f(.005), anystock(D, s, e, x), H))
+        px, q = exits(D, x)
+        f = lambda i, sl: px[i] * (1 - sl - hl.COM - D.tax[q[i]]) / (D.ao[e, i] * (1 + sl + hl.COM)) - 1
+        if e not in any_:
+            any_[e] = float(np.nanmean(f(np.flatnonzero(D.U[s] & D.can_buy[e]), .0025)))
+        out.append((str(D.dates[e]), n, f(n, .0025), f(n, .005), any_[e], H))
     return out
 
 
@@ -53,7 +60,7 @@ def main():
     if "--check" in sys.argv:                                  # random filings must earn the market minus costs
         g = np.random.default_rng(0); d = D.dates[(D.dates >= np.datetime64("2015-01-01")) & (D.dates < np.datetime64("2024-05-01"))]
         for H in (5, 20):
-            report(f"random H{H}", trades(D, [(str(g.choice(d)), int(g.integers(len(col)))) for _ in range(20000)], H))
+            report(f"random H{H}", trades(D, [(str(g.choice(d)), int(g.integers(len(col)))) for _ in range(80000)], H))
         return
     ev = {}
     for x in map(json.loads, open(sys.argv[2])):
