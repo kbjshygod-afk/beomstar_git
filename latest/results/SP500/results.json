@@ -1,10 +1,10 @@
 {
   "market": "SP500",
-  "generated_at": "2026-12-25T18:25:35+00:00",
+  "generated_at": "2026-12-26T05:34:04+00:00",
   "config": {
-    "start": "2014-12-25",
-    "end": "2026-12-25",
-    "test_start": "2016-12-25",
+    "start": "2014-12-26",
+    "end": "2026-12-26",
+    "test_start": "2016-12-26",
     "test_start_auto": false,
     "warmup_bars": 253,
     "warmup_end": "2015-12-28",
