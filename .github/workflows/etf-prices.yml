@@ -3,7 +3,7 @@ name: etf-prices
 on:
   push:
     branches: [claude/github-top-10-skills-k1u8yp]
-    paths: ['.github/workflows/etf-prices.yml']
+    paths: ['.github/workflows/etf-prices.yml', 'trading/tools/m45_etf.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -24,6 +25,7 @@ jobs:
               d.index = d.index.strftime("%Y-%m-%d"); assert len(d) > 1000, t
               d[["Open", "High", "Low", "Close", "Adj Close", "Volume"]].to_csv(f"out/{t}.csv"); time.sleep(1)
           PY
+      - run: python trading/tools/m45_etf.py out result.json && echo RESULT_JSON && python -c "import json;print(json.dumps(json.load(open('result.json')),ensure_ascii=False))"
       - uses: actions/upload-artifact@v4
         with:
           name: etf-prices
