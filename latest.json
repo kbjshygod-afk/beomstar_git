@@ -1,0 +1,36 @@
+{
+ "start": "2026-12-28",
+ "as_of": "2026-12-24",
+ "updated": "2026-12-26T22:20+09:00",
+ "signal_days": 0,
+ "signals": 0,
+ "late_days": [],
+ "changed_days": [],
+ "latest_signals": [],
+ "books": {
+  "A": {
+   "rule": "익절 +5% / 손절 -10%",
+   "signals": {
+    "n": 0
+   },
+   "account": {
+    "n": 0,
+    "return": 0.0,
+    "mdd": 0.0
+   },
+   "open": []
+  },
+  "B": {
+   "rule": "10일 보유",
+   "signals": {
+    "n": 0
+   },
+   "account": {
+    "n": 0,
+    "return": 0.0,
+    "mdd": 0.0
+   },
+   "open": []
+  }
+ }
+}
