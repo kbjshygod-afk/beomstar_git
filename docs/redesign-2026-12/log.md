@@ -39,3 +39,11 @@ this disclosure; their own hypotheses were not seen by anyone when it happened.
   - KOSDAQ V0_base: 1,122 trades, CAGR 10.00%, PF 1.20, MDD -41.0%. Same as the 11-13 record (1,122 / 10.0%).
   - KOSPI V0_base: 653 trades, CAGR 13.84%, PF 1.46, MDD -34.0%, half 2 -8.6%.
 - Only V0_base was run. No hypothesis was run on this data. Decision runs wait for prereg.md.
+
+## 2026-12-16: blind round with Claude models, then switch to external models
+
+- The owner judged the current strategy a failure and asked for a redesign on the same infrastructure.
+- `brief-addendum-2026-12-16.md` added (strategy layer open, corporate-action handling and portfolio limits required, updated facts).
+- Blind proposals received: `round2-sonnet.md`, `round2-fable.md` (both: drop the breakout trigger, rank rotation on the liquid KRX universe, breadth-scaled exposure, portfolio risk limits). The Opus proposal was stopped unfinished.
+- The owner does not trust Claude models cross-checking each other and wants external models. Paste-ready prompts: `external/step1-blind-design.md` (blind design) and `external/step2-critique.md` (critique of the two Claude proposals).
+- No hypothesis has been run. `prereg.md` waits for the external answers.

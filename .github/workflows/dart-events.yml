@@ -1,0 +1,40 @@
+# DART filings (preliminary earnings, buybacks, bonus issues, contracts) 2015-01 to 2024-06 for
+# docs/redesign-2026-12/methods. Research only: run artifact, no branch, no ledger.
+name: dart-events
+on:
+  push:
+    branches: [claude/github-top-10-skills-k1u8yp]
+    paths: ['.github/workflows/dart-events.yml', 'trading/tools/dart_events.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dart-events
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas requests
+      - uses: actions/cache@v4
+        with:
+          path: trading/dart_events
+          key: dart-events-${{ github.run_id }}
+          restore-keys: dart-events-
+      - run: |
+          git fetch -q --depth 1 origin swing-data
+          for m in KOSPI KOSDAQ; do git show origin/swing-data:${m}_membership.csv.gz > /tmp/$m.csv.gz; done
+      - working-directory: trading
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python tools/dart_events.py --start 2015-01 --end 2024-06 --members /tmp/KOSPI.csv.gz /tmp/KOSDAQ.csv.gz --out dart_events
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dart-events
+          path: trading/dart_events/
+          retention-days: 90

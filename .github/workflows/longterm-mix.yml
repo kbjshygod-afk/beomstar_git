@@ -1,0 +1,19 @@
+# Long-term asset mixes in KRW for docs/redesign-2026-12/longterm. Prints a summary; no artifact, no branch.
+name: longterm-mix
+on:
+  push:
+    branches: [claude/github-top-10-skills-k1u8yp]
+    paths: ['.github/workflows/longterm-mix.yml', 'trading/tools/longterm_mix.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install yfinance && python trading/tools/longterm_mix.py
