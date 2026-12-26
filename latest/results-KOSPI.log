@@ -1,6 +1,4 @@
-ERROR yfinance: 
-1 Failed download:
-ERROR yfinance: ['086790.KS']: OperationalError('database is locked')
+INFO yfinance: Failed to create TzCache, reason: Error creating TzCache folder: '/home/runner/.cache/py-yfinance' reason: [Errno 17] File exists: '/home/runner/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
 INFO swing_engine.backtest: simulating proxy (200 symbols)
 INFO swing_engine.backtest: simulating percentile (200 symbols)
 [KOSPI proxy] CAGR +14.5% vs 지수 +9.9% (초과 +4.6%p), MDD -32.7%, 거래 585
