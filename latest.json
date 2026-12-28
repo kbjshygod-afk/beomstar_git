@@ -1,8 +1,8 @@
 {
  "start": "2026-12-28",
- "as_of": "2026-12-24",
- "updated": "2026-12-27T10:29+09:00",
- "signal_days": 0,
+ "as_of": "2026-12-28",
+ "updated": "2026-12-29T08:14+09:00",
+ "signal_days": 1,
  "signals": 0,
  "late_days": [],
  "changed_days": [],
@@ -32,5 +32,6 @@
    },
    "open": []
   }
- }
+ },
+ "not_bought": 0
 }
