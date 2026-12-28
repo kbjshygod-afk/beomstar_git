@@ -1,0 +1,64 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-28",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-28",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-28",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "AMGN",
+    "field": "open",
+    "yahoo": 476.0,
+    "krx": 477.68,
+    "diff_pct": 0.352
+   },
+   {
+    "symbol": "CSX",
+    "field": "open",
+    "yahoo": 49.43500137,
+    "krx": 49.62,
+    "diff_pct": 0.373
+   },
+   {
+    "symbol": "EXC",
+    "field": "open",
+    "yahoo": 44.27000046,
+    "krx": 44.14,
+    "diff_pct": 0.294
+   },
+   {
+    "symbol": "DXCM",
+    "field": "open",
+    "yahoo": 81.23000336,
+    "krx": 81.62,
+    "diff_pct": 0.478
+   },
+   {
+    "symbol": "DXCM",
+    "field": "volume",
+    "yahoo": 1868845.0,
+    "krx": 1836932.0,
+    "diff_pct": 1.708
+   },
+   {
+    "symbol": "CRWD",
+    "field": "open",
+    "yahoo": 257.0,
+    "krx": 256.6,
+    "diff_pct": 0.156
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
