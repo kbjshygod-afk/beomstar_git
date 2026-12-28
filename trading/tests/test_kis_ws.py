@@ -183,3 +183,102 @@ def test_probe_stops_at_once_when_the_app_key_is_in_use(monkeypatch, tmp_path, c
     rc = P.main(["--symbols", "093320", "--minutes", "1", "--out", str(tmp_path), "--env-file", "/dev/null", "--no-alert"])
     assert rc == P.KEY_IN_USE and len(opened) == 1                 # one attempt, no reconnect loop
     assert "KEY IN USE" in capsys.readouterr().out
+
+
+class FakeClock:
+    """time.monotonic / time.sleep for the probe: sleeping moves the clock, nothing really waits."""
+
+    def __init__(self):
+        self.now, self.sleeps = 1000.0, []
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, s):
+        self.sleeps.append(s)
+        self.now += s
+
+
+def _probe_with_clock(monkeypatch, errors, seconds_per_call=30):
+    """The probe module with a fake clock and an approval_key that raises `errors` in turn (the last
+    one for ever when it is a one-item tuple), then returns a key."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import kis_ws_probe as P
+    clock, calls = FakeClock(), []
+
+    def approval(cred):
+        calls.append(clock.now)
+        clock.now += seconds_per_call
+        if isinstance(errors, tuple):
+            raise P.KISError(errors[0])
+        if len(calls) <= len(errors):
+            raise P.KISError(errors[len(calls) - 1])
+        return "a" * 36
+
+    monkeypatch.setattr(P, "time", clock)
+    monkeypatch.setattr(P.kis_ws, "approval_key", approval)
+    return P, clock, calls
+
+
+def test_approval_is_asked_again_after_a_timeout(monkeypatch, capsys):
+    """2026-12-28: 'APPROVAL FAILED: approval: network The read operation timed out' ended the run."""
+    P, clock, calls = _probe_with_clock(monkeypatch, ["approval: network The read operation timed out",
+                                                      "approval: network timed out", "approval: HTTP 503 busy"])
+    assert P.approval_with_retry({}, clock.now + 189 * 60) == "a" * 36
+    assert len(calls) == 4 and clock.sleeps == [10, 20, 30]
+    assert "approval attempt 1 failed" in capsys.readouterr().out
+
+
+def test_approval_gives_up_after_the_budget_or_at_the_end_of_the_window(monkeypatch):
+    import pytest
+    P, clock, calls = _probe_with_clock(monkeypatch, ("approval: network timed out",))
+    start = clock.now
+    with pytest.raises(P.KISError, match="timed out"):
+        P.approval_with_retry({}, start + 189 * 60)
+    assert len(calls) > 4 and max(calls) < start + P.APPROVAL_BUDGET      # then red, and the keeper starts another
+    P, clock, calls = _probe_with_clock(monkeypatch, ("approval: network timed out",))
+    with pytest.raises(P.KISError):
+        P.approval_with_retry({}, clock.now + 60)
+    assert max(calls) < 1060
+
+
+def test_a_refused_key_is_not_asked_again(monkeypatch):
+    import pytest
+    for text in ("approval: HTTP 403 invalid appkey", "approval: HTTP 400 x", "approval: no approval_key in {}"):
+        P, clock, calls = _probe_with_clock(monkeypatch, (text,))
+        with pytest.raises(P.KISError):
+            P.approval_with_retry({}, clock.now + 3600)
+        assert len(calls) == 1 and clock.sleeps == []
+    assert P.approval_is_retryable(P.KISError("approval: HTTP 403 EGW00133 one per minute"))
+    assert P.approval_is_retryable(P.KISError("approval: HTTP 429 slow down"))
+
+
+def test_retries_do_not_move_the_end_of_the_listening_window(monkeypatch, tmp_path):
+    """The am run must end by 12:00 KST, before the pm run starts (one session per app key)."""
+    import sys
+    import types
+    P, clock, calls = _probe_with_clock(monkeypatch, ["approval: network timed out"] * 2)
+    start = clock.now
+
+    class FakeWS:
+        def send(self, text):
+            pass
+
+        def recv(self):
+            clock.now += 1
+            return TICK
+
+        def close(self):
+            pass
+
+    fake = types.ModuleType("websocket")
+    fake.WebSocketTimeoutException = type("WebSocketTimeoutException", (Exception,), {})
+    fake.WebSocketException = type("WebSocketException", (Exception,), {})
+    fake.create_connection = lambda url, timeout=30: FakeWS()
+    monkeypatch.setitem(sys.modules, "websocket", fake)
+    monkeypatch.setattr(P.kis_ws, "env_file_credentials", lambda path: {"key": "k" * 36, "secret": "s", "env": "prod"})
+    rc = P.main(["--symbols", "096530", "--minutes", "5", "--out", str(tmp_path), "--env-file", "/dev/null", "--no-alert"])
+    assert rc == 0 and len(calls) == 3
+    assert clock.now == start + 300

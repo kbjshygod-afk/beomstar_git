@@ -21,6 +21,7 @@ a normal, successful run.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -33,6 +34,8 @@ from swing_engine.kis import KST, KISError  # noqa: E402
 
 KR_MARKETS = ("KOSPI", "KOSDAQ", "KOSDAQ_V2")
 NO_TRADES = 3       # exit status: the listening window completed and no trade arrived (holiday, off-hours)
+APPROVAL_WAITS = (10, 20, 30, 60)   # seconds between approval attempts; the last one repeats
+APPROVAL_BUDGET = 600               # seconds after which the run gives up (red) and the keeper starts another
 KEY_IN_USE = 4      # exit status: KIS refused the session because another listener holds this app key
 
 
@@ -49,6 +52,34 @@ def held_from_ledger(repo: Path, ref: str = "origin/paper-trading") -> dict | No
             for p in e.get("positions") or []:
                 out[p["symbol"].split(".")[0]] = p.get("stop_price")
     return out
+
+
+def approval_is_retryable(error: Exception) -> bool:
+    """Whether asking again can help: no answer, a server-side error, or KIS's one-request-a-minute
+    limit (EGW00133). A refused key or secret is final."""
+    text = str(error)
+    m = re.search(r"approval: HTTP (\d{3})", text)
+    if m:
+        return m.group(1)[0] == "5" or m.group(1) == "429" or "EGW00133" in text
+    return text.startswith("approval: network")
+
+
+def approval_with_retry(cred: dict, deadline: float) -> str:
+    """The approval key, asking again while KIS does not answer (2026-12-28: four runs ended on one
+    timeout each and the stops were unwatched until the keeper's next start). Gives up, raising the
+    last error, after APPROVAL_BUDGET seconds or when the next attempt would start after `deadline`."""
+    give_up = min(deadline, time.monotonic() + APPROVAL_BUDGET)
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            return kis_ws.approval_key(cred)
+        except KISError as e:
+            wait = APPROVAL_WAITS[min(attempt, len(APPROVAL_WAITS)) - 1]
+            if not approval_is_retryable(e) or time.monotonic() + wait >= give_up:
+                raise
+            print(f"approval attempt {attempt} failed ({e}); next in {wait} s")
+            time.sleep(wait)
 
 
 def deliver_alert(text: str, issue_title: str) -> bool:
@@ -118,8 +149,9 @@ def main(argv=None) -> int:
     codes = sorted(stops)[:kis_ws.MAX_SUBSCRIPTIONS]
     print(f"KIS WebSocket probe · env {cred['env']} · venue {a.venue} ({kis_ws.TR_ID[a.venue]}) · "
           f"{len(codes)} symbols {codes} · {a.minutes:g} min · key length {len(cred['key'])} (never printed)")
+    deadline = time.monotonic() + a.minutes * 60      # set before the approval: retries must not move the end
     try:
-        key = kis_ws.approval_key(cred)
+        key = approval_with_retry(cred, deadline)
     except KISError as e:
         print("APPROVAL FAILED:", e)
         return 1
@@ -137,7 +169,6 @@ def main(argv=None) -> int:
         if delivered:
             print(f"already alerted today: {sorted(delivered)}")
     alerts = open(out / f"alerts_{day}.jsonl", "a", encoding="utf-8")
-    deadline = time.monotonic() + a.minutes * 60
     next_report = time.monotonic() + a.report_every
     reconnects = 0
     ended_early = key_in_use = False
