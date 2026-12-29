@@ -45,13 +45,5 @@
   ]
  },
  "error": null,
- "calls": 1,
- "guard": {
-  "close_mismatched": 1,
-  "compared": 150,
-  "share_pct": 0.7,
-  "blocked": false,
-  "late": false,
-  "enforced": false
- }
+ "calls": 1
 }
