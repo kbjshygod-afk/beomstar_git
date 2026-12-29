@@ -14,31 +14,52 @@
   "mismatches": [
    {
     "symbol": "AMGN",
-    "field": "open",
-    "yahoo": 476.0,
-    "krx": 477.68,
-    "diff_pct": 0.352
+    "field": "volume",
+    "yahoo": 1578200.0,
+    "krx": 1477908.0,
+    "diff_pct": 6.355
+   },
+   {
+    "symbol": "CPAY",
+    "field": "volume",
+    "yahoo": 422800.0,
+    "krx": 410702.0,
+    "diff_pct": 2.861
    },
    {
     "symbol": "ETN",
     "field": "volume",
-    "yahoo": 1449208.0,
+    "yahoo": 1450000.0,
     "krx": 1372109.0,
-    "diff_pct": 5.32
+    "diff_pct": 5.372
    },
    {
-    "symbol": "EME",
-    "field": "high",
-    "yahoo": 693.2199707,
-    "krx": 694.12,
-    "diff_pct": 0.13
+    "symbol": "ELV",
+    "field": "volume",
+    "yahoo": 796300.0,
+    "krx": 693610.0,
+    "diff_pct": 12.896
+   },
+   {
+    "symbol": "ES",
+    "field": "volume",
+    "yahoo": 1391200.0,
+    "krx": 1357423.0,
+    "diff_pct": 2.428
+   },
+   {
+    "symbol": "PANW",
+    "field": "volume",
+    "yahoo": 3521100.0,
+    "krx": 3267813.0,
+    "diff_pct": 7.193
    },
    {
     "symbol": "DIS",
     "field": "volume",
-    "yahoo": 7581217.0,
+    "yahoo": 7820200.0,
     "krx": 5930087.0,
-    "diff_pct": 21.779
+    "diff_pct": 24.17
    }
   ],
   "unlisted": [],
