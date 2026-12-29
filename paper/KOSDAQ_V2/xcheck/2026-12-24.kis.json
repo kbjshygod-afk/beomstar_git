@@ -2,7 +2,7 @@
  "market": "KOSDAQ_V2",
  "as_of": "2026-12-24",
  "source": "KIS",
- "status": "ok",
+ "status": "mismatch",
  "checked": "2026-12-24",
  "index": {
   "yahoo_close": 737.2299805,
@@ -13,14 +13,43 @@
   "date": "2026-12-24",
   "compared": 150,
   "missing": [],
-  "mismatches": []
+  "mismatches": [
+   {
+    "symbol": "036810.KQ",
+    "field": "open",
+    "yahoo": 29603.96094,
+    "krx": 29900.0,
+    "diff_pct": 0.99
+   },
+   {
+    "symbol": "036810.KQ",
+    "field": "high",
+    "yahoo": 29801.98047,
+    "krx": 30100.0,
+    "diff_pct": 0.99
+   },
+   {
+    "symbol": "036810.KQ",
+    "field": "low",
+    "yahoo": 28465.3457,
+    "krx": 28750.0,
+    "diff_pct": 0.99
+   },
+   {
+    "symbol": "036810.KQ",
+    "field": "close",
+    "yahoo": 29059.40625,
+    "krx": 29350.0,
+    "diff_pct": 0.99
+   }
+  ]
  },
  "error": null,
  "calls": 1,
  "guard": {
-  "close_mismatched": 0,
+  "close_mismatched": 1,
   "compared": 150,
-  "share_pct": 0.0,
+  "share_pct": 0.7,
   "blocked": false,
   "late": false,
   "enforced": false

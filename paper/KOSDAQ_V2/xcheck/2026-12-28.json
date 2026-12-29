@@ -1,0 +1,48 @@
+{
+ "market": "KOSDAQ_V2",
+ "as_of": "2026-12-28",
+ "source": "KRX Open API",
+ "status": "mismatch",
+ "checked": "2026-12-28",
+ "index": {
+  "yahoo_close": 737.7000122,
+  "krx_close": 737.7,
+  "match": true
+ },
+ "symbols": {
+  "date": "2026-12-28",
+  "compared": 150,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "036810.KQ",
+    "field": "open",
+    "yahoo": 28316.83203,
+    "krx": 28600.0,
+    "diff_pct": 0.99
+   },
+   {
+    "symbol": "036810.KQ",
+    "field": "high",
+    "yahoo": 30594.05859,
+    "krx": 30900.0,
+    "diff_pct": 0.99
+   },
+   {
+    "symbol": "036810.KQ",
+    "field": "low",
+    "yahoo": 28019.80273,
+    "krx": 28300.0,
+    "diff_pct": 0.99
+   },
+   {
+    "symbol": "036810.KQ",
+    "field": "close",
+    "yahoo": 29207.91992,
+    "krx": 29500.0,
+    "diff_pct": 0.99
+   }
+  ]
+ },
+ "error": null
+}
