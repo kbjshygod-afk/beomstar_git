@@ -1,12 +1,18 @@
 {
  "start": "2026-12-28",
- "as_of": "2026-12-28",
- "updated": "2026-12-29T13:25+09:00",
- "signal_days": 1,
- "signals": 0,
+ "as_of": "2026-12-29",
+ "updated": "2026-12-30T08:05+09:00",
+ "signal_days": 2,
+ "signals": 1,
  "late_days": [],
  "changed_days": [],
- "latest_signals": [],
+ "latest_signals": [
+  {
+   "code": "491000",
+   "name": "리브스메드",
+   "rsi": 29.2
+  }
+ ],
  "books": {
   "A": {
    "rule": "익절 +5% / 손절 -10%",
