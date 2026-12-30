@@ -1,18 +1,12 @@
 {
  "start": "2026-12-28",
- "as_of": "2026-12-29",
- "updated": "2026-12-30T12:00+09:00",
- "signal_days": 2,
+ "as_of": "2026-12-30",
+ "updated": "2026-12-31T08:03+09:00",
+ "signal_days": 3,
  "signals": 1,
  "late_days": [],
  "changed_days": [],
- "latest_signals": [
-  {
-   "code": "491000",
-   "name": "리브스메드",
-   "rsi": 29.2
-  }
- ],
+ "latest_signals": [],
  "books": {
   "A": {
    "rule": "익절 +5% / 손절 -10%",
@@ -21,10 +15,18 @@
    },
    "account": {
     "n": 0,
-    "return": 0.0,
+    "return": 0.0011,
     "mdd": 0.0
    },
-   "open": []
+   "open": [
+    {
+     "code": "491000",
+     "name": "리브스메드",
+     "buy": "2026-12-30",
+     "days": 1,
+     "now": 0.0221
+    }
+   ]
   },
   "B": {
    "rule": "10일 보유",
@@ -33,10 +35,18 @@
    },
    "account": {
     "n": 0,
-    "return": 0.0,
+    "return": 0.0011,
     "mdd": 0.0
    },
-   "open": []
+   "open": [
+    {
+     "code": "491000",
+     "name": "리브스메드",
+     "buy": "2026-12-30",
+     "days": 1,
+     "now": 0.0221
+    }
+   ]
   }
  },
  "not_bought": 0
