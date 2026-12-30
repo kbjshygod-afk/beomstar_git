@@ -378,14 +378,14 @@
    }
   },
   "KOSDAQ": {
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "start_date": "2026-09-29",
    "regime": {
     "benchmark": "^KQ11",
     "mode": "NONE",
-    "close": 761.8,
-    "ma200": 898.4294,
-    "ma20": 735.642,
+    "close": 779.11,
+    "ma200": 896.6365,
+    "ma20": 738.0115,
     "on": true
    },
    "entries_next_open": [],
@@ -399,10 +399,10 @@
      "entry_price": 176000.0,
      "qty": 40.0,
      "stop_price": 158400.0,
-     "last_close": 176400.0,
-     "exit_ma": 169148.0,
-     "unrealized_pnl": -12192.0,
-     "price_pnl_pct": 0.2272727272727204,
+     "last_close": 178300.0,
+     "exit_ma": 169888.0,
+     "unrealized_pnl": 63656.0,
+     "price_pnl_pct": 1.3068181818181923,
      "exit_pending": false
     },
     {
@@ -413,19 +413,19 @@
      "entry_price": 167200.0,
      "qty": 41.0,
      "stop_price": 150480.0,
-     "last_close": 379500.0,
-     "exit_ma": 173708.0,
-     "unrealized_pnl": 8659470.6,
-     "price_pnl_pct": 126.97368421052633,
+     "last_close": 383000.0,
+     "exit_ma": 179570.0,
+     "unrealized_pnl": 8802683.6,
+     "price_pnl_pct": 129.066985645933,
      "exit_pending": false
     }
    ],
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 99127504.0,
-    "return_pct": -0.87,
-    "bench_return_pct": -10.36,
+    "equity": 99347004.0,
+    "return_pct": -0.65,
+    "bench_return_pct": -8.32,
     "mdd_pct": -8.45,
     "closed_trades": 13,
     "win_rate_pct": 0.0,
@@ -435,8 +435,8 @@
    },
    "status_csv": "KOSDAQ/status.csv",
    "audit": {
-    "days": 63,
-    "signal_files": 63,
+    "days": 64,
+    "signal_files": 64,
     "missing_days": [],
     "late": [
      "2026-11-04",
@@ -471,9 +471,9 @@
     ],
     "index_match": true,
     "guard": {
-     "close_mismatched": 0,
+     "close_mismatched": 126,
      "compared": 150,
-     "share_pct": 0.0,
+     "share_pct": 84.0,
      "blocked": false,
      "late": false,
      "enforced": false
@@ -556,7 +556,7 @@
    }
   }
  },
- "updated_at": "2026-12-30T09:13:51Z",
+ "updated_at": "2026-12-30T09:16:47Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }
