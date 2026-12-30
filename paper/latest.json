@@ -187,14 +187,14 @@
    "xcheck_kis": null
   },
   "NDX100": {
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "start_date": "2026-09-25",
    "regime": {
     "benchmark": "^NDX",
     "mode": "MA200",
-    "close": 27755.7695,
-    "ma200": 28332.5145,
-    "ma20": 27091.4824,
+    "close": 27555.1836,
+    "ma200": 28347.0137,
+    "ma20": 27093.0531,
     "on": false
    },
    "entries_next_open": [],
@@ -208,19 +208,19 @@
      "entry_price": 437.8900146,
      "qty": 24086.34911346862,
      "stop_price": 407.23771357799995,
-     "last_close": 476.5899963,
-     "exit_ma": 463.61700256200004,
-     "unrealized_pnl": 888088.300311394,
-     "price_pnl_pct": 8.837831512406446,
+     "last_close": 472.8900146,
+     "exit_ma": 464.57600280599996,
+     "unrealized_pnl": 799147.4874736276,
+     "price_pnl_pct": 7.9928746564297715,
      "exit_pending": false
     }
    ],
    "stale_positions": [],
    "watchlist": [],
    "performance": {
-    "equity": 93631656.0,
-    "return_pct": -6.37,
-    "bench_return_pct": -9.32,
+    "equity": 93542537.0,
+    "return_pct": -6.46,
+    "bench_return_pct": -9.97,
     "mdd_pct": -7.81,
     "closed_trades": 10,
     "win_rate_pct": 0.0,
@@ -230,8 +230,8 @@
    },
    "status_csv": "NDX100/status.csv",
    "audit": {
-    "days": 66,
-    "signal_files": 66,
+    "days": 67,
+    "signal_files": 67,
     "missing_days": [],
     "late": [],
     "uncommitted": [],
@@ -242,15 +242,10 @@
    "xcheck": {
     "source": "Tiingo",
     "status": "mismatch",
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "error": null,
     "mismatched_symbols": [
-     "AMGN",
-     "FTNT",
-     "GOOG",
-     "GOOGL",
-     "HON",
-     "HONA"
+     "ISRG"
     ],
     "index_match": null
    },
@@ -548,7 +543,7 @@
    }
   }
  },
- "updated_at": "2026-12-30T22:44:42Z",
+ "updated_at": "2026-12-30T22:45:26Z",
  "disclaimer": "기계적 룰 출력이며 투자 자문이 아닙니다. 매수·매도 결정은 소유자 본인이 합니다.",
  "unconfirmed": "미확인 추정값(스캐너 원본 코드 미확인): 피벗=직전 20봉 최고가(당일 제외) · 거래량 평균=직전 50일(당일 제외) · RS=지수 대비 가중 1년 수익률 ≥ 0%p(스캐너는 유니버스 백분위 ≥ 70) · 52주 고저=종가 기준 · 200일선 상승=22봉 전 대비 · 수축비=10/40일 평균 TR · 비용=편도 0.2%"
 }

@@ -1,0 +1,29 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-30",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-30",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-30",
+  "compared": 11,
+  "missing": [],
+  "mismatches": [
+   {
+    "symbol": "ISRG",
+    "field": "open",
+    "yahoo": 433.7799988,
+    "krx": 432.65,
+    "diff_pct": 0.261
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
