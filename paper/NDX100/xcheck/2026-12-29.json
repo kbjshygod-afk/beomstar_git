@@ -13,44 +13,44 @@
    {
     "symbol": "AMGN",
     "field": "volume",
-    "yahoo": 1345519.0,
+    "yahoo": 1358700.0,
     "krx": 1240369.0,
-    "diff_pct": 7.815
+    "diff_pct": 8.709
    },
    {
     "symbol": "HON",
     "field": "volume",
-    "yahoo": 1262287.0,
+    "yahoo": 1271600.0,
     "krx": 1127524.0,
-    "diff_pct": 10.676
+    "diff_pct": 11.33
    },
    {
     "symbol": "GOOGL",
     "field": "volume",
-    "yahoo": 22603504.0,
+    "yahoo": 22901800.0,
     "krx": 22245582.0,
-    "diff_pct": 1.583
+    "diff_pct": 2.865
+   },
+   {
+    "symbol": "FTNT",
+    "field": "volume",
+    "yahoo": 4321200.0,
+    "krx": 4250537.0,
+    "diff_pct": 1.635
    },
    {
     "symbol": "GOOG",
     "field": "volume",
-    "yahoo": 13466475.0,
+    "yahoo": 13776600.0,
     "krx": 13238368.0,
-    "diff_pct": 1.694
-   },
-   {
-    "symbol": "HONA",
-    "field": "open",
-    "yahoo": 173.7700043,
-    "krx": 173.25,
-    "diff_pct": 0.299
+    "diff_pct": 3.907
    },
    {
     "symbol": "HONA",
     "field": "volume",
-    "yahoo": 1532351.0,
+    "yahoo": 1532400.0,
     "krx": 1475275.0,
-    "diff_pct": 3.725
+    "diff_pct": 3.728
    }
   ],
   "unlisted": [],
@@ -60,5 +60,5 @@
   ]
  },
  "error": null,
- "calls": 11
+ "calls": 0
 }
