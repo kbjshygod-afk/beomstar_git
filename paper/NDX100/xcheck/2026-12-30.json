@@ -11,11 +11,39 @@
   "missing": [],
   "mismatches": [
    {
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 1651700.0,
+    "krx": 1559398.0,
+    "diff_pct": 5.588
+   },
+   {
+    "symbol": "INTU",
+    "field": "volume",
+    "yahoo": 2183200.0,
+    "krx": 2132769.0,
+    "diff_pct": 2.31
+   },
+   {
+    "symbol": "MCHP",
+    "field": "volume",
+    "yahoo": 6267800.0,
+    "krx": 6034655.0,
+    "diff_pct": 3.72
+   },
+   {
     "symbol": "ISRG",
-    "field": "open",
-    "yahoo": 433.7799988,
-    "krx": 432.65,
-    "diff_pct": 0.261
+    "field": "volume",
+    "yahoo": 1448300.0,
+    "krx": 1408577.0,
+    "diff_pct": 2.743
+   },
+   {
+    "symbol": "KDP",
+    "field": "volume",
+    "yahoo": 6388300.0,
+    "krx": 6287381.0,
+    "diff_pct": 1.58
    }
   ],
   "unlisted": [],
