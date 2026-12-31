@@ -13,32 +13,39 @@
   ],
   "mismatches": [
    {
-    "symbol": "BIIB",
-    "field": "open",
-    "yahoo": 305.8299866,
-    "krx": 305.39,
-    "diff_pct": 0.144
+    "symbol": "AMGN",
+    "field": "volume",
+    "yahoo": 1651700.0,
+    "krx": 1559398.0,
+    "diff_pct": 5.588
    },
    {
-    "symbol": "CPAY",
-    "field": "high",
-    "yahoo": 469.2961121,
-    "krx": 470.52,
-    "diff_pct": 0.26
+    "symbol": "FCX",
+    "field": "volume",
+    "yahoo": 7627900.0,
+    "krx": 7444964.0,
+    "diff_pct": 2.398
    },
    {
     "symbol": "LYV",
     "field": "volume",
-    "yahoo": 1434144.0,
+    "yahoo": 1464900.0,
     "krx": 1419736.0,
-    "diff_pct": 1.005
+    "diff_pct": 3.083
    },
    {
-    "symbol": "VRSN",
-    "field": "open",
-    "yahoo": 350.0,
-    "krx": 351.2,
-    "diff_pct": 0.342
+    "symbol": "PANW",
+    "field": "volume",
+    "yahoo": 8096100.0,
+    "krx": 7950860.0,
+    "diff_pct": 1.794
+   },
+   {
+    "symbol": "DIS",
+    "field": "volume",
+    "yahoo": 6095600.0,
+    "krx": 5938458.0,
+    "diff_pct": 2.578
    }
   ],
   "unlisted": [],
