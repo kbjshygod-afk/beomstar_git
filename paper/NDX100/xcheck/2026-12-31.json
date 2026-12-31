@@ -1,0 +1,74 @@
+{
+ "market": "NDX100",
+ "as_of": "2026-12-31",
+ "source": "Tiingo",
+ "status": "mismatch",
+ "checked": "2026-12-31",
+ "index": null,
+ "symbols": {
+  "date": "2026-12-31",
+  "compared": 9,
+  "missing": [
+   "MDLZ",
+   "MPWR"
+  ],
+  "mismatches": [
+   {
+    "symbol": "MNST",
+    "field": "open",
+    "yahoo": 43.93000031,
+    "krx": 44.065,
+    "diff_pct": 0.306
+   },
+   {
+    "symbol": "MNST",
+    "field": "high",
+    "yahoo": 44.0,
+    "krx": 44.065,
+    "diff_pct": 0.148
+   },
+   {
+    "symbol": "MSFT",
+    "field": "volume",
+    "yahoo": 14545148.0,
+    "krx": 14269801.0,
+    "diff_pct": 1.893
+   },
+   {
+    "symbol": "MU",
+    "field": "low",
+    "yahoo": 674.7000122,
+    "krx": 672.47,
+    "diff_pct": 0.331
+   },
+   {
+    "symbol": "META",
+    "field": "volume",
+    "yahoo": 14042412.0,
+    "krx": 13316760.0,
+    "diff_pct": 5.168
+   },
+   {
+    "symbol": "MSTR",
+    "field": "volume",
+    "yahoo": 41498995.0,
+    "krx": 40717989.0,
+    "diff_pct": 1.882
+   },
+   {
+    "symbol": "MELI",
+    "field": "volume",
+    "yahoo": 265380.0,
+    "krx": 262329.0,
+    "diff_pct": 1.15
+   }
+  ],
+  "unlisted": [],
+  "sampled": 11,
+  "focus": [
+   "AMGN"
+  ]
+ },
+ "error": null,
+ "calls": 11
+}
