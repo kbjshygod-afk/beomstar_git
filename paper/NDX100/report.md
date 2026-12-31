@@ -9,10 +9,10 @@
   - MNST open: Yahoo 44 vs Tiingo 44 (+0.31%)
   - MNST high: Yahoo 44 vs Tiingo 44 (+0.15%)
   - MSFT volume: Yahoo 14,545,148 vs Tiingo 14,269,801 (+1.89%)
-  - MU low: Yahoo 675 vs Tiingo 672 (+0.33%)
-  - META volume: Yahoo 14,042,412 vs Tiingo 13,316,760 (+5.17%)
   - MSTR volume: Yahoo 41,498,995 vs Tiingo 40,717,989 (+1.88%)
+  - MU low: Yahoo 675 vs Tiingo 672 (+0.33%)
   - MELI volume: Yahoo 265,380 vs Tiingo 262,329 (+1.15%)
+  - META volume: Yahoo 14,042,412 vs Tiingo 13,316,760 (+5.17%)
 
 ## 다음 시가 진입 (오늘 신호)
 

@@ -35,20 +35,6 @@
     "diff_pct": 1.893
    },
    {
-    "symbol": "MU",
-    "field": "low",
-    "yahoo": 674.7000122,
-    "krx": 672.47,
-    "diff_pct": 0.331
-   },
-   {
-    "symbol": "META",
-    "field": "volume",
-    "yahoo": 14042412.0,
-    "krx": 13316760.0,
-    "diff_pct": 5.168
-   },
-   {
     "symbol": "MSTR",
     "field": "volume",
     "yahoo": 41498995.0,
@@ -56,11 +42,25 @@
     "diff_pct": 1.882
    },
    {
+    "symbol": "MU",
+    "field": "low",
+    "yahoo": 674.7000122,
+    "krx": 672.47,
+    "diff_pct": 0.331
+   },
+   {
     "symbol": "MELI",
     "field": "volume",
     "yahoo": 265380.0,
     "krx": 262329.0,
     "diff_pct": 1.15
+   },
+   {
+    "symbol": "META",
+    "field": "volume",
+    "yahoo": 14042412.0,
+    "krx": 13316760.0,
+    "diff_pct": 5.168
    }
   ],
   "unlisted": [],
@@ -70,5 +70,5 @@
   ]
  },
  "error": null,
- "calls": 11
+ "calls": 0
 }
