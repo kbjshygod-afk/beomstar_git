@@ -21,13 +21,6 @@
     "diff_pct": 2.084
    },
    {
-    "symbol": "META",
-    "field": "volume",
-    "yahoo": 14051700.0,
-    "krx": 13316760.0,
-    "diff_pct": 5.23
-   },
-   {
     "symbol": "MSTR",
     "field": "volume",
     "yahoo": 41749500.0,
@@ -40,6 +33,13 @@
     "yahoo": 265800.0,
     "krx": 262329.0,
     "diff_pct": 1.306
+   },
+   {
+    "symbol": "META",
+    "field": "volume",
+    "yahoo": 14051700.0,
+    "krx": 13316760.0,
+    "diff_pct": 5.23
    }
   ],
   "unlisted": [],
