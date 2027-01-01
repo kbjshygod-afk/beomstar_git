@@ -14,53 +14,32 @@
   ],
   "mismatches": [
    {
-    "symbol": "MNST",
-    "field": "open",
-    "yahoo": 43.93000031,
-    "krx": 44.065,
-    "diff_pct": 0.306
-   },
-   {
-    "symbol": "MNST",
-    "field": "high",
-    "yahoo": 44.0,
-    "krx": 44.065,
-    "diff_pct": 0.148
-   },
-   {
     "symbol": "MSFT",
     "field": "volume",
-    "yahoo": 14545148.0,
+    "yahoo": 14573500.0,
     "krx": 14269801.0,
-    "diff_pct": 1.893
-   },
-   {
-    "symbol": "MSTR",
-    "field": "volume",
-    "yahoo": 41498995.0,
-    "krx": 40717989.0,
-    "diff_pct": 1.882
-   },
-   {
-    "symbol": "MU",
-    "field": "low",
-    "yahoo": 674.7000122,
-    "krx": 672.47,
-    "diff_pct": 0.331
-   },
-   {
-    "symbol": "MELI",
-    "field": "volume",
-    "yahoo": 265380.0,
-    "krx": 262329.0,
-    "diff_pct": 1.15
+    "diff_pct": 2.084
    },
    {
     "symbol": "META",
     "field": "volume",
-    "yahoo": 14042412.0,
+    "yahoo": 14051700.0,
     "krx": 13316760.0,
-    "diff_pct": 5.168
+    "diff_pct": 5.23
+   },
+   {
+    "symbol": "MSTR",
+    "field": "volume",
+    "yahoo": 41749500.0,
+    "krx": 40717989.0,
+    "diff_pct": 2.471
+   },
+   {
+    "symbol": "MELI",
+    "field": "volume",
+    "yahoo": 265800.0,
+    "krx": 262329.0,
+    "diff_pct": 1.306
    }
   ],
   "unlisted": [],
