@@ -6,10 +6,10 @@
 - 레짐 (MA200): **OFF** — ^GSPC 종가 7,265.61 · 200일선 7,404.78
 - 데이터: 유니버스 503종목 중 502종목 로드 (실패 1)
 - 데이터 대조 (Tiingo, 2026-12-31 봉): 종목 17개 비교 (표본 18: 보유·대기 8 + 순환), 불일치 4개, Tiingo에 없음 1개 (TECH) · 지수 비교 안 함
-  - FISV volume: Yahoo 5,438,630 vs Tiingo 5,379,713 (+1.08%)
-  - FOX volume: Yahoo 2,903,380 vs Tiingo 2,738,866 (+5.67%)
-  - PANW open: Yahoo 527 vs Tiingo 526 (+0.16%)
-  - VRSN volume: Yahoo 393,313 vs Tiingo 389,206 (+1.04%)
+  - FSLR volume: Yahoo 1,393,500 vs Tiingo 1,377,786 (+1.13%)
+  - FISV volume: Yahoo 5,505,300 vs Tiingo 5,379,713 (+2.28%)
+  - FOX volume: Yahoo 3,059,500 vs Tiingo 2,738,866 (+10.48%)
+  - VRSN volume: Yahoo 393,400 vs Tiingo 389,206 (+1.07%)
 
 ## 다음 시가 진입 (오늘 신호)
 
