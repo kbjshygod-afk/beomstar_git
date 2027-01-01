@@ -7,9 +7,9 @@
 - 데이터: 유니버스 101종목 중 100종목 로드 (실패 1)
 - 데이터 대조 (Tiingo, 2026-12-31 봉): 종목 9개 비교 (표본 11: 보유·대기 1 + 순환), 불일치 4개, Tiingo에 없음 2개 (MDLZ, MPWR) · 지수 비교 안 함
   - MSFT volume: Yahoo 14,573,500 vs Tiingo 14,269,801 (+2.08%)
+  - META volume: Yahoo 14,051,700 vs Tiingo 13,316,760 (+5.23%)
   - MSTR volume: Yahoo 41,749,500 vs Tiingo 40,717,989 (+2.47%)
   - MELI volume: Yahoo 265,800 vs Tiingo 262,329 (+1.31%)
-  - META volume: Yahoo 14,051,700 vs Tiingo 13,316,760 (+5.23%)
 
 ## 다음 시가 진입 (오늘 신호)
 
